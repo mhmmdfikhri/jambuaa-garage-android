@@ -8,6 +8,8 @@
   <meta name="color-scheme" content="dark">
   <title>JAMBUAA GARAGE V11</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="logi.png">
+  <link rel="apple-touch-icon" href="logi.png">
   <style>
     :root{--bg:#06070c;--p:rgba(17,19,29,.90);--p2:rgba(24,27,41,.94);--g:#e5b84b;--g2:#f8dd89;--t:#f5f3ec;--m:#9ca3b5;--l:rgba(255,255,255,.09);--bgold:rgba(229,184,75,.28);--ok:#2fc97d;--warn:#e59d3c;--bad:#dc5b52}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -16,130 +18,91 @@
     body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(640px circle at 92% 6%,rgba(120,76,225,.20),transparent 58%),radial-gradient(560px circle at 12% 14%,rgba(229,184,75,.14),transparent 58%),radial-gradient(620px circle at 82% 88%,rgba(201,146,36,.12),transparent 60%),linear-gradient(180deg,#090b12 0%,#05060a 100%)}
     body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px}
     .hidden{display:none!important}.muted{color:var(--m)}.small{font-size:12px}
-
     .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
     .login-card{width:100%;max-width:420px;background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid var(--bgold);border-radius:18px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.55);position:relative;overflow:hidden}
     .login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--g2),#6c4ad6,transparent)}
-
     .app-shell{display:flex;min-height:100vh;max-width:1360px;margin:0 auto}
     .sidebar{width:248px;flex-shrink:0;background:linear-gradient(180deg,rgba(14,16,25,.96),rgba(9,10,16,.98));border-right:1px solid rgba(255,255,255,.08);padding:18px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow-y:auto}
     .brand-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px 8px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
     .brand-left{display:flex;flex-direction:column;align-items:center;gap:8px}
-    .brand-badge{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(248,221,137,.22),rgba(201,146,36,.08));border:1px solid rgba(229,184,75,.48);box-shadow:0 0 22px rgba(229,184,75,.20)}
+    .brand-badge{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,rgba(248,221,137,.22),rgba(201,146,36,.08));border:1px solid rgba(229,184,75,.48);box-shadow:0 0 22px rgba(229,184,75,.20)}
     .brand-title{font-size:17px;font-weight:800;letter-spacing:1.6px;color:var(--g2);line-height:1.15}
     .brand-sub{font-size:11px;letter-spacing:2.4px;color:var(--t);opacity:.86;display:flex;align-items:center;gap:6px;justify-content:center}
     .ver-pill{font-size:10px;letter-spacing:.5px;padding:2px 7px;border-radius:999px;background:rgba(229,184,75,.16);color:var(--g2);border:1px solid rgba(229,184,75,.40);font-weight:700}
-
     nav.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
     .tab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0;padding:10px 12px;min-height:42px;font-size:13.5px;font-weight:600;border-radius:11px;background:transparent;color:#cfd4e2;border:1px solid transparent;box-shadow:none;cursor:pointer;transition:all .16s ease}
     .tab:hover{background:rgba(255,255,255,.05);border-color:rgba(229,184,75,.25);color:#fff}
     .tab.active{background:linear-gradient(135deg,#f8de8b,#d59b28);color:#161005;border-color:transparent;font-weight:700;box-shadow:0 6px 18px rgba(213,155,40,.30)}
-
     .sidebar-footer{padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
     .user-chip{font-size:11.5px;color:var(--m);padding:6px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .logout-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:rgba(28,31,45,.88);color:#eef0f6;border:1px solid rgba(255,255,255,.12);box-shadow:none;min-height:40px;font-size:13.5px;margin:0}
-
     .workspace{flex:1;min-width:0;padding:16px 20px 32px}
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:14px;background:linear-gradient(145deg,rgba(22,25,38,.92),rgba(14,16,25,.92));border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 24px rgba(0,0,0,.35)}
     .topbar-left{display:flex;align-items:center;gap:10px}
     .home-pill{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(229,184,75,.14);border:1px solid rgba(229,184,75,.35);color:var(--g2)}
     .topbar-title{font-size:17px;font-weight:700;color:#fff;margin:0}
     .date-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;background:rgba(10,12,19,.85);border:1px solid rgba(229,184,75,.28);color:var(--g2);font-size:12.5px;font-weight:600}
-
     h2{font-size:17px;color:var(--g2);margin:0 0 10px;letter-spacing:.25px}
     .card,.line{background:linear-gradient(155deg,var(--p2),var(--p));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--bgold);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05)}
-
     .calc-banner{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:15px;margin:0 0 14px;background:linear-gradient(115deg,rgba(24,27,44,.95) 0%,rgba(44,32,84,.78) 65%,rgba(28,31,50,.95) 100%);border:1px solid rgba(132,94,232,.36);box-shadow:0 10px 28px rgba(0,0,0,.38)}
     .calc-check{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#3fe08f,#24ab67);color:#062314;flex-shrink:0;font-weight:900;font-size:20px;box-shadow:0 0 18px rgba(47,201,125,.35)}
-    .calc-banner b{display:block;font-size:15.5px;color:#fff}
-    .calc-banner span{display:block;font-size:12.5px;color:#c9cee0;margin-top:2px}
-
+    .calc-banner b{display:block;font-size:15.5px;color:#fff}.calc-banner span{display:block;font-size:12.5px;color:#c9cee0;margin-top:2px}
     .summary-split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}
     .summary-card{background:linear-gradient(160deg,rgba(20,23,36,.95),rgba(12,14,22,.96));border:1px solid rgba(229,184,75,.28);border-radius:15px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.40);display:flex;flex-direction:column}
     .summary-head{display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700;color:#fff;font-size:15px}
-    .pay-row{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;font-size:13.5px;color:#d7dce8}
-    .pay-row b{color:#fff}
+    .pay-row{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;font-size:13.5px;color:#d7dce8}.pay-row b{color:#fff}
     .pill-violet{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:10px;margin:8px 0 6px;background:linear-gradient(135deg,rgba(94,65,196,.85),rgba(67,46,148,.90));border:1px solid rgba(154,124,255,.42);color:#fff;font-weight:700;font-size:14.5px}
     .pill-gold{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:10px;margin-top:6px;background:linear-gradient(135deg,#f8de8b,#d59b28);color:#171005;font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(213,155,40,.25)}
     .owner-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.10)}
-    .owner-box{background:rgba(8,10,15,.72);border:1px solid rgba(229,184,75,.20);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--m)}
-    .owner-box b{display:block;color:var(--g2);font-size:14px;margin-top:3px}
-
+    .owner-box{background:rgba(8,10,15,.72);border:1px solid rgba(229,184,75,.20);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--m)}.owner-box b{display:block;color:var(--g2);font-size:14px;margin-top:3px}
     .moto-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 4px 10px}
     .moto-svg-wrap{width:100%;max-width:140px;padding:8px;border-radius:12px;background:radial-gradient(circle,rgba(132,94,232,.20),transparent 72%);margin-bottom:6px}
-    .moto-name{font-weight:700;color:#fff;font-size:14.5px}
-    .cust-name{font-size:12.5px;color:var(--g2);margin-top:2px}
+    .moto-name{font-weight:700;color:#fff;font-size:14.5px}.cust-name{font-size:12.5px;color:var(--g2);margin-top:2px}
     .parts-checklist{list-style:none;padding:8px 0 10px;margin:6px 0 0;border-top:1px solid rgba(255,255,255,.07);flex:1;font-size:12.5px;color:#dce0ec}
     .parts-checklist li{display:flex;align-items:center;gap:8px;padding:4px 0}
     .check-dot{width:18px;height:18px;border-radius:999px;background:rgba(124,82,230,.32);border:1px solid rgba(162,128,255,.55);color:#d9c9ff;display:grid;place-items:center;font-size:11px;flex-shrink:0}
-
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
     .stat-card{position:relative;overflow:hidden;margin:0}
     .stat-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),rgba(246,219,136,.15))}
     .stat-label{font-size:13px;color:var(--m)}.stat{font-size:22px;color:var(--g2);font-weight:700;margin-top:8px;letter-spacing:.3px}
-
     label{display:block;color:var(--m);font-size:13px;margin:10px 0 5px}
     input,textarea,select,button{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--l);min-height:44px;transition:border-color .18s,box-shadow .18s,transform .12s}
     input,textarea,select{background:rgba(9,11,17,.90);color:var(--t);width:100%;min-width:0}
     input:focus,textarea:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(229,184,75,.16)}
     textarea{min-height:76px;resize:vertical}
-
     button{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0;font-weight:700;margin:4px 4px 4px 0;cursor:pointer;box-shadow:0 4px 14px rgba(200,146,40,.24)}
     button:active:not(:disabled){transform:scale(.985)}
     .secondary{background:rgba(34,38,52,.90);color:#eef0f6;border:1px solid rgba(255,255,255,.12);box-shadow:none}
     .secondary:hover:not(:disabled){background:rgba(48,54,72,.96);border-color:rgba(229,184,75,.35)}
     .danger{background:linear-gradient(135deg,#99463b,#6f2d24);color:#fff;box-shadow:none}
     .btn-sm{padding:6px 10px;min-height:32px;font-size:12px;margin:2px 4px 2px 0;border-radius:8px}
-
     .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
-    .btn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-    .inline-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-
+    .btn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.inline-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .tablewrap{overflow-x:auto;overscroll-behavior-x:contain;margin-top:8px;border-radius:10px}
     table{border-collapse:collapse;width:100%;font-size:13px}
     td,th{padding:10px 9px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
-    th{color:var(--g2);white-space:nowrap;font-weight:700;background:rgba(255,255,255,.02)}
-    tbody tr:hover{background:rgba(229,184,75,.05)}
-
+    th{color:var(--g2);white-space:nowrap;font-weight:700;background:rgba(255,255,255,.02)}tbody tr:hover{background:rgba(229,184,75,.05)}
     .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
     .badge-ok{background:rgba(47,201,125,.16);color:#75e2b0;border:1px solid rgba(47,201,125,.35)}
     .badge-warn{background:rgba(229,157,60,.16);color:#ffd08a;border:1px solid rgba(229,157,60,.38)}
     .badge-bad{background:rgba(220,91,82,.18);color:#ffaaa4;border:1px solid rgba(220,91,82,.38)}
-
     .linehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.linehead b{color:var(--g2)}
     .msg{background:rgba(22,25,36,.96);padding:11px 13px;margin:12px 0 4px;white-space:pre-wrap;border-radius:10px;font-size:13.5px}
-
     .receipt{background:#fff;color:#151515;border-radius:12px;padding:22px;max-width:620px;margin:18px auto;border:1px solid #ddd;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-    .receipt h2,.receipt strong,.receipt h3{color:#111}
-    .receipt .brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.5px;text-align:center}
+    .receipt h2,.receipt strong,.receipt h3{color:#111}.receipt .brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.5px;text-align:center}
     .receipt table{color:#111}.receipt td,.receipt th{border-bottom:1px solid #ddd}.receipt th{color:#333}
-    .receipt .amount{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
-    .receipt .balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:6px}
-
-    button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-    button:disabled{opacity:.52;cursor:not-allowed}
-
+    .receipt .amount{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.receipt .balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:6px}
+    button:focus-visible{outline:2px solid #fff;outline-offset:2px}button:disabled{opacity:.52;cursor:not-allowed}
     @media(max-width:860px){
       .app-shell{flex-direction:column}
       .sidebar{width:100%;height:auto;position:sticky;top:0;z-index:25;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-right:0;border-bottom:1px solid var(--bgold);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);gap:10px}
-      .brand-box{flex-direction:row;text-align:left;padding:0;border-bottom:0;justify-content:space-between}
-      .brand-left{flex-direction:row;gap:10px}
-      .brand-badge{width:38px;height:38px;border-radius:10px}
-      nav.side-nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-      nav.side-nav::-webkit-scrollbar{display:none}
+      .brand-box{flex-direction:row;text-align:left;padding:0;border-bottom:0;justify-content:space-between}.brand-left{flex-direction:row;gap:10px}.brand-badge{width:38px;height:38px;border-radius:10px}
+      nav.side-nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}nav.side-nav::-webkit-scrollbar{display:none}
       .tab{width:auto;flex-shrink:0;padding:8px 12px;min-height:38px;font-size:13px;background:rgba(28,31,45,.82);border:1px solid rgba(255,255,255,.08)}
-      .sidebar-footer{flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px}
-      .logout-btn{width:auto;padding:6px 12px;min-height:34px;font-size:12.5px}
+      .sidebar-footer{flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px}.logout-btn{width:auto;padding:6px 12px;min-height:34px;font-size:12.5px}
       .workspace{padding:12px}.summary-split{grid-template-columns:1fr}.receipt{padding:15px}
     }
-    @media print{
-      body{background:#fff!important;color:#111!important;padding:0!important}
-      body::before,body::after{display:none!important}
-      body *{visibility:hidden!important}
-      #receipt,#receipt *{visibility:visible!important}
-      #receipt{display:block!important;position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;border:0;box-shadow:none}
-      .no-print{display:none!important}
-    }
+    @media print{body{background:#fff!important;color:#111!important;padding:0!important}body::before,body::after{display:none!important}body *{visibility:hidden!important}#receipt,#receipt *{visibility:visible!important}#receipt{display:block!important;position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;border:0;box-shadow:none}.no-print{display:none!important}}
   </style>
 </head>
 <body>
@@ -147,7 +110,7 @@
   <section id="login" class="login-wrap">
     <div class="login-card">
       <div class="brand-box" style="border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px">
-        <div class="brand-badge" aria-hidden="true">🔧</div>
+        <div class="brand-badge" aria-hidden="true"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" onerror="this.replaceWith('🔧')"></div>
         <div class="brand-title">JAMBUAA</div>
         <div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div>
       </div>
@@ -166,11 +129,8 @@
     <aside class="sidebar">
       <div class="brand-box">
         <div class="brand-left">
-          <div class="brand-badge" aria-hidden="true">🔧</div>
-          <div>
-            <div class="brand-title">JAMBUAA</div>
-            <div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div>
-          </div>
+          <div class="brand-badge" aria-hidden="true"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" onerror="this.replaceWith('🔧')"></div>
+          <div><div class="brand-title">JAMBUAA</div><div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div></div>
         </div>
       </div>
       <nav class="side-nav" aria-label="Menu utama">
@@ -190,10 +150,7 @@
 
     <main class="workspace">
       <div class="topbar">
-        <div class="topbar-left">
-          <div class="home-pill" aria-hidden="true">🏠</div>
-          <h1 id="pageTitle" class="topbar-title">Dashboard</h1>
-        </div>
+        <div class="topbar-left"><div class="home-pill" aria-hidden="true">🏠</div><h1 id="pageTitle" class="topbar-title">Dashboard</h1></div>
         <div class="date-pill">📅 <span id="topDateBadge">-</span></div>
       </div>
 
@@ -204,19 +161,13 @@
           <div class="card stat-card"><div class="stat-label">Piutang</div><div id="dueSum" class="stat">Rp0</div></div>
           <div class="card stat-card"><div class="stat-label">Jumlah servis</div><div id="countSum" class="stat">0</div></div>
         </div>
-        <div class="card stat-card" style="margin-top:12px">
-          <div class="stat-label">Estimasi laba keseluruhan (internal pemilik)</div>
-          <div id="profitSum" class="stat">Rp0</div>
-        </div>
+        <div class="card stat-card" style="margin-top:12px"><div class="stat-label">Estimasi laba keseluruhan (internal pemilik)</div><div id="profitSum" class="stat">Rp0</div></div>
       </section>
 
       <section id="form" class="page hidden">
         <div class="calc-banner">
           <div class="calc-check" aria-hidden="true">✓</div>
-          <div>
-            <b id="calcBannerTitle">Perhitungan Otomatis Siap!</b>
-            <span id="calcBannerSub">Total tagihan dan sisa pembayaran dihitung otomatis saat Anda mengisi data.</span>
-          </div>
+          <div><b id="calcBannerTitle">Perhitungan Otomatis Siap!</b><span id="calcBannerSub">Total tagihan dan sisa pembayaran dihitung otomatis saat Anda mengisi data.</span></div>
         </div>
 
         <div class="summary-split">
@@ -233,7 +184,6 @@
               <div class="owner-box">Estimasi laba (pemilik)<b id="profit">Rp0</b></div>
             </div>
           </div>
-
           <div class="summary-card">
             <div class="summary-head">🏍️ Motor &amp; Pelanggan</div>
             <div class="moto-hero">
@@ -247,9 +197,7 @@
               <div id="cardBike" class="moto-name">Motor belum diisi</div>
               <div id="cardCust" class="cust-name">Nama Pelanggan</div>
             </div>
-            <ul id="cardPartsList" class="parts-checklist">
-              <li><span class="check-dot">•</span><span>Belum ada item ditambahkan</span></li>
-            </ul>
+            <ul id="cardPartsList" class="parts-checklist"><li><span class="check-dot">•</span><span>Belum ada item ditambahkan</span></li></ul>
             <button type="button" id="cardPrintBtn" style="width:100%;margin-top:auto">🖨️ Cetak Nota</button>
           </div>
         </div>
@@ -266,24 +214,18 @@
             <div><label>Biaya lain (Rp)</label><input id="other" class="money-input" type="text" inputmode="numeric" value="0"></div>
             <div><label>DP / sudah dibayar (Rp)</label><input id="dp" class="money-input" type="text" inputmode="numeric" value="0"></div>
           </div>
-
           <h2 style="margin-top:18px">Daftar Sparepart untuk Motor Ini</h2>
           <p class="muted small">Isi nama, jumlah, dan harga jual per unit. Modal &amp; laba hanya terlihat di halaman pemilik, tidak tampil di nota pelanggan.</p>
           <div id="lines"></div>
           <button id="add" type="button" class="secondary">+ Tambah Sparepart</button>
-
-          <label>Deskripsi pekerjaan</label>
-          <textarea id="desc" placeholder="Servis CVT, ganti oli, tune up..."></textarea>
-          <label>Catatan tambahan</label>
-          <textarea id="notes" placeholder="Catatan kondisi motor atau garansi servis..."></textarea>
-
-          <p class="muted small">Setelah menekan Simpan, tunggu sampai proses selesai. Jika muncul pesan gagal/terputus, periksa Riwayat, Pembelian, dan Stok sebelum mengulangi transaksi.</p>
+          <label>Deskripsi pekerjaan</label><textarea id="desc" placeholder="Servis CVT, ganti oli, tune up..."></textarea>
+          <label>Catatan tambahan</label><textarea id="notes" placeholder="Catatan kondisi motor atau garansi servis..."></textarea>
+          <p class="muted small">Setelah menekan Simpan, tunggu sampai proses selesai.</p>
           <div class="btn-row">
             <button id="save" type="button">Simpan Transaksi Motor</button>
             <button id="printReceipt" type="button" class="secondary">Pratinjau / Cetak Nota Pelanggan</button>
             <button id="resetform" type="button" class="secondary">Reset Form</button>
           </div>
-
           <div id="receipt" class="receipt hidden">
             <div class="brand">JAMBUAA GARAGE</div>
             <p style="text-align:center;margin:4px 0 18px">NOTA SERVIS</p>
@@ -293,9 +235,7 @@
             <div class="amount"><span>Tanggal</span><b id="rdate">-</b></div>
             <div class="amount" id="rdescwrap"><span>Pekerjaan</span><b id="rdesc" style="text-align:right">-</b></div>
             <h3 style="border-bottom:1px solid #ccc;padding-bottom:7px;margin-bottom:8px">Rincian Sparepart &amp; Biaya</h3>
-            <div id="rparts"></div>
-            <div id="rextra"></div>
-            <hr>
+            <div id="rparts"></div><div id="rextra"></div><hr>
             <div class="amount"><span>Total tagihan</span><b id="rbill">Rp0</b></div>
             <div class="amount"><span>DP / Dibayar</span><b id="rdp">Rp0</b></div>
             <div class="amount balance"><span>Sisa pembayaran</span><b id="rdue">Rp0</b></div>
@@ -310,12 +250,7 @@
         <div class="card">
           <h2>Riwayat Transaksi</h2>
           <input id="search" placeholder="Cari pelanggan, motor, atau deskripsi servis...">
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Sparepart</th><th>Tagihan</th><th>DP</th><th>Sisa</th><th>Laba</th></tr></thead>
-              <tbody id="rows"></tbody>
-            </table>
-          </div>
+          <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Sparepart</th><th>Tagihan</th><th>DP</th><th>Sisa</th><th>Laba</th></tr></thead><tbody id="rows"></tbody></table></div>
         </div>
       </section>
 
@@ -334,19 +269,13 @@
         <div class="card">
           <h2>Daftar Stok</h2>
           <div id="stocklistmsg" class="msg hidden"></div>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Nama</th><th>Stok</th><th>Modal</th><th>Jual</th><th>Status</th><th>Aksi</th></tr></thead>
-              <tbody id="stockrows"></tbody>
-            </table>
-          </div>
+          <div class="tablewrap"><table><thead><tr><th>Nama</th><th>Stok</th><th>Modal</th><th>Jual</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="stockrows"></tbody></table></div>
         </div>
       </section>
 
       <section id="buy" class="page hidden">
         <div class="card">
           <h2>Catat Pembelian Sparepart</h2>
-          <p class="muted small">Pilih pembelian langsung untuk pekerjaan pelanggan atau pembelian untuk persediaan bengkel.</p>
           <div class="row">
             <div><label>Jenis pembelian</label><select id="buytype"><option value="job">Untuk pekerjaan pelanggan (tidak menambah stok)</option><option value="stock">Untuk stok bengkel (menambah stok)</option></select></div>
             <div><label>Nama sparepart</label><input id="buyname" placeholder="Contoh: Kampas rem"></div>
@@ -364,19 +293,13 @@
         <div class="card">
           <h2>Riwayat Pembelian</h2>
           <div id="buylistmsg" class="msg hidden"></div>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Tanggal</th><th>Jenis</th><th>Sparepart</th><th>Toko</th><th>Jumlah</th><th>Modal/unit</th><th>Referensi pekerjaan</th><th>Aksi</th></tr></thead>
-              <tbody id="buyrows"></tbody>
-            </table>
-          </div>
+          <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Sparepart</th><th>Toko</th><th>Jumlah</th><th>Modal/unit</th><th>Referensi pekerjaan</th><th>Aksi</th></tr></thead><tbody id="buyrows"></tbody></table></div>
         </div>
       </section>
 
       <section id="customers" class="page hidden">
         <div class="card">
           <h2>Daftarkan Pelanggan &amp; Motor</h2>
-          <p class="muted small">Data pelanggan dan kendaraan disimpan sebagai master permanen.</p>
           <div class="row">
             <div><label>Nama pelanggan</label><input id="mcname" placeholder="Nama lengkap"></div>
             <div><label>Nomor HP</label><input id="mcphone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
@@ -390,27 +313,16 @@
           <h2>Database Pelanggan</h2>
           <input id="mastersearch" placeholder="Cari nama, nomor HP, motor, atau nomor polisi">
           <div id="masterlistmsg" class="msg hidden"></div>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Pelanggan</th><th>Nomor HP</th><th>Motor</th><th>Nomor Polisi</th><th>Terdaftar</th><th>Aksi</th></tr></thead>
-              <tbody id="masterrows"></tbody>
-            </table>
-          </div>
+          <div class="tablewrap"><table><thead><tr><th>Pelanggan</th><th>Nomor HP</th><th>Motor</th><th>Nomor Polisi</th><th>Terdaftar</th><th>Aksi</th></tr></thead><tbody id="masterrows"></tbody></table></div>
         </div>
       </section>
 
       <section id="finance" class="page hidden">
         <div class="card">
           <h2>Piutang Pelanggan</h2>
-          <p class="muted small">Daftar transaksi yang masih memiliki sisa tagihan. Pilih untuk mencatat pembayaran atau hapus data piutang.</p>
           <input id="debtsearch" placeholder="Cari pelanggan atau motor...">
           <div id="debmsg" class="msg hidden"></div>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Aksi</th></tr></thead>
-              <tbody id="debrows"></tbody>
-            </table>
-          </div>
+          <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody id="debrows"></tbody></table></div>
         </div>
         <div class="card">
           <h2>Catat Pembayaran</h2>
@@ -429,22 +341,12 @@
         </div>
         <div class="card">
           <h2>Riwayat Pembayaran</h2>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Nominal</th><th>Metode / Keterangan</th><th>ID Transaksi</th></tr></thead>
-              <tbody id="payrows"></tbody>
-            </table>
-          </div>
+          <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Nominal</th><th>Metode / Keterangan</th><th>ID Transaksi</th></tr></thead><tbody id="payrows"></tbody></table></div>
         </div>
         <div class="card">
           <h2>Riwayat Servis Kendaraan</h2>
           <input id="servicehistorysearch" placeholder="Nama pelanggan / motor / deskripsi">
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Motor</th><th>Deskripsi</th><th>Total</th><th>Dibayar</th><th>Sisa</th></tr></thead>
-              <tbody id="servicehistoryrows"></tbody>
-            </table>
-          </div>
+          <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Motor</th><th>Deskripsi</th><th>Total</th><th>Dibayar</th><th>Sisa</th></tr></thead><tbody id="servicehistoryrows"></tbody></table></div>
         </div>
       </section>
     </main>

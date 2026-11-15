@@ -217,6 +217,13 @@
       color:#fff;
       box-shadow:none;
     }
+    .btn-sm{
+      padding:6px 10px;
+      min-height:32px;
+      font-size:12px;
+      margin:2px 4px 2px 0;
+      border-radius:8px;
+    }
 
     .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
     .btn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
@@ -481,10 +488,11 @@
         </div>
         <div class="card">
           <h2>Daftar Stok</h2>
+          <div id="stocklistmsg" class="msg hidden"></div>
           <div class="tablewrap">
             <table>
               <thead>
-                <tr><th>Nama</th><th>Stok</th><th>Modal</th><th>Jual</th><th>Status</th></tr>
+                <tr><th>Nama</th><th>Stok</th><th>Modal</th><th>Jual</th><th>Status</th><th>Aksi</th></tr>
               </thead>
               <tbody id="stockrows"></tbody>
             </table>
@@ -519,10 +527,11 @@
 
         <div class="card">
           <h2>Riwayat Pembelian</h2>
+          <div id="buylistmsg" class="msg hidden"></div>
           <div class="tablewrap">
             <table>
               <thead>
-                <tr><th>Tanggal</th><th>Jenis</th><th>Sparepart</th><th>Toko</th><th>Jumlah</th><th>Modal/unit</th><th>Referensi pekerjaan</th></tr>
+                <tr><th>Tanggal</th><th>Jenis</th><th>Sparepart</th><th>Toko</th><th>Jumlah</th><th>Modal/unit</th><th>Referensi pekerjaan</th><th>Aksi</th></tr>
               </thead>
               <tbody id="buyrows"></tbody>
             </table>
@@ -547,10 +556,11 @@
         <div class="card">
           <h2>Database Pelanggan</h2>
           <input id="mastersearch" placeholder="Cari nama, nomor HP, motor, atau nomor polisi">
+          <div id="masterlistmsg" class="msg hidden"></div>
           <div class="tablewrap">
             <table>
               <thead>
-                <tr><th>Pelanggan</th><th>Nomor HP</th><th>Motor</th><th>Nomor Polisi</th><th>Terdaftar</th></tr>
+                <tr><th>Pelanggan</th><th>Nomor HP</th><th>Motor</th><th>Nomor Polisi</th><th>Terdaftar</th><th>Aksi</th></tr>
               </thead>
               <tbody id="masterrows"></tbody>
             </table>
@@ -561,8 +571,9 @@
       <section id="finance" class="page hidden">
         <div class="card">
           <h2>Piutang Pelanggan</h2>
-          <p class="muted small">Daftar transaksi yang masih memiliki sisa tagihan. Pilih transaksi untuk mencatat pembayaran berikutnya.</p>
+          <p class="muted small">Daftar transaksi yang masih memiliki sisa tagihan. Pilih transaksi untuk mencatat pembayaran berikutnya atau hapus data piutang.</p>
           <input id="debtsearch" placeholder="Cari pelanggan atau motor...">
+          <div id="debmsg" class="msg hidden"></div>
           <div class="tablewrap">
             <table>
               <thead>
@@ -895,268 +906,41 @@
 
     async function loadStock(){
       let {data,error} = await db.from('spareparts').select('*').order('name');
-      if(error){ $('stockrows').innerHTML = '<tr><td colspan="5">'+esc(error.message)+'</td></tr>'; return; }
+      if(error){ $('stockrows').innerHTML = '<tr><td colspan="6">'+esc(error.message)+'</td></tr>'; return; }
       $('stockrows').innerHTML = (data||[]).map(p=>{
         let status = p.stock<=0 ? '<span class="badge badge-bad">Habis</span>'
           : p.stock<=2 ? '<span class="badge badge-warn">Stok menipis</span>'
           : '<span class="badge badge-ok">Aman</span>';
-        return `<tr><td>${esc(p.name)}</td><td>${p.stock}</td><td>${money(p.capital_price)}</td><td>${money(p.selling_price)}</td><td>${status}</td></tr>`;
-      }).join('') || '<tr><td colspan="5">Belum ada data stok.</td></tr>';
+        return `<tr>
+          <td>${esc(p.name)}</td>
+          <td>${p.stock}</td>
+          <td>${money(p.capital_price)}</td>
+          <td>${money(p.selling_price)}</td>
+          <td>${status}</td>
+          <td><button type="button" class="danger btn-sm" data-del-stock="${esc(p.id)}" data-del-name="${esc(p.name)}">Hapus</button></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6">Belum ada data stok.</td></tr>';
+      $('stockrows').querySelectorAll('[data-del-stock]').forEach(b=>{
+        b.onclick = ()=>deleteStock(b.dataset.delStock, b.dataset.delName);
+      });
+    }
+
+    async function deleteStock(id, name){
+      if(!confirm(`Hapus produk stok "${name}" secara permanen?`)) return;
+      $('stocklistmsg').classList.add('hidden');
+      try{
+        const {data, error} = await db.from('spareparts').delete().eq('id', id).select();
+        if(error) throw error;
+        if(!data || !data.length) throw new Error('Data tidak terhapus. Pastikan izin DELETE (RLS) tabel spareparts sudah aktif di Supabase.');
+        say('stocklistmsg', `Stok produk "${name}" berhasil dihapus.`, true);
+        await loadStock();
+      }catch(e){
+        say('stocklistmsg', 'Gagal menghapus stok: ' + e.message);
+      }
     }
 
     $('saves').onclick = async()=>{
       let name = $('sn').value.trim();
       if(!name){ say('smsg','Nama sparepart wajib diisi'); return; }
       let {error} = await db.from('spareparts').insert({
-        name, stock:v('ss'), capital_price:v('sc'), selling_price:v('sp')
-      });
-      if(error) say('smsg', error.message);
-      else{
-        say('smsg', 'Sparepart tersimpan', true);
-        $('sn').value='';
-        loadStock();
-      }
-    };
-
-    function updateBuyTotal(){
-      $('buytotal').textContent = money(v('buycost') * Math.max(1, Number($('buyqty').value||1)));
-    }
-    $('buycost').addEventListener('input', updateBuyTotal);
-    $('buyqty').addEventListener('input', updateBuyTotal);
-
-    async function loadPurchases(){
-      let {data,error} = await db.from('purchase_records').select('*').order('purchase_date',{ascending:false}).limit(300);
-      if(error){
-        $('buyrows').innerHTML = '<tr><td colspan="7">'+esc(error.message)+'<br>Pastikan SQL tambahan V6/V10 sudah dijalankan di Supabase.</td></tr>';
-        return;
-      }
-      $('buyrows').innerHTML = (data||[]).map(r=>`<tr>
-        <td>${esc(r.purchase_date)}</td>
-        <td>${r.purchase_type==='stock'?'<span class="badge badge-ok">Stok bengkel</span>':'<span class="badge badge-warn">Pekerjaan</span>'}</td>
-        <td>${esc(r.item_name)}</td>
-        <td>${esc(r.store_name||'-')}</td>
-        <td>${r.quantity}</td>
-        <td>${money(r.unit_cost)}</td>
-        <td>${esc(r.job_reference||'-')}</td>
-      </tr>`).join('') || '<tr><td colspan="7">Belum ada pembelian.</td></tr>';
-    }
-
-    $('savebuy').onclick = async()=>{
-      if($('savebuy').dataset.busy==='1') return;
-      let name = $('buyname').value.trim(),
-          qty = Math.max(1, Number($('buyqty').value||1)),
-          cost = v('buycost'),
-          sell = v('buysell'),
-          type = $('buytype').value;
-      if(!name){ say('buymsg','Nama sparepart wajib diisi.'); return; }
-      let payload = {
-        purchase_type: type,
-        item_name: name,
-        store_name: $('store').value.trim()||null,
-        job_reference: $('jobref').value.trim()||null,
-        quantity: qty,
-        unit_cost: cost,
-        unit_selling_price: sell,
-        purchase_date: $('buydate').value||todayISO()
-      };
-      try{
-        $('savebuy').dataset.busy='1'; $('savebuy').disabled=true; $('savebuy').textContent='Menyimpan…';
-        let saved = await db.rpc('record_sparepart_purchase',{
-          p_purchase_type: type,
-          p_item_name: name,
-          p_store_name: payload.store_name,
-          p_job_reference: payload.job_reference,
-          p_quantity: qty,
-          p_unit_cost: cost,
-          p_unit_selling_price: sell,
-          p_purchase_date: payload.purchase_date
-        });
-        if(saved.error) throw new Error(saved.error.message + ' Pastikan SQL_TAMBAHAN_V10_MASTER.sql sudah dijalankan di Supabase.');
-        say('buymsg', type==='stock'
-          ? 'Pembelian tersimpan dan stok bengkel berhasil bertambah dalam satu proses database.'
-          : 'Pembelian untuk pekerjaan berhasil dicatat dan tidak mengubah stok.', true);
-        $('buyname').value=''; $('store').value=''; $('jobref').value='';
-        $('buyqty').value='1'; $('buycost').value='0'; $('buysell').value='0';
-        updateBuyTotal(); bindMoneyInputs(); loadPurchases(); loadStock();
-      }catch(err){
-        say('buymsg', 'Proses pembelian belum selesai: ' + err.message + ' Periksa Riwayat Pembelian dan Stok sebelum mencoba ulang agar tidak terjadi pencatatan ganda.');
-      }finally{
-        $('savebuy').dataset.busy='0'; $('savebuy').disabled=false; $('savebuy').textContent='Simpan Pembelian';
-      }
-    };
-
-    async function loadMasters(){
-      const [{data:customers,error:ce},{data:vehicles,error:ve}] = await Promise.all([
-        db.from('garage_customers').select('id,name,phone,created_at').order('name').limit(1000),
-        db.from('garage_vehicles').select('id,customer_id,vehicle_name,plate_number,created_at').order('vehicle_name').limit(2000)
-      ]);
-      if(ce||ve){ $('masterrows').innerHTML = '<tr><td colspan="5">'+esc((ce||ve).message)+'</td></tr>'; return; }
-      const byCustomer = new Map((customers||[]).map(c=>[c.id, c]));
-      const rows = (vehicles||[]).map(v=>({c:byCustomer.get(v.customer_id), v})).filter(x=>x.c);
-      const q = $('mastersearch').value.toLowerCase();
-      $('masterrows').innerHTML = rows
-        .filter(x=>[x.c.name, x.c.phone, x.v.vehicle_name, x.v.plate_number].join(' ').toLowerCase().includes(q))
-        .map(x=>`<tr>
-          <td><b>${esc(x.c.name)}</b></td>
-          <td>${esc(x.c.phone||'-')}</td>
-          <td>${esc(x.v.vehicle_name)}</td>
-          <td>${esc(x.v.plate_number||'-')}</td>
-          <td>${esc(String(x.v.created_at||'').slice(0,10))}</td>
-        </tr>`).join('') || '<tr><td colspan="5">Belum ada data pelanggan/kendaraan.</td></tr>';
-    }
-    $('mastersearch').oninput = loadMasters;
-
-    $('savemaster').onclick = async()=>{
-      if($('savemaster').dataset.busy==='1') return;
-      const name = $('mcname').value.trim(),
-            phone = $('mcphone').value.trim(),
-            vehicle = $('mvname').value.trim(),
-            plate = $('mvplate').value.trim();
-      if(!name || !vehicle){ say('mastermsg','Nama pelanggan dan motor wajib diisi.'); return; }
-      try{
-        $('savemaster').dataset.busy='1'; $('savemaster').disabled=true; $('savemaster').textContent='Menyimpan…';
-        const {data,error} = await db.rpc('register_garage_customer_vehicle',{
-          p_customer_name:name, p_phone:phone||null, p_vehicle_name:vehicle, p_plate_number:plate||null
-        });
-        if(error) throw error;
-        say('mastermsg', 'Data pelanggan dan motor berhasil disimpan. ID pelanggan: ' + (data?.customer_id||'-'), true);
-        $('mcname').value=''; $('mcphone').value=''; $('mvname').value=''; $('mvplate').value='';
-        await loadMasters();
-      }catch(e){
-        say('mastermsg', 'Gagal menyimpan: ' + e.message + ' Pastikan SQL_TAMBAHAN_V10_MASTER.sql sudah dijalankan.');
-      }finally{
-        $('savemaster').dataset.busy='0'; $('savemaster').disabled=false; $('savemaster').textContent='Simpan Pelanggan & Motor';
-      }
-    };
-
-    let selectedDebt = null, debtTransactions = [];
-    async function loadDebts(){
-      const {data,error} = await db.from('transactions')
-        .select('id,customer_name,vehicle_name,service_date,total_bill,paid,master_vehicle_id')
-        .order('service_date',{ascending:false}).limit(1000);
-      if(error){ $('debrows').innerHTML = '<tr><td colspan="6">'+esc(error.message)+'</td></tr>'; return; }
-      debtTransactions = (data||[]).filter(t=>Number(t.total_bill||0) > Number(t.paid||0));
-      const q = $('debtsearch').value.trim().toLowerCase();
-      $('debrows').innerHTML = debtTransactions
-        .filter(t=>[t.customer_name,t.vehicle_name].join(' ').toLowerCase().includes(q))
-        .map(t=>`<tr>
-          <td>${esc(t.service_date||'-')}</td>
-          <td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td>
-          <td>${money(t.total_bill)}</td>
-          <td>${money(t.paid)}</td>
-          <td><span class="badge badge-warn">${money(Math.max(0, Number(t.total_bill)-Number(t.paid)))}</span></td>
-          <td><button type="button" class="secondary" data-debt="${esc(t.id)}">Pilih</button></td>
-        </tr>`).join('') || '<tr><td colspan="6">Tidak ada piutang yang tersisa.</td></tr>';
-      $('debrows').querySelectorAll('[data-debt]').forEach(b=>b.onclick = ()=>selectDebt(b.dataset.debt));
-    }
-
-    function selectDebt(id){
-      selectedDebt = debtTransactions.find(t=>t.id===id) || null;
-      if(!selectedDebt) return;
-      const due = Math.max(0, Number(selectedDebt.total_bill) - Number(selectedDebt.paid));
-      $('selecteddebt').textContent = selectedDebt.customer_name + ' — ' + selectedDebt.vehicle_name + ' | Sisa: ' + money(due);
-      $('savepayment').disabled = false;
-      $('payfull').disabled = false;
-      $('payamount').value = '0';
-      formatRupiahInput($('payamount'));
-      $('paymsg').classList.add('hidden');
-    }
-    $('debtsearch').oninput = loadDebts;
-
-    $('payfull').onclick = ()=>{
-      if(!selectedDebt) return;
-      const due = Math.max(0, Number(selectedDebt.total_bill) - Number(selectedDebt.paid));
-      $('payamount').value = String(due);
-      formatRupiahInput($('payamount'));
-    };
-
-    $('savepayment').onclick = async()=>{
-      if(!selectedDebt || $('savepayment').dataset.busy==='1') return;
-      const amount = v('payamount'),
-            method = $('paymethod').value.trim(),
-            date = $('paydate').value || todayISO();
-      const due = Math.max(0, Number(selectedDebt.total_bill) - Number(selectedDebt.paid));
-      if(amount<=0){ say('paymsg','Nominal pembayaran harus lebih dari nol.'); return; }
-      if(amount>due){ say('paymsg','Nominal melebihi sisa tagihan ' + money(due) + '.'); return; }
-      try{
-        $('savepayment').dataset.busy='1'; $('savepayment').disabled=true; $('savepayment').textContent='Menyimpan…';
-        const {data,error} = await db.rpc('record_transaction_payment_v11',{
-          p_transaction_id: selectedDebt.id, p_amount: amount, p_payment_date: date, p_method: method||null
-        });
-        if(error) throw error;
-        say('paymsg', 'Pembayaran berhasil dicatat. Sisa piutang: ' + money(data?.remaining_due ?? (due-amount)), true);
-        $('payamount').value='0'; $('paymethod').value=''; selectedDebt=null;
-        $('selecteddebt').textContent = 'Pilih transaksi dari daftar piutang di atas.';
-        $('payfull').disabled = true;
-        await Promise.all([loadDebts(), loadPayments(), loadServiceHistory(), refresh()]);
-      }catch(e){
-        say('paymsg', 'Gagal mencatat pembayaran: ' + e.message + ' Pastikan SQL_TAMBAHAN_V11_PIUTANG.sql sudah dijalankan.');
-      }finally{
-        $('savepayment').dataset.busy='0';
-        $('savepayment').disabled = !selectedDebt;
-        $('payfull').disabled = !selectedDebt;
-        $('savepayment').textContent = 'Simpan Pembayaran';
-        formatRupiahInput($('payamount'));
-      }
-    };
-
-    async function loadPayments(){
-      const {data,error} = await db.from('payment_records')
-        .select('id,transaction_id,customer_name,vehicle_name,amount,payment_date,method,created_at')
-        .order('payment_date',{ascending:false}).limit(500);
-      if(error){ $('payrows').innerHTML = '<tr><td colspan="5">'+esc(error.message)+'</td></tr>'; return; }
-      $('payrows').innerHTML = (data||[]).map(p=>`<tr>
-        <td>${esc(p.payment_date||'-')}</td>
-        <td><b>${esc(p.customer_name)}</b><br><span class="muted small">${esc(p.vehicle_name)}</span></td>
-        <td><span class="badge badge-ok">${money(p.amount)}</span></td>
-        <td>${esc(p.method||'-')}</td>
-        <td><code>${esc(String(p.transaction_id||'').slice(0,8))}</code></td>
-      </tr>`).join('') || '<tr><td colspan="5">Belum ada pembayaran lanjutan yang dicatat.</td></tr>';
-    }
-
-    async function loadServiceHistory(){
-      const {data,error} = await db.from('transactions')
-        .select('id,customer_name,vehicle_name,service_date,service_description,total_bill,paid')
-        .order('service_date',{ascending:false}).limit(1000);
-      if(error){ $('servicehistoryrows').innerHTML = '<tr><td colspan="7">'+esc(error.message)+'</td></tr>'; return; }
-      const q = $('servicehistorysearch').value.trim().toLowerCase();
-      $('servicehistoryrows').innerHTML = (data||[])
-        .filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q))
-        .map(t=>{
-          const sisa = Math.max(0, Number(t.total_bill||0)-Number(t.paid||0));
-          return `<tr>
-            <td>${esc(t.service_date||'-')}</td>
-            <td><b>${esc(t.customer_name)}</b></td>
-            <td>${esc(t.vehicle_name)}</td>
-            <td>${esc(t.service_description||'-')}</td>
-            <td>${money(t.total_bill)}</td>
-            <td>${money(t.paid)}</td>
-            <td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td>
-          </tr>`;
-        }).join('') || '<tr><td colspan="7">Tidak ada riwayat yang cocok.</td></tr>';
-    }
-    $('servicehistorysearch').oninput = loadServiceHistory;
-
-    async function refresh(){
-      let {data,error} = await db.from('transactions').select('total_bill,paid,parts_cost,other_cost');
-      if(error) return;
-      let a = data||[],
-          bill = a.reduce((s,r)=>s + +r.total_bill, 0),
-          paid = a.reduce((s,r)=>s + +r.paid, 0),
-          due = a.reduce((s,r)=>s + Math.max(0, r.total_bill - r.paid), 0),
-          profit = a.reduce((s,r)=>s + r.total_bill - r.parts_cost - r.other_cost, 0);
-      $('billSum').textContent = money(bill);
-      $('paidSum').textContent = money(paid);
-      $('dueSum').textContent = money(due);
-      $('profitSum').textContent = money(profit);
-      $('countSum').textContent = a.length;
-    }
-
-    (async()=>{
-      let {data} = await db.auth.getSession();
-      if(data.session) signed(data.session.user); else loggedout();
-    })();
-    if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  </script>
-</body>
-</html>
+        name, stock:v('ss'), ca

@@ -44,6 +44,8 @@ nav.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
 h2{font-size:17px;color:var(--g2);margin:0 0 10px}
 .card,.line{background:linear-gradient(155deg,var(--p2),var(--p));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--bgold);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
 .calc-banner{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:15px;margin:0 0 14px;background:linear-gradient(115deg,rgba(24,27,44,.95) 0%,rgba(44,32,84,.78) 65%,rgba(28,31,50,.95) 100%);border:1px solid rgba(132,94,232,.36)}
+.edit-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;margin:0 0 14px;background:linear-gradient(115deg,rgba(68,47,12,.92),rgba(42,30,10,.95));border:1px solid rgba(248,221,137,.55)}
+.edit-banner b{color:var(--g2);display:block;font-size:14.5px}.edit-banner span{color:#efe3be;font-size:12.5px}
 .calc-check{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#3fe08f,#24ab67);color:#062314;flex-shrink:0;font-weight:900;font-size:20px}
 .calc-banner b{display:block;font-size:15.5px;color:#fff}.calc-banner span{display:block;font-size:12.5px;color:#c9cee0;margin-top:2px}
 .summary-split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}
@@ -76,7 +78,7 @@ textarea{min-height:76px;resize:vertical}
 button{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0;font-weight:700;margin:4px 4px 4px 0;cursor:pointer}
 .secondary{background:rgba(34,38,52,.90);color:#eef0f6;border:1px solid rgba(255,255,255,.12)}
 .danger{background:linear-gradient(135deg,#99463b,#6f2d24);color:#fff}
-.btn-sm{padding:6px 10px;min-height:32px;font-size:12px;margin:2px 4px 2px 0;border-radius:8px}
+.btn-sm{padding:6px 10px;min-height:32px;font-size:12px;margin:2px 4px 2px 0;border-radius:8px;white-space:nowrap}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
 .btn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.inline-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tablewrap{overflow-x:auto;overscroll-behavior-x:contain;margin-top:8px;border-radius:10px}
@@ -89,10 +91,12 @@ th{color:var(--g2);white-space:nowrap;font-weight:700;background:rgba(255,255,25
 .badge-bad{background:rgba(220,91,82,.18);color:#ffaaa4;border:1px solid rgba(220,91,82,.38)}
 .linehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.linehead b{color:var(--g2)}
 .msg{background:rgba(22,25,36,.96);padding:11px 13px;margin:12px 0 4px;white-space:pre-wrap;border-radius:10px;font-size:13.5px}
-.receipt{background:#fff;color:#151515;border-radius:12px;padding:22px;max-width:620px;margin:18px auto;border:1px solid #ddd}
+.receipt-modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;padding:18px 12px 32px;display:flex;flex-direction:column;align-items:center}
+.receipt-actions{width:100%;max-width:620px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:0 auto 10px;background:rgba(18,21,32,.96);border:1px solid var(--bgold);border-radius:12px;padding:10px 12px}
+.receipt{background:#fff;color:#151515;border-radius:12px;padding:24px;width:100%;max-width:620px;margin:0 auto;border:1px solid #ddd;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .receipt h2,.receipt strong,.receipt h3{color:#111}.receipt .brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.5px;text-align:center}
 .receipt table{color:#111}.receipt td,.receipt th{border-bottom:1px solid #ddd}.receipt th{color:#333}
-.receipt .amount{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.receipt .balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:6px}
+.receipt .amount{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}.receipt .balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:8px}
 button:disabled{opacity:.52;cursor:not-allowed}
 @media(max-width:860px){
   .app-shell{flex-direction:column}
@@ -101,9 +105,16 @@ button:disabled{opacity:.52;cursor:not-allowed}
   nav.side-nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}nav.side-nav::-webkit-scrollbar{display:none}
   .tab{width:auto;flex-shrink:0;padding:8px 12px;min-height:38px;font-size:13px;background:rgba(28,31,45,.82);border:1px solid rgba(255,255,255,.08)}
   .sidebar-footer{flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px}.logout-btn{width:auto;padding:6px 12px;min-height:34px;font-size:12.5px}
-  .workspace{padding:12px}.summary-split{grid-template-columns:1fr}.receipt{padding:15px}
+  .workspace{padding:12px}.summary-split{grid-template-columns:1fr}.receipt{padding:16px}
 }
-@media print{body{background:#fff!important;color:#111!important;padding:0!important}body::before,body::after{display:none!important}body *{visibility:hidden!important}#receipt,#receipt *{visibility:visible!important}#receipt{display:block!important;position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;border:0;box-shadow:none}.no-print{display:none!important}}
+@media print{
+  @page{margin:10mm}
+  body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important}
+  body::before,body::after{display:none!important}
+  #login,#app,.no-print{display:none!important}
+  #receiptModal{display:block!important;position:static!important;background:#fff!important;backdrop-filter:none!important;padding:0!important;overflow:visible!important}
+  #receipt{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+}
 </style>
 </head>
 <body>
@@ -205,6 +216,14 @@ button:disabled{opacity:.52;cursor:not-allowed}
     </section>
 
     <section id="form" class="page hidden">
+      <div id="editBanner" class="edit-banner hidden">
+        <div>
+          <b>✏️ Mode Ubah Transaksi Tersimpan</b>
+          <span id="editBannerText">Sedang mengedit transaksi lama. Perubahan akan menimpa transaksi ini tanpa membuat transaksi baru.</span>
+        </div>
+        <button id="cancelEditBtn" type="button" class="secondary btn-sm">Batal Ubah</button>
+      </div>
+
       <div class="calc-banner">
         <div class="calc-check">✓</div>
         <div><b id="calcBannerTitle">Perhitungan Otomatis Siap!</b><span id="calcBannerSub">Total tagihan dan sisa pembayaran dihitung otomatis.</span></div>
@@ -236,7 +255,7 @@ button:disabled{opacity:.52;cursor:not-allowed}
       </div>
 
       <div class="card">
-        <h2>Input Data Servis per Motor</h2>
+        <h2 id="formHeading">Input Data Servis per Motor</h2>
         <div class="row">
           <div><label>Nama pelanggan</label><input id="cust" placeholder="Contoh: Budi"></div>
           <div><label>Nomor HP</label><input id="phone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
@@ -257,22 +276,6 @@ button:disabled{opacity:.52;cursor:not-allowed}
           <button id="printReceipt" type="button" class="secondary">Pratinjau / Cetak Nota Pelanggan</button>
           <button id="resetform" type="button" class="secondary">Reset Form</button>
         </div>
-        <div id="receipt" class="receipt hidden">
-          <div class="brand">JAMBUAA GARAGE</div>
-          <p style="text-align:center;margin:4px 0 18px">NOTA SERVIS</p>
-          <div class="amount"><span>Pelanggan</span><b id="rcust">-</b></div>
-          <div class="amount" id="rphonewrap"><span>Nomor HP</span><b id="rphone">-</b></div>
-          <div class="amount"><span>Motor</span><b id="rbike">-</b></div>
-          <div class="amount"><span>Tanggal</span><b id="rdate">-</b></div>
-          <div class="amount" id="rdescwrap"><span>Pekerjaan</span><b id="rdesc" style="text-align:right">-</b></div>
-          <h3 style="border-bottom:1px solid #ccc;padding-bottom:7px;margin-bottom:8px">Rincian Sparepart &amp; Biaya</h3>
-          <div id="rparts"></div><div id="rextra"></div><hr>
-          <div class="amount"><span>Total tagihan</span><b id="rbill">Rp0</b></div>
-          <div class="amount"><span>DP / Dibayar</span><b id="rdp">Rp0</b></div>
-          <div class="amount balance"><span>Sisa pembayaran</span><b id="rdue">Rp0</b></div>
-          <p style="text-align:center;margin-top:20px">Terima kasih telah mempercayakan servis motor Anda.<br><b>JAMBUAA GARAGE</b></p>
-          <button type="button" class="no-print" onclick="window.print()">Cetak Nota</button>
-        </div>
         <div id="txmsg" class="msg hidden"></div>
       </div>
     </section>
@@ -281,7 +284,7 @@ button:disabled{opacity:.52;cursor:not-allowed}
       <div class="card">
         <h2>Riwayat Transaksi</h2>
         <input id="search" placeholder="Cari pelanggan, motor, atau deskripsi servis...">
-        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Sparepart</th><th>Tagihan</th><th>DP</th><th>Sisa</th><th>Laba</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Sparepart</th><th>Tagihan</th><th>DP</th><th>Sisa</th><th>Laba</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
       </div>
     </section>
 
@@ -372,10 +375,39 @@ button:disabled{opacity:.52;cursor:not-allowed}
       <div class="card">
         <h2>Riwayat Servis Kendaraan</h2>
         <input id="servicehistorysearch" placeholder="Nama pelanggan / motor / deskripsi">
-        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Motor</th><th>Deskripsi</th><th>Total</th><th>Dibayar</th><th>Sisa</th></tr></thead><tbody id="servicehistoryrows"></tbody></table></div>
+        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Motor</th><th>Deskripsi</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody id="servicehistoryrows"></tbody></table></div>
       </div>
     </section>
   </main>
+</div>
+
+<!-- MODAL NOTA TERPISAH AGAR CETAK TIDAK PERNAH KOSONG/TERPOTONG -->
+<div id="receiptModal" class="receipt-modal hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Nota Servis">
+  <div class="receipt-actions no-print">
+    <div style="font-weight:700;color:var(--g2);font-size:14px">🧾 Pratinjau Nota Pelanggan</div>
+    <div class="inline-flex">
+      <button id="modalPrintBtn" type="button" class="btn-sm">🖨️ Cetak Langsung</button>
+      <button id="modalPopupPrintBtn" type="button" class="secondary btn-sm">🪟 Buka Jendela Cetak</button>
+      <button id="modalCloseBtn" type="button" class="danger btn-sm">✕ Tutup</button>
+    </div>
+  </div>
+  <div id="receipt" class="receipt">
+    <div class="brand">JAMBUAA GARAGE</div>
+    <p style="text-align:center;margin:4px 0 16px;font-weight:600">NOTA SERVIS</p>
+    <div class="amount" id="ridwrap"><span>No. Nota</span><b id="rid">-</b></div>
+    <div class="amount"><span>Pelanggan</span><b id="rcust">-</b></div>
+    <div class="amount" id="rphonewrap"><span>Nomor HP</span><b id="rphone">-</b></div>
+    <div class="amount"><span>Motor</span><b id="rbike">-</b></div>
+    <div class="amount"><span>Tanggal</span><b id="rdate">-</b></div>
+    <div class="amount" id="rdescwrap"><span>Pekerjaan</span><b id="rdesc" style="text-align:right">-</b></div>
+    <div class="amount" id="rnotewrap"><span>Catatan</span><b id="rnote" style="text-align:right">-</b></div>
+    <h3 style="border-bottom:1px solid #ccc;padding-bottom:7px;margin:14px 0 8px">Rincian Sparepart &amp; Biaya</h3>
+    <div id="rparts"></div><div id="rextra"></div><hr style="border:0;border-top:1px solid #ccc;margin:10px 0">
+    <div class="amount"><span>Total tagihan</span><b id="rbill">Rp0</b></div>
+    <div class="amount"><span>DP / Dibayar</span><b id="rdp">Rp0</b></div>
+    <div class="amount balance"><span id="rstatus">Sisa pembayaran</span><b id="rdue">Rp0</b></div>
+    <p style="text-align:center;margin-top:20px;font-size:13px">Terima kasih telah mempercayakan servis motor Anda.<br><b>JAMBUAA GARAGE</b></p>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -407,7 +439,7 @@ $('buydate').value=todayISO();$('date').value=todayISO();$('paydate').value=toda
 function say(id,s,ok=false){const el=$(id);el.textContent=s;el.classList.remove('hidden');el.style.border=ok?'1px solid rgba(47,201,125,.65)':'1px solid rgba(220,91,82,.65)';el.style.color=ok?'#a5f0cb':'#ffb8b2';}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function signed(u){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('out').classList.remove('hidden');$('who').textContent=u.email;refresh();}
-function loggedout(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('out').classList.add('hidden');$('who').textContent='';}
+function loggedout(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('out').classList.remove('hidden');$('out').classList.add('hidden');$('who').textContent='';}
 
 async function doLogin(){
   if($('in').dataset.busy==='1')return;
@@ -422,35 +454,139 @@ $('in').onclick=doLogin;$('password').addEventListener('keydown',e=>{if(e.key===
 $('out').onclick=async()=>{await db.auth.signOut();loggedout();};
 db.auth.onAuthStateChange((e,s)=>s?signed(s.user):loggedout());
 
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+function switchTab(pageId,customTitle){
+  const btn=document.querySelector(`.tab[data-p="${pageId}"]`);
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
-  $(b.dataset.p).classList.remove('hidden');
-  $('pageTitle').textContent=b.dataset.title||b.textContent.trim();
-  if(b.dataset.p==='dash')refresh();
-  if(b.dataset.p==='hist')loadHist();
-  if(b.dataset.p==='stock')loadStock();
-  if(b.dataset.p==='buy')loadPurchases();
-  if(b.dataset.p==='customers')loadMasters();
-  if(b.dataset.p==='finance'){loadDebts();loadPayments();loadServiceHistory();}
-});
-
-let seq=0;
-function renderReceipt(x){
-  if(!$('receipt'))return;
-  const bike=[$('bike').value.trim(),$('plate').value.trim()].filter(Boolean).join(' • ')||'-',ph=$('phone').value.trim(),ds=$('desc').value.trim();
-  $('rcust').textContent=$('cust').value.trim()||'-';$('rphone').textContent=ph||'-';$('rphonewrap').classList.toggle('hidden',!ph);
-  $('rbike').textContent=bike;$('rdate').textContent=$('date').value||'-';$('rdesc').textContent=ds||'-';$('rdescwrap').classList.toggle('hidden',!ds);
-  $('rparts').innerHTML=x.parts.map((p,i)=>`<div class="amount"><span>${i+1}. ${esc(p.name)} (${p.qty} pcs)</span><b>${money(p.qty*p.selling)}</b></div>`).join('')||'<p>-</p>';
-  let ex='';if(v('labor')>0)ex+=`<div class="amount"><span>Biaya jasa servis</span><b>${money(v('labor'))}</b></div>`;
-  if(v('other')>0)ex+=`<div class="amount"><span>Biaya lain-lain</span><b>${money(v('other'))}</b></div>`;
-  $('rextra').innerHTML=ex;$('rbill').textContent=money(x.bill);$('rdp').textContent=money(v('dp'));$('rdue').textContent=money(x.due);
+  $(pageId).classList.remove('hidden');
+  $('pageTitle').textContent=customTitle||(btn?.dataset.title)||btn?.textContent.trim()||'';
+  if(pageId==='dash')refresh();
+  if(pageId==='hist')loadHist();
+  if(pageId==='stock')loadStock();
+  if(pageId==='buy')loadPurchases();
+  if(pageId==='customers')loadMasters();
+  if(pageId==='finance'){loadDebts();loadPayments();loadServiceHistory();}
 }
-function addLine(){
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.p));
+
+let seq=0,editingTxId=null,editingTxOriginal=null;
+
+function parseTxItem(it){
+  return {
+    name:String(it.item_name??it.name??'').trim(),
+    source:it.source??it.item_source??'job',
+    qty:Math.max(1,Number(it.quantity??it.qty??1)),
+    capital:Number(it.capital_price??it.unit_capital_price??it.capital??it.cost??0),
+    selling:Number(it.selling_price??it.unit_selling_price??it.selling??it.price??0)
+  };
+}
+
+async function resolveMasterInfo(t){
+  let phone=t.customer_phone||t.phone||t.master_phone||'';
+  let plate=t.plate_number||t.vehicle_plate||'';
+  if((!phone||!plate)&&t.master_vehicle_id){
+    try{
+      const {data:veh}=await db.from('garage_vehicles').select('plate_number,customer_id').eq('id',t.master_vehicle_id).maybeSingle();
+      if(veh){
+        if(!plate&&veh.plate_number)plate=veh.plate_number;
+        if(!phone&&veh.customer_id){
+          const {data:cust}=await db.from('garage_customers').select('phone').eq('id',veh.customer_id).maybeSingle();
+          if(cust&&cust.phone)phone=cust.phone;
+        }
+      }
+    }catch(e){}
+  }
+  return {phone,plate};
+}
+
+function populateReceipt(d){
+  const bike=[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-';
+  const ph=String(d.phone||'').trim(),ds=String(d.service_description||'').trim(),nt=String(d.notes||'').trim();
+  const idStr=d.id?String(d.id).slice(0,8).toUpperCase():'';
+  $('rid').textContent=idStr||'-';$('ridwrap').classList.toggle('hidden',!idStr);
+  $('rcust').textContent=d.customer_name||'-';
+  $('rphone').textContent=ph||'-';$('rphonewrap').classList.toggle('hidden',!ph);
+  $('rbike').textContent=bike;
+  $('rdate').textContent=d.service_date||'-';
+  $('rdesc').textContent=ds||'-';$('rdescwrap').classList.toggle('hidden',!ds);
+  $('rnote').textContent=nt||'-';$('rnotewrap').classList.toggle('hidden',!nt);
+
+  const parts=(d.parts||[]).filter(p=>p.name);
+  const partsSubtotal=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0));
+  const hasItemPrices=parts.some(p=>p.selling>0);
+  let rpartsHtml=parts.map((p,i)=>{
+    const lineTotal=Number(p.qty||1)*Number(p.selling||0);
+    return `<div class="amount"><span>${i+1}. ${esc(p.name)} (${p.qty} pcs)</span><b>${hasItemPrices?money(lineTotal):'-'}</b></div>`;
+  }).join('');
+  if(!hasItemPrices&&partsSubtotal>0){
+    rpartsHtml+=`<div class="amount"><span>Total sparepart</span><b>${money(partsSubtotal)}</b></div>`;
+  }
+  $('rparts').innerHTML=rpartsHtml||'<p class="muted">-</p>';
+
+  let ex='';
+  if(Number(d.labor_cost||0)>0)ex+=`<div class="amount"><span>Biaya jasa servis</span><b>${money(d.labor_cost)}</b></div>`;
+  if(Number(d.other_cost||0)>0)ex+=`<div class="amount"><span>Biaya lain-lain</span><b>${money(d.other_cost)}</b></div>`;
+  $('rextra').innerHTML=ex;
+
+  const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);
+  $('rbill').textContent=money(bill);
+  $('rdp').textContent=money(dp);
+  $('rstatus').textContent=due===0?'Status Pembayaran':'Sisa pembayaran';
+  $('rdue').textContent=due===0?'LUNAS':money(due);
+}
+
+function openReceiptModal(d,autoPrint=false){
+  populateReceipt(d);
+  $('receiptModal').classList.remove('hidden');
+  $('receiptModal').scrollTop=0;
+  if(autoPrint){
+    setTimeout(()=>{try{window.print();}catch(e){}},180);
+  }
+}
+function closeReceiptModal(){$('receiptModal').classList.add('hidden');}
+function openPrintPopup(){
+  const html=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Nota Servis - JAMBUAA GARAGE</title><style>body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#151515;margin:0;padding:18px}.receipt{max-width:580px;margin:0 auto}.brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.5px;text-align:center}.amount{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}.balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:8px}h3{border-bottom:1px solid #ccc;padding-bottom:7px;margin:14px 0 8px}hr{border:0;border-top:1px solid #ccc;margin:10px 0}</style></head><body><div class="receipt">${$('receipt').innerHTML}</div><script>window.onload=function(){setTimeout(function(){window.print();},150);};<\/script></body></html>`;
+  const w=window.open('','_blank','width=720,height=840');
+  if(!w){alert('Pop-up diblokir browser. Gunakan tombol "Cetak Langsung" atau izinkan pop-up.');return;}
+  w.document.open();w.document.write(html);w.document.close();
+}
+$('modalPrintBtn').onclick=()=>window.print();
+$('modalPopupPrintBtn').onclick=openPrintPopup;
+$('modalCloseBtn').onclick=closeReceiptModal;
+$('receiptModal').addEventListener('click',e=>{if(e.target===$('receiptModal'))closeReceiptModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('receiptModal').classList.contains('hidden'))closeReceiptModal();});
+
+function currentFormReceiptData(){
+  const x=calc();
+  return {
+    id:editingTxId||null,
+    customer_name:$('cust').value.trim()||'-',
+    phone:$('phone').value.trim(),
+    vehicle_name:$('bike').value.trim()||'-',
+    plate_number:$('plate').value.trim(),
+    service_date:$('date').value||todayISO(),
+    service_description:$('desc').value.trim(),
+    notes:$('notes').value.trim(),
+    parts:x.parts,
+    labor_cost:v('labor'),
+    other_cost:v('other'),
+    total_bill:x.bill,
+    paid:v('dp')
+  };
+}
+
+function addLine(preset=null){
   let id=++seq,e=document.createElement('div');e.className='line';
   e.innerHTML=`<div class="linehead"><b>Sparepart #${id}</b><button type="button" class="danger btn-sm rm">Hapus</button></div><div class="row"><div><label>Nama sparepart</label><input class="nm" placeholder="Contoh: Oli mesin"></div><div><label>Sumber</label><select class="source"><option value="job">Pembelian khusus</option><option value="stock">Ready stock</option></select></div><div><label>Jumlah</label><input class="qty" type="number" min="1" value="1"></div><div><label>Modal/unit</label><input class="capital money-input" type="text" inputmode="numeric" value="0"></div><div><label>Jual/unit</label><input class="selling money-input" type="text" inputmode="numeric" value="0"></div></div><p class="muted small subtotal">Subtotal -</p>`;
+  if(preset){
+    e.querySelector('.nm').value=preset.name||'';
+    e.querySelector('.source').value=preset.source==='stock'?'stock':'job';
+    e.querySelector('.qty').value=Math.max(1,Number(preset.qty||1));
+    e.querySelector('.capital').value=String(Math.max(0,Number(preset.capital||0)));
+    e.querySelector('.selling').value=String(Math.max(0,Number(preset.selling||0)));
+  }
   $('lines').append(e);bindMoneyInputs(e);
-  e.querySelectorAll('input').forEach(x=>{if(!x.classList.contains('money-input'))x.oninput=calc;});
+  e.querySelectorAll('input,select').forEach(x=>{if(!x.classList.contains('money-input'))x.oninput=calc;});
   e.querySelector('.rm').onclick=()=>{e.remove();calc();};calc();
 }
 function partData(){return [...$('lines').children].map(e=>({name:e.querySelector('.nm').value.trim(),source:e.querySelector('.source').value,qty:Math.max(1,Number(e.querySelector('.qty').value||1)),capital:digits(e.querySelector('.capital').value),selling:digits(e.querySelector('.selling').value)})).filter(x=>x.name);}
@@ -472,13 +608,80 @@ function calc(){
   $('cardPartsList').innerHTML=items.join('')||'<li><span class="check-dot">•</span><span class="muted">Belum ada item</span></li>';
   $('calcBannerTitle').textContent=bill>0?'Perhitungan Berhasil!':'Perhitungan Otomatis Siap!';
   $('calcBannerSub').textContent=bill>0?'Total tagihan dan sisa pembayaran dihitung otomatis.':'Isi data motor, sparepart, dan jasa.';
-  const data={cap,sell,bill,due,parts};renderReceipt(data);return data;
+  return {cap,sell,bill,due,parts};
 }
-$('add').onclick=addLine;['labor','other','dp','cust','phone','bike','plate','date','desc'].forEach(id=>$(id).addEventListener('input',calc));
-$('printReceipt').onclick=()=>{$('receipt').classList.remove('hidden');renderReceipt(calc());$('receipt').scrollIntoView({behavior:'smooth',block:'start'});};
-$('cardPrintBtn').onclick=()=>$('printReceipt').click();
-$('resetform').onclick=()=>{['cust','phone','bike','plate','desc','notes'].forEach(id=>$(id).value='');['labor','other','dp'].forEach(id=>{$(id).value='0';formatRupiahInput($(id));});$('date').value=todayISO();$('lines').innerHTML='';seq=0;addLine();$('receipt').classList.add('hidden');$('txmsg').classList.add('hidden');calc();};
+$('add').onclick=()=>addLine();
+['labor','other','dp','cust','phone','bike','plate','date','desc'].forEach(id=>$(id).addEventListener('input',calc));
+$('printReceipt').onclick=()=>openReceiptModal(currentFormReceiptData(),false);
+$('cardPrintBtn').onclick=()=>openReceiptModal(currentFormReceiptData(),true);
+
+function setEditMode(txObj=null){
+  editingTxId=txObj?txObj.id:null;
+  editingTxOriginal=txObj||null;
+  const isEdit=!!editingTxId;
+  $('editBanner').classList.toggle('hidden',!isEdit);
+  $('formHeading').textContent=isEdit?'Ubah Data Servis per Motor':'Input Data Servis per Motor';
+  $('save').textContent=isEdit?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';
+  if(isEdit){
+    $('editBannerText').textContent=`ID: ${String(txObj.id).slice(0,8).toUpperCase()} • ${txObj.customer_name} (${txObj.vehicle_name}). Perubahan langsung memperbarui transaksi ini.`;
+  }
+}
+
+function resetTxForm(){
+  setEditMode(null);
+  ['cust','phone','bike','plate','desc','notes'].forEach(id=>$(id).value='');
+  ['labor','other','dp'].forEach(id=>{$(id).value='0';formatRupiahInput($(id));});
+  $('date').value=todayISO();$('lines').innerHTML='';seq=0;addLine();
+  $('txmsg').classList.add('hidden');calc();
+}
+$('resetform').onclick=resetTxForm;
+$('cancelEditBtn').onclick=resetTxForm;
 addLine();
+
+async function insertTransactionItemsSmart(txId,parts,sample){
+  const capKey=sample&&('unit_capital_price' in sample)?'unit_capital_price':(sample&&('cost' in sample)?'cost':'capital_price');
+  const sellKey=sample&&('unit_selling_price' in sample)?'unit_selling_price':(sample&&('price' in sample)?'price':'selling_price');
+  const srcKey=sample&&('item_source' in sample)?'item_source':'source';
+  const build=(withSource,withPrices)=>parts.map(p=>{
+    const row={transaction_id:txId,item_name:p.name,quantity:p.qty};
+    if(withSource)row[srcKey]=p.source;
+    if(withPrices){row[capKey]=p.capital;row[sellKey]=p.selling;}
+    return row;
+  });
+  let r=await db.from('transaction_items').insert(build(true,true));
+  if(r.error&&/column|schema/i.test(r.error.message)){
+    r=await db.from('transaction_items').insert(build(false,true));
+    if(r.error&&/column|schema/i.test(r.error.message)){
+      r=await db.from('transaction_items').insert(build(false,false));
+    }
+  }
+  if(r.error)throw new Error('Item sparepart gagal disimpan: '+r.error.message);
+}
+
+async function adjustStockDiffOnEdit(oldItems,newParts){
+  const hasSourceInfo=oldItems.some(it=>('source' in it)||('item_source' in it));
+  const delta=new Map();
+  if(hasSourceInfo){
+    oldItems.forEach(it=>{
+      const p=parseTxItem(it);
+      if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();delta.set(k,{name:p.name,diff:(delta.get(k)?.diff||0)+p.qty});}
+    });
+    newParts.forEach(p=>{
+      if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();delta.set(k,{name:p.name,diff:(delta.get(k)?.diff||0)-p.qty});}
+    });
+  }
+  const warnings=[];
+  for(const entry of delta.values()){
+    if(entry.diff===0)continue;
+    const {data:sp}=await db.from('spareparts').select('id,name,stock').ilike('name',entry.name).limit(1).maybeSingle();
+    if(sp){
+      const nextStock=Number(sp.stock||0)+entry.diff;
+      if(nextStock<0)warnings.push(`Stok "${sp.name}" kurang (sisa jadi 0).`);
+      await db.from('spareparts').update({stock:Math.max(0,nextStock)}).eq('id',sp.id);
+    }
+  }
+  return warnings;
+}
 
 $('save').onclick=async()=>{
   if($('save').dataset.busy==='1')return;
@@ -486,31 +689,137 @@ $('save').onclick=async()=>{
   if(!c||!bike){say('txmsg','Isi nama pelanggan dan motor.');return;}
   if(!x.parts.length){say('txmsg','Masukkan minimal satu sparepart.');return;}
   if(v('dp')>x.bill){say('txmsg','DP melebihi total tagihan.');return;}
+  const isEdit=!!editingTxId;
   try{
-    $('save').dataset.busy='1';$('save').disabled=true;$('save').textContent='Menyimpan…';
-    let r=await db.rpc('create_service_transaction_v10',{p_customer_name:c,p_master_phone:$('phone').value.trim()||null,p_vehicle_name:bike,p_plate_number:$('plate').value.trim()||null,p_service_description:$('desc').value.trim()||'Servis motor',p_labor_cost:v('labor'),p_other_cost:v('other'),p_parts_cost:x.cap,p_total_bill:x.bill,p_paid:v('dp'),p_service_date:$('date').value||todayISO(),p_notes:$('notes').value.trim()||null,p_parts:x.parts});
-    if(r.error)throw new Error(r.error.message);
-    let p=r.data||{},w=Array.isArray(p.warnings)?p.warnings:[];
-    say('txmsg','Transaksi tersimpan. ID: '+(p.transaction_id||'-')+(w.length?' '+w.join(' '):''),true);
-    refresh();loadHist();loadStock();loadPurchases();
+    $('save').dataset.busy='1';$('save').disabled=true;$('save').textContent=isEdit?'Memperbarui…':'Menyimpan…';
+    if(!isEdit){
+      let r=await db.rpc('create_service_transaction_v10',{p_customer_name:c,p_master_phone:$('phone').value.trim()||null,p_vehicle_name:bike,p_plate_number:$('plate').value.trim()||null,p_service_description:$('desc').value.trim()||'Servis motor',p_labor_cost:v('labor'),p_other_cost:v('other'),p_parts_cost:x.cap,p_total_bill:x.bill,p_paid:v('dp'),p_service_date:$('date').value||todayISO(),p_notes:$('notes').value.trim()||null,p_parts:x.parts});
+      if(r.error)throw new Error(r.error.message);
+      let p=r.data||{},w=Array.isArray(p.warnings)?p.warnings:[];
+      say('txmsg','Transaksi tersimpan. ID: '+(p.transaction_id||'-')+(w.length?' '+w.join(' '):''),true);
+    }else{
+      const orig=editingTxOriginal||{};
+      const payload={
+        customer_name:c,
+        vehicle_name:bike,
+        service_description:$('desc').value.trim()||'Servis motor',
+        labor_cost:v('labor'),
+        other_cost:v('other'),
+        parts_cost:x.cap,
+        total_bill:x.bill,
+        paid:v('dp'),
+        service_date:$('date').value||todayISO(),
+        notes:$('notes').value.trim()||null
+      };
+      if('plate_number' in orig)payload.plate_number=$('plate').value.trim()||null;
+      if('master_phone' in orig)payload.master_phone=$('phone').value.trim()||null;
+      if('customer_phone' in orig)payload.customer_phone=$('phone').value.trim()||null;
+      if('phone' in orig)payload.phone=$('phone').value.trim()||null;
+
+      const {data:upd,error:updErr}=await db.from('transactions').update(payload).eq('id',editingTxId).select();
+      if(updErr)throw new Error(updErr.message);
+      if(!upd||!upd.length)throw new Error('Izin UPDATE (RLS) tabel transactions belum aktif di Supabase.');
+
+      const {error:delItemErr}=await db.from('transaction_items').delete().eq('transaction_id',editingTxId);
+      if(delItemErr)throw new Error('Gagal memperbarui item lama: '+delItemErr.message);
+
+      const oldItems=orig.transaction_items||[];
+      await insertTransactionItemsSmart(editingTxId,x.parts,oldItems[0]||null);
+      const stockWarnings=await adjustStockDiffOnEdit(oldItems,x.parts);
+
+      await db.from('payment_records').update({customer_name:c,vehicle_name:bike}).eq('transaction_id',editingTxId);
+      if(orig.master_vehicle_id){
+        try{
+          const {data:veh}=await db.from('garage_vehicles').select('id,customer_id').eq('id',orig.master_vehicle_id).maybeSingle();
+          if(veh){
+            await db.from('garage_vehicles').update({vehicle_name:bike,plate_number:$('plate').value.trim()||null}).eq('id',veh.id);
+            if(veh.customer_id)await db.from('garage_customers').update({name:c,phone:$('phone').value.trim()||null}).eq('id',veh.customer_id);
+          }
+        }catch(e){}
+      }
+
+      const savedId=editingTxId;
+      say('txmsg','Perubahan transaksi tersimpan! ID: '+savedId+(stockWarnings.length?' '+stockWarnings.join(' '):''),true);
+      setEditMode(null);
+    }
+    await Promise.all([refresh(),loadHist(),loadStock(),loadPurchases(),loadDebts(),loadPayments(),loadServiceHistory()]);
   }catch(e){say('txmsg','Gagal: '+e.message);}
-  finally{$('save').dataset.busy='0';$('save').disabled=false;$('save').textContent='Simpan Transaksi Motor';}
+  finally{$('save').dataset.busy='0';$('save').disabled=false;$('save').textContent=editingTxId?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';}
 };
 
 let tx=[];
 async function loadHist(){
-  let {data,error}=await db.from('transactions').select('*,transaction_items(item_name,quantity)').order('service_date',{ascending:false}).limit(300);
-  if(error){$('rows').innerHTML='<tr><td colspan="7">'+esc(error.message)+'</td></tr>';return;}
+  let {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(300);
+  if(error){$('rows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
   tx=data||[];renderHist();
 }
 function renderHist(){
   let q=$('search').value.toLowerCase();
   $('rows').innerHTML=tx.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
     let sisa=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
-    return `<tr><td>${esc(t.service_date)}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${(t.transaction_items||[]).map(p=>esc(p.item_name)+' × '+p.quantity).join('<br>')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td><td>${money(t.total_bill-t.parts_cost-t.other_cost)}</td></tr>`;
-  }).join('')||'<tr><td colspan="7">Belum ada transaksi.</td></tr>';
+    return `<tr><td>${esc(t.service_date)}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${(t.transaction_items||[]).map(p=>esc(p.item_name)+' × '+p.quantity).join('<br>')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td><td>${money(t.total_bill-t.parts_cost-t.other_cost)}</td><td><button type="button" class="secondary btn-sm" data-reprint="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-edit-tx="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
+  }).join('')||'<tr><td colspan="8">Belum ada transaksi.</td></tr>';
+  $('rows').querySelectorAll('[data-reprint]').forEach(b=>b.onclick=()=>reprintById(b.dataset.reprint));
+  $('rows').querySelectorAll('[data-edit-tx]').forEach(b=>b.onclick=()=>startEditById(b.dataset.editTx));
 }
 $('search').oninput=renderHist;
+
+async function fetchTxById(id){
+  let found=tx.find(x=>x.id===id)||serviceHistData.find(x=>x.id===id);
+  if(found&&Array.isArray(found.transaction_items))return found;
+  const {data,error}=await db.from('transactions').select('*,transaction_items(*)').eq('id',id).maybeSingle();
+  if(error||!data)throw new Error(error?.message||'Transaksi tidak ditemukan.');
+  return data;
+}
+
+async function reprintById(id){
+  try{
+    const t=await fetchTxById(id);
+    const info=await resolveMasterInfo(t);
+    const parts=(t.transaction_items||[]).map(parseTxItem);
+    openReceiptModal({
+      id:t.id,
+      customer_name:t.customer_name,
+      phone:info.phone,
+      vehicle_name:t.vehicle_name,
+      plate_number:info.plate,
+      service_date:t.service_date,
+      service_description:t.service_description,
+      notes:t.notes,
+      parts,
+      labor_cost:Number(t.labor_cost||0),
+      other_cost:Number(t.other_cost||0),
+      total_bill:Number(t.total_bill||0),
+      paid:Number(t.paid||0)
+    },false);
+  }catch(e){alert('Gagal memuat nota: '+e.message);}
+}
+
+async function startEditById(id){
+  try{
+    const t=await fetchTxById(id);
+    const info=await resolveMasterInfo(t);
+    switchTab('form','Ubah Transaksi');
+    setEditMode(t);
+    $('cust').value=t.customer_name||'';
+    $('phone').value=info.phone||'';
+    $('bike').value=t.vehicle_name||'';
+    $('plate').value=info.plate||'';
+    $('date').value=String(t.service_date||todayISO()).slice(0,10);
+    $('labor').value=String(Math.max(0,Number(t.labor_cost||0)));formatRupiahInput($('labor'));
+    $('other').value=String(Math.max(0,Number(t.other_cost||0)));formatRupiahInput($('other'));
+    $('dp').value=String(Math.max(0,Number(t.paid||0)));formatRupiahInput($('dp'));
+    $('desc').value=t.service_description||'';
+    $('notes').value=t.notes||'';
+    $('lines').innerHTML='';seq=0;
+    const items=(t.transaction_items||[]).map(parseTxItem);
+    if(items.length)items.forEach(p=>addLine(p));
+    else addLine();
+    $('txmsg').classList.add('hidden');
+    calc();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){alert('Gagal membuka transaksi untuk diubah: '+e.message);}
+}
 
 async function loadStock(){
   let {data,error}=await db.from('spareparts').select('*').order('name');
@@ -652,16 +961,24 @@ async function loadPayments(){
   if(error){$('payrows').innerHTML='<tr><td colspan="5">'+esc(error.message)+'</td></tr>';return;}
   $('payrows').innerHTML=(data||[]).map(p=>`<tr><td>${esc(p.payment_date||'-')}</td><td><b>${esc(p.customer_name)}</b><br><span class="muted small">${esc(p.vehicle_name)}</span></td><td><span class="badge badge-ok">${money(p.amount)}</span></td><td>${esc(p.method||'-')}</td><td><code>${esc(String(p.transaction_id||'').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="5">Belum ada pembayaran.</td></tr>';
 }
+
+let serviceHistData=[];
 async function loadServiceHistory(){
-  const {data,error}=await db.from('transactions').select('id,customer_name,vehicle_name,service_date,service_description,total_bill,paid').order('service_date',{ascending:false}).limit(1000);
-  if(error){$('servicehistoryrows').innerHTML='<tr><td colspan="7">'+esc(error.message)+'</td></tr>';return;}
-  const q=$('servicehistorysearch').value.trim().toLowerCase();
-  $('servicehistoryrows').innerHTML=(data||[]).filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
-    const sisa=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
-    return `<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b></td><td>${esc(t.vehicle_name)}</td><td>${esc(t.service_description||'-')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td></tr>`;
-  }).join('')||'<tr><td colspan="7">Tidak ada riwayat cocok.</td></tr>';
+  const {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(1000);
+  if(error){$('servicehistoryrows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
+  serviceHistData=data||[];
+  renderServiceHistory();
 }
-$('servicehistorysearch').oninput=loadServiceHistory;
+function renderServiceHistory(){
+  const q=$('servicehistorysearch').value.trim().toLowerCase();
+  $('servicehistoryrows').innerHTML=serviceHistData.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
+    const sisa=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
+    return `<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b></td><td>${esc(t.vehicle_name)}</td><td>${esc(t.service_description||'-')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td><td><button type="button" class="secondary btn-sm" data-reprint-sh="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-edit-sh="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
+  }).join('')||'<tr><td colspan="8">Tidak ada riwayat cocok.</td></tr>';
+  $('servicehistoryrows').querySelectorAll('[data-reprint-sh]').forEach(b=>b.onclick=()=>reprintById(b.dataset.reprintSh));
+  $('servicehistoryrows').querySelectorAll('[data-edit-sh]').forEach(b=>b.onclick=()=>startEditById(b.dataset.editSh));
+}
+$('servicehistorysearch').oninput=renderServiceHistory;
 
 /* Rincian Mingguan, Bulanan & Reset Data */
 let dashTx=[],reportMode='weekly';

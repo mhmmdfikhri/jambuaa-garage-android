@@ -487,7 +487,7 @@
           <div id="smsg" class="msg hidden"></div>
         </div>
         <div class="card">
-          <h2>Daftar Stok</h2>
+<h2>Daftar Stok</h2>
           <div id="stocklistmsg" class="msg hidden"></div>
           <div class="tablewrap">
             <table>
@@ -526,7 +526,7 @@
         </div>
 
         <div class="card">
-          <h2>Riwayat Pembelian</h2>
+        <h2>Riwayat Pembelian</h2>
           <div id="buylistmsg" class="msg hidden"></div>
           <div class="tablewrap">
             <table>
@@ -573,6 +573,7 @@
           <h2>Piutang Pelanggan</h2>
           <p class="muted small">Daftar transaksi yang masih memiliki sisa tagihan. Pilih transaksi untuk mencatat pembayaran berikutnya atau hapus data piutang.</p>
           <input id="debtsearch" placeholder="Cari pelanggan atau motor...">
+          <div id="debmsg" class="msg hidden"></div>
           <div id="debmsg" class="msg hidden"></div>
           <div class="tablewrap">
             <table>
@@ -880,30 +881,6 @@
     };
 
     let tx = [];
-    async function loadHist(){
-      let {data,error} = await db.from('transactions').select('*,transaction_items(item_name,quantity)').order('service_date',{ascending:false}).limit(300);
-      if(error){ $('rows').innerHTML = '<tr><td colspan="7">'+esc(error.message)+'</td></tr>'; return; }
-      tx = data||[];
-      renderHist();
-    }
-
-    function renderHist(){
-      let q = $('search').value.toLowerCase();
-      $('rows').innerHTML = tx.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
-        let sisa = Math.max(0, Number(t.total_bill||0) - Number(t.paid||0));
-        return `<tr>
-          <td>${esc(t.service_date)}</td>
-          <td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td>
-          <td>${(t.transaction_items||[]).map(p=>esc(p.item_name)+' × '+p.quantity).join('<br>')}</td>
-          <td>${money(t.total_bill)}</td>
-          <td>${money(t.paid)}</td>
-          <td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td>
-          <td>${money(t.total_bill - t.parts_cost - t.other_cost)}</td>
-        </tr>`;
-      }).join('') || '<tr><td colspan="7">Belum ada transaksi.</td></tr>';
-    }
-    $('search').oninput = renderHist;
-
     async function loadStock(){
       let {data,error} = await db.from('spareparts').select('*').order('name');
       if(error){ $('stockrows').innerHTML = '<tr><td colspan="6">'+esc(error.message)+'</td></tr>'; return; }
@@ -938,9 +915,135 @@
         say('stocklistmsg', 'Gagal menghapus stok: ' + e.message);
       }
     }
+    $('search').oninput = renderHist;
 
-    $('saves').onclick = async()=>{
-      let name = $('sn').value.trim();
-      if(!name){ say('smsg','Nama sparepart wajib diisi'); return; }
-      let {error} = await db.from('spareparts').insert({
-        name, stock:v('ss'), ca
+async function loadPurchases(){
+      let {data,error} = await db.from('purchase_records').select('*').order('purchase_date',{ascending:false}).limit(300);
+      if(error){
+        $('buyrows').innerHTML = '<tr><td colspan="8">'+esc(error.message)+'<br>Pastikan SQL tambahan V6/V10 sudah dijalankan di Supabase.</td></tr>';
+        return;
+      }
+      $('buyrows').innerHTML = (data||[]).map(r=>`<tr>
+        <td>${esc(r.purchase_date)}</td>
+        <td>${r.purchase_type==='stock'?'<span class="badge badge-ok">Stok bengkel</span>':'<span class="badge badge-warn">Pekerjaan</span>'}</td>
+        <td>${esc(r.item_name)}</td>
+        <td>${esc(r.store_name||'-')}</td>
+        <td>${r.quantity}</td>
+        <td>${money(r.unit_cost)}</td>
+        <td>${esc(r.job_reference||'-')}</td>
+        <td><button type="button" class="danger btn-sm" data-del-buy="${esc(r.id)}" data-del-type="${esc(r.purchase_type)}" data-del-name="${esc(r.item_name)}">Hapus</button></td>
+      </tr>`).join('') || '<tr><td colspan="8">Belum ada pembelian.</td></tr>';
+      $('buyrows').querySelectorAll('[data-del-buy]').forEach(b=>{
+        b.onclick = ()=>deletePurchase(b.dataset.delBuy, b.dataset.delType, b.dataset.delName);
+      });
+    }
+
+    async function deletePurchase(id, type, name){
+      const msg = type==='stock'
+        ? `Hapus catatan pembelian stok "${name}"?\n\nCatatan: Ini hanya menghapus riwayat pembelian, stok barang saat ini tidak otomatis berkurang.`
+        : `Hapus data pembelian khusus "${name}" secara permanen?`;
+      if(!confirm(msg)) return;
+      $('buylistmsg').classList.add('hidden');
+      try{
+        const {data, error} = await db.from('purchase_records').delete().eq('id', id).select();
+        if(error) throw error;
+        if(!data || !data.length) throw new Error('Data tidak terhapus. Pastikan izin DELETE (RLS) tabel purchase_records sudah aktif di Supabase.');
+        say('buylistmsg', `Data pembelian "${name}" berhasil dihapus.`, true);
+        await loadPurchases();
+      }catch(e){
+        say('buylistmsg', 'Gagal menghapus data pembelian: ' + e.message);
+      }
+    }
+
+    async function loadMasters(){
+      const [{data:customers,error:ce},{data:vehicles,error:ve}] = await Promise.all([
+        db.from('garage_customers').select('id,name,phone,created_at').order('name').limit(1000),
+        db.from('garage_vehicles').select('id,customer_id,vehicle_name,plate_number,created_at').order('vehicle_name').limit(2000)
+      ]);
+      if(ce||ve){ $('masterrows').innerHTML = '<tr><td colspan="6">'+esc((ce||ve).message)+'</td></tr>'; return; }
+      const byCustomer = new Map((customers||[]).map(c=>[c.id, c]));
+      const rows = (vehicles||[]).map(v=>({c:byCustomer.get(v.customer_id), v})).filter(x=>x.c);
+      const q = $('mastersearch').value.toLowerCase();
+      $('masterrows').innerHTML = rows
+        .filter(x=>[x.c.name, x.c.phone, x.v.vehicle_name, x.v.plate_number].join(' ').toLowerCase().includes(q))
+        .map(x=>`<tr>
+          <td><b>${esc(x.c.name)}</b></td>
+          <td>${esc(x.c.phone||'-')}</td>
+          <td>${esc(x.v.vehicle_name)}</td>
+          <td>${esc(x.v.plate_number||'-')}</td>
+          <td>${esc(String(x.v.created_at||'').slice(0,10))}</td>
+          <td><button type="button" class="danger btn-sm" data-del-vehicle="${esc(x.v.id)}" data-del-cust="${esc(x.c.id)}" data-del-label="${esc(x.c.name + ' - ' + x.v.vehicle_name)}">Hapus</button></td>
+        </tr>`).join('') || '<tr><td colspan="6">Belum ada data pelanggan/kendaraan.</td></tr>';
+      $('masterrows').querySelectorAll('[data-del-vehicle]').forEach(b=>{
+        b.onclick = ()=>deleteMaster(b.dataset.delVehicle, b.dataset.delCust, b.dataset.delLabel);
+      });
+    }
+
+    async function deleteMaster(vehicleId, customerId, label){
+      if(!confirm(`Hapus data pelanggan & motor "${label}"?\n\nJika ini adalah satu-satunya motor milik pelanggan tersebut, data pelanggan juga akan ikut dihapus.`)) return;
+      $('masterlistmsg').classList.add('hidden');
+      try{
+        await db.from('transactions').update({ master_vehicle_id: null }).eq('master_vehicle_id', vehicleId);
+        const {data:delV, error:errV} = await db.from('garage_vehicles').delete().eq('id', vehicleId).select();
+        if(errV) throw errV;
+        if(!delV || !delV.length) throw new Error('Data tidak terhapus. Pastikan izin DELETE (RLS) tabel garage_vehicles sudah aktif di Supabase.');
+
+        const {data:remV} = await db.from('garage_vehicles').select('id').eq('customer_id', customerId).limit(1);
+        if(!remV || remV.length === 0){
+          await db.from('garage_customers').delete().eq('id', customerId);
+        }
+        say('masterlistmsg', `Data "${label}" berhasil dihapus.`, true);
+        await loadMasters();
+      }catch(e){
+        say('masterlistmsg', 'Gagal menghapus data pelanggan: ' + e.message);
+      }
+    }async function loadDebts(){
+      const {data,error} = await db.from('transactions')
+        .select('id,customer_name,vehicle_name,service_date,total_bill,paid,master_vehicle_id')
+        .order('service_date',{ascending:false}).limit(1000);
+      if(error){ $('debrows').innerHTML = '<tr><td colspan="6">'+esc(error.message)+'</td></tr>'; return; }
+      debtTransactions = (data||[]).filter(t=>Number(t.total_bill||0) > Number(t.paid||0));
+      const q = $('debtsearch').value.trim().toLowerCase();
+      $('debrows').innerHTML = debtTransactions
+        .filter(t=>[t.customer_name,t.vehicle_name].join(' ').toLowerCase().includes(q))
+        .map(t=>`<tr>
+          <td>${esc(t.service_date||'-')}</td>
+          <td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td>
+          <td>${money(t.total_bill)}</td>
+          <td>${money(t.paid)}</td>
+          <td><span class="badge badge-warn">${money(Math.max(0, Number(t.total_bill)-Number(t.paid)))}</span></td>
+          <td>
+            <button type="button" class="secondary btn-sm" data-debt="${esc(t.id)}">Pilih</button>
+            <button type="button" class="danger btn-sm" data-del-debt="${esc(t.id)}" data-del-label="${esc(t.customer_name + ' - ' + t.vehicle_name)}">Hapus</button>
+          </td>
+        </tr>`).join('') || '<tr><td colspan="6">Tidak ada piutang yang tersisa.</td></tr>';
+      $('debrows').querySelectorAll('[data-debt]').forEach(b=>b.onclick = ()=>selectDebt(b.dataset.debt));
+      $('debrows').querySelectorAll('[data-del-debt]').forEach(b=>b.onclick = ()=>deleteDebt(b.dataset.delDebt, b.dataset.delLabel));
+    }
+
+    async function deleteDebt(id, label){
+      if(!confirm(`Hapus data pinjaman/piutang "${label}"?\n\nPerhatian: Transaksi beserta rincian sparepart dan riwayat pembayarannya akan dihapus permanen.`)) return;
+      $('debmsg').classList.add('hidden');
+      try{
+        await db.from('payment_records').delete().eq('transaction_id', id);
+        await db.from('transaction_items').delete().eq('transaction_id', id);
+        const {data, error} = await db.from('transactions').delete().eq('id', id).select();
+        if(error) throw error;
+        if(!data || !data.length) throw new Error('Data tidak terhapus. Pastikan izin DELETE (RLS) tabel transactions sudah aktif di Supabase.');
+
+        if(selectedDebt && selectedDebt.id === id){
+          selectedDebt = null;
+          $('selecteddebt').textContent = 'Pilih transaksi dari daftar piutang di atas.';
+          $('savepayment').disabled = true;
+          $('payfull').disabled = true;
+          $('payamount').value = '0';
+          formatRupiahInput($('payamount'));
+        }
+        say('debmsg', `Data pinjaman/piutang "${label}" berhasil dihapus.`, true);
+        await Promise.all([loadDebts(), loadPayments(), loadServiceHistory(), loadHist(), refresh()]);
+      }catch(e){
+        say('debmsg', 'Gagal menghapus pinjaman/piutang: ' + e.message);
+      }
+    }
+
+    

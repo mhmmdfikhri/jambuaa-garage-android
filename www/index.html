@@ -10,118 +10,102 @@
 <link rel="icon" type="image/png" href="logi.png">
 <link rel="apple-touch-icon" href="logi.png">
 <style>
-:root{--bg:#06070c;--p:rgba(17,19,29,.90);--p2:rgba(24,27,41,.94);--g:#e5b84b;--g2:#f8dd89;--t:#f5f3ec;--m:#9ca3b5;--l:rgba(255,255,255,.09);--bgold:rgba(229,184,75,.28);--ok:#2fc97d;--warn:#e59d3c;--bad:#dc5b52}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior-y:contain;padding-bottom:env(safe-area-inset-bottom,16px);position:relative;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(640px circle at 92% 6%,rgba(120,76,225,.20),transparent 58%),radial-gradient(560px circle at 12% 14%,rgba(229,184,75,.14),transparent 58%),linear-gradient(180deg,#090b12 0%,#05060a 100%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px}
+:root{--bg:#06070c;--p:rgba(17,19,29,.92);--p2:rgba(24,27,41,.95);--g:#e5b84b;--g2:#f8dd89;--t:#f5f3ec;--m:#9ca3b5;--l:rgba(255,255,255,.09);--bgold:rgba(229,184,75,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior-y:contain;padding-bottom:env(safe-area-inset-bottom,16px);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(640px circle at 92% 6%,rgba(120,76,225,.20),transparent 58%),radial-gradient(560px circle at 12% 14%,rgba(229,184,75,.14),transparent 58%),linear-gradient(180deg,#090b12,#05060a)}
 .hidden{display:none!important}.muted{color:var(--m)}.small{font-size:12px}
 .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{width:100%;max-width:420px;background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid var(--bgold);border-radius:18px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.55);position:relative;overflow:hidden}
-.login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--g2),#6c4ad6,transparent)}
+.login-card,.card,.line{background:linear-gradient(155deg,var(--p2),var(--p));border:1px solid var(--bgold);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.login-card{width:100%;max-width:420px;padding:24px 20px;margin:0}
 .app-shell{display:flex;min-height:100vh;max-width:1360px;margin:0 auto}
-.sidebar{width:246px;flex-shrink:0;background:linear-gradient(180deg,rgba(14,16,25,.96),rgba(9,10,16,.98));border-right:1px solid rgba(255,255,255,.08);padding:16px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.brand-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:8px 8px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
-.brand-left{display:flex;flex-direction:column;align-items:center;gap:8px}
-.brand-badge{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,rgba(248,221,137,.22),rgba(201,146,36,.08));border:1px solid rgba(229,184,75,.48)}
+.sidebar{width:242px;flex-shrink:0;background:rgba(12,14,22,.97);border-right:1px solid var(--l);padding:16px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand-box,.brand-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.brand-box{padding-bottom:12px;border-bottom:1px solid var(--l)}
+.brand-badge{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:rgba(229,184,75,.15);border:1px solid rgba(229,184,75,.48)}
 .brand-title{font-size:17px;font-weight:800;letter-spacing:1.6px;color:var(--g2);line-height:1.15}
-.brand-sub{font-size:11px;letter-spacing:2.4px;color:var(--t);opacity:.86;display:flex;align-items:center;gap:6px;justify-content:center}
-.ver-pill{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(229,184,75,.16);color:var(--g2);border:1px solid rgba(229,184,75,.40);font-weight:700}
+.brand-sub{font-size:11px;letter-spacing:2.4px;display:flex;align-items:center;gap:6px;justify-content:center}
+.ver-pill{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(229,184,75,.16);color:var(--g2);border:1px solid rgba(229,184,75,.4);font-weight:700}
 nav.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
-.tab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0;padding:10px 12px;min-height:42px;font-size:13.5px;font-weight:600;border-radius:11px;background:transparent;color:#cfd4e2;border:1px solid transparent;box-shadow:none;cursor:pointer}
+.tab{display:flex;align-items:center;gap:9px;width:100%;text-align:left;margin:0;padding:10px 12px;min-height:42px;font-size:13.5px;font-weight:600;border-radius:11px;background:transparent;color:#cfd4e2;border:1px solid transparent;cursor:pointer}
 .tab:hover{background:rgba(255,255,255,.05);border-color:rgba(229,184,75,.25);color:#fff}
-.tab.active{background:linear-gradient(135deg,#f8de8b,#d59b28);color:#161005;border-color:transparent;font-weight:700}
-.sidebar-footer{padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
-.user-chip{font-size:11.5px;color:var(--m);padding:6px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.logout-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:rgba(28,31,45,.88);color:#eef0f6;border:1px solid rgba(255,255,255,.12);box-shadow:none;min-height:40px;font-size:13.5px;margin:0}
+.tab.active{background:linear-gradient(135deg,#f8de8b,#d59b28);color:#161005;font-weight:700}
+.sidebar-footer{padding-top:10px;border-top:1px solid var(--l);display:flex;flex-direction:column;gap:8px}
+.user-chip{font-size:11.5px;color:var(--m);padding:6px 10px;background:rgba(255,255,255,.03);border:1px solid var(--l);border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-btn{width:100%;background:rgba(28,31,45,.88);color:#eef0f6;border:1px solid var(--l);min-height:40px;font-size:13.5px;margin:0}
 .workspace{flex:1;min-width:0;padding:16px 18px 32px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:14px;background:linear-gradient(145deg,rgba(22,25,38,.92),rgba(14,16,25,.92));border:1px solid rgba(255,255,255,.08)}
-.topbar-left{display:flex;align-items:center;gap:10px}
-.home-pill{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(229,184,75,.14);border:1px solid rgba(229,184,75,.35);color:var(--g2)}
-.topbar-title{font-size:17px;font-weight:700;color:#fff;margin:0}
-.date-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;background:rgba(10,12,19,.85);border:1px solid rgba(229,184,75,.28);color:var(--g2);font-size:12.5px;font-weight:600}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:14px;background:rgba(20,23,35,.93);border:1px solid var(--l)}
+.topbar-left{display:flex;align-items:center;gap:10px}.home-pill{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(229,184,75,.14);border:1px solid rgba(229,184,75,.35);color:var(--g2)}
+.topbar-title{font-size:17px;font-weight:700;color:#fff;margin:0}.date-pill{padding:7px 12px;border-radius:10px;background:rgba(10,12,19,.85);border:1px solid var(--bgold);color:var(--g2);font-size:12.5px;font-weight:600}
 h2{font-size:17px;color:var(--g2);margin:0 0 10px}
-.card,.line{background:linear-gradient(155deg,var(--p2),var(--p));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--bgold);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
-.calc-banner{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:15px;margin:0 0 14px;background:linear-gradient(115deg,rgba(24,27,44,.95) 0%,rgba(44,32,84,.78) 65%,rgba(28,31,50,.95) 100%);border:1px solid rgba(132,94,232,.36)}
-.edit-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;margin:0 0 14px;background:linear-gradient(115deg,rgba(68,47,12,.92),rgba(42,30,10,.95));border:1px solid rgba(248,221,137,.55)}
-.edit-banner b{color:var(--g2);display:block;font-size:14.5px}.edit-banner span{color:#efe3be;font-size:12.5px}
-.calc-check{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#3fe08f,#24ab67);color:#062314;flex-shrink:0;font-weight:900;font-size:20px}
-.calc-banner b{display:block;font-size:15.5px;color:#fff}.calc-banner span{display:block;font-size:12.5px;color:#c9cee0;margin-top:2px}
+.calc-banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;margin:0 0 14px;background:linear-gradient(115deg,rgba(24,27,44,.95),rgba(44,32,84,.8));border:1px solid rgba(132,94,232,.36)}
+.edit-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;margin:0 0 14px;background:rgba(68,47,12,.92);border:1px solid rgba(248,221,137,.55)}
+.edit-banner b,.calc-banner b{display:block;font-size:15px;color:#fff}.edit-banner span,.calc-banner span{display:block;font-size:12.5px;color:#d7dce8}
+.calc-check{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;background:#2fc97d;color:#062314;flex-shrink:0;font-weight:900;font-size:19px}
 .summary-split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}
-.summary-card{background:linear-gradient(160deg,rgba(20,23,36,.95),rgba(12,14,22,.96));border:1px solid rgba(229,184,75,.28);border-radius:15px;padding:16px;display:flex;flex-direction:column}
-.summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700;color:#fff;font-size:15px}
-.pay-row{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;font-size:13.5px;color:#d7dce8}.pay-row b{color:#fff}
-.pill-violet{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:10px;margin:8px 0 6px;background:linear-gradient(135deg,rgba(94,65,196,.85),rgba(67,46,148,.90));border:1px solid rgba(154,124,255,.42);color:#fff;font-weight:700;font-size:14.5px}
-.pill-gold{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:10px;margin-top:6px;background:linear-gradient(135deg,#f8de8b,#d59b28);color:#171005;font-weight:800;font-size:15px}
-.owner-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.10)}
-.owner-box{background:rgba(8,10,15,.72);border:1px solid rgba(229,184,75,.20);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--m)}.owner-box b{display:block;color:var(--g2);font-size:14px;margin-top:3px}
-.moto-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 4px 10px}
-.moto-svg-wrap{width:100%;max-width:140px;padding:8px;border-radius:12px;background:radial-gradient(circle,rgba(132,94,232,.20),transparent 72%);margin-bottom:6px}
-.moto-name{font-weight:700;color:#fff;font-size:14.5px}.cust-name{font-size:12.5px;color:var(--g2);margin-top:2px}
-.parts-checklist{list-style:none;padding:8px 0 10px;margin:6px 0 0;border-top:1px solid rgba(255,255,255,.07);flex:1;font-size:12.5px;color:#dce0ec}
+.summary-card{background:rgba(18,21,32,.96);border:1px solid var(--bgold);border-radius:15px;padding:16px;display:flex;flex-direction:column}
+.summary-head{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--l);font-weight:700;color:#fff;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pay-row{display:flex;justify-content:space-between;padding:6px 2px;font-size:13.5px;color:#d7dce8}.pay-row b{color:#fff}
+.pill-violet{display:flex;justify-content:space-between;padding:10px 13px;border-radius:10px;margin:8px 0 6px;background:linear-gradient(135deg,#5e41c4,#432e94);color:#fff;font-weight:700}
+.pill-gold{display:flex;justify-content:space-between;padding:11px 13px;border-radius:10px;margin-top:6px;background:linear-gradient(135deg,#f8de8b,#d59b28);color:#171005;font-weight:800}
+.owner-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--l)}
+.owner-box{background:rgba(8,10,15,.72);border:1px solid rgba(229,184,75,.2);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--m)}.owner-box b{display:block;color:var(--g2);font-size:14px;margin-top:3px}
+.moto-hero{text-align:center;padding:6px 4px 10px}.moto-name{font-weight:700;color:#fff}.cust-name{font-size:12.5px;color:var(--g2)}
+.parts-checklist{list-style:none;padding:8px 0 10px;margin:6px 0 0;border-top:1px solid var(--l);flex:1;font-size:12.5px}
 .parts-checklist li{display:flex;align-items:center;gap:8px;padding:4px 0}
-.check-dot{width:18px;height:18px;border-radius:999px;background:rgba(124,82,230,.32);border:1px solid rgba(162,128,255,.55);color:#d9c9ff;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+.check-dot{width:18px;height:18px;border-radius:999px;background:rgba(124,82,230,.32);color:#d9c9ff;display:grid;place-items:center;font-size:11px;flex-shrink:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stat-card{position:relative;overflow:hidden;margin:0}
-.stat-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),rgba(246,219,136,.15))}
-.stat-label{font-size:13px;color:var(--m)}.stat{font-size:22px;color:var(--g2);font-weight:700;margin-top:8px}
-.seg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.seg-group{display:flex;gap:6px;flex-wrap:wrap}
-.seg-btn{background:rgba(34,38,52,.90);color:#eef0f6;border:1px solid rgba(255,255,255,.12);box-shadow:none;padding:8px 14px;min-height:38px;font-size:13px;margin:0}
-.seg-btn.active{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0}
+.stat-card{margin:0}.stat-label{font-size:13px;color:var(--m)}.stat{font-size:22px;color:var(--g2);font-weight:700;margin-top:8px}
+.seg-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.seg-btn{background:rgba(34,38,52,.9);color:#eef0f6;border:1px solid var(--l);padding:8px 14px;min-height:38px;font-size:13px;margin:0}.seg-btn.active{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0}
 label{display:block;color:var(--m);font-size:13px;margin:10px 0 5px}
-input,textarea,select,button{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--l);min-height:44px}
-input,textarea,select{background:rgba(9,11,17,.90);color:var(--t);width:100%;min-width:0}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(229,184,75,.16)}
-textarea{min-height:76px;resize:vertical}
+input,textarea,select,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--l);min-height:44px}
+input,textarea,select{background:rgba(9,11,17,.92);color:var(--t);width:100%;min-width:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--g)}textarea{min-height:74px;resize:vertical}
 button{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0;font-weight:700;margin:4px 4px 4px 0;cursor:pointer}
-.secondary{background:rgba(34,38,52,.90);color:#eef0f6;border:1px solid rgba(255,255,255,.12)}
-.danger{background:linear-gradient(135deg,#99463b,#6f2d24);color:#fff}
+.secondary{background:rgba(34,38,52,.9);color:#eef0f6;border:1px solid var(--l)}.png-btn{background:linear-gradient(135deg,#52d699,#259e67);color:#042013}.danger{background:linear-gradient(135deg,#99463b,#6f2d24);color:#fff}
 .btn-sm{padding:6px 10px;min-height:32px;font-size:12px;margin:2px 4px 2px 0;border-radius:8px;white-space:nowrap}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
-.btn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.inline-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tablewrap{overflow-x:auto;overscroll-behavior-x:contain;margin-top:8px;border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:13px}
-td,th{padding:10px 9px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
-th{color:var(--g2);white-space:nowrap;font-weight:700;background:rgba(255,255,255,.02)}tbody tr:hover{background:rgba(229,184,75,.05)}
+.btn-row,.inline-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn-row{margin-top:8px}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px 8px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}
+th{color:var(--g2);white-space:nowrap;font-weight:700}tbody tr:hover{background:rgba(229,184,75,.05)}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .badge-ok{background:rgba(47,201,125,.16);color:#75e2b0;border:1px solid rgba(47,201,125,.35)}
 .badge-warn{background:rgba(229,157,60,.16);color:#ffd08a;border:1px solid rgba(229,157,60,.38)}
 .badge-bad{background:rgba(220,91,82,.18);color:#ffaaa4;border:1px solid rgba(220,91,82,.38)}
 .linehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.linehead b{color:var(--g2)}
 .msg{background:rgba(22,25,36,.96);padding:11px 13px;margin:12px 0 4px;white-space:pre-wrap;border-radius:10px;font-size:13.5px}
-.receipt-modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;padding:18px 12px 32px;display:flex;flex-direction:column;align-items:center}
-.receipt-actions{width:100%;max-width:620px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:0 auto 10px;background:rgba(18,21,32,.96);border:1px solid var(--bgold);border-radius:12px;padding:10px 12px}
-.receipt{background:#fff;color:#151515;border-radius:12px;padding:24px;width:100%;max-width:620px;margin:0 auto;border:1px solid #ddd;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.receipt h2,.receipt strong,.receipt h3{color:#111}.receipt .brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.5px;text-align:center}
-.receipt table{color:#111}.receipt td,.receipt th{border-bottom:1px solid #ddd}.receipt th{color:#333}
+.receipt-modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,10,.88);overflow-y:auto;padding:14px 12px 32px;display:flex;flex-direction:column;align-items:center}
+.receipt-actions{width:100%;max-width:620px;display:flex;flex-direction:column;gap:10px;margin:0 auto 12px;background:#121520;border:1px solid var(--bgold);border-radius:14px;padding:12px 14px}
+.receipt-actions-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.receipt-actions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.receipt-actions-grid button{margin:0;width:100%;min-height:42px;font-size:13px;padding:8px}
+.receipt{background:#fff;color:#151515;border-radius:12px;padding:22px;width:100%;max-width:620px;margin:0 auto;border:1px solid #ddd}
+.receipt.thermal-80{max-width:340px;padding:14px;font-size:13px}.receipt.thermal-58{max-width:255px;padding:10px;font-size:12px}
+.receipt.thermal-58 .brand{font-size:17px}.receipt.thermal-58 .amount{font-size:12px;padding:4px 0}
+.receipt h3,.receipt b{color:#111}.receipt .brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.4px;text-align:center}
 .receipt .amount{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}.receipt .balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:8px}
 button:disabled{opacity:.52;cursor:not-allowed}
 @media(max-width:860px){
-  .app-shell{flex-direction:column}
-  .sidebar{width:100%;height:auto;position:sticky;top:0;z-index:25;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-right:0;border-bottom:1px solid var(--bgold);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);gap:10px}
-  .brand-box{flex-direction:row;text-align:left;padding:0;border-bottom:0;justify-content:space-between}.brand-left{flex-direction:row;gap:10px}.brand-badge{width:38px;height:38px;border-radius:10px}
-  nav.side-nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}nav.side-nav::-webkit-scrollbar{display:none}
-  .tab{width:auto;flex-shrink:0;padding:8px 12px;min-height:38px;font-size:13px;background:rgba(28,31,45,.82);border:1px solid rgba(255,255,255,.08)}
+  .app-shell{flex-direction:column}.sidebar{width:100%;height:auto;position:sticky;top:0;z-index:25;padding:10px 12px;border-right:0;border-bottom:1px solid var(--bgold);gap:8px}
+  .brand-box{flex-direction:row;text-align:left;padding:0;border-bottom:0;justify-content:space-between}.brand-left{flex-direction:row;gap:10px}.brand-badge{width:38px;height:38px}
+  nav.side-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}nav.side-nav::-webkit-scrollbar{display:none}
+  .tab{width:auto;flex-shrink:0;padding:8px 12px;min-height:38px;font-size:13px;background:rgba(28,31,45,.82);border:1px solid var(--l)}
   .sidebar-footer{flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px}.logout-btn{width:auto;padding:6px 12px;min-height:34px;font-size:12.5px}
   .workspace{padding:12px}.summary-split{grid-template-columns:1fr}.receipt{padding:16px}
 }
 @media print{
-  @page{margin:10mm}
-  body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important}
-  body::before,body::after{display:none!important}
-  #login,#app,.no-print{display:none!important}
-  #receiptModal{display:block!important;position:static!important;background:#fff!important;backdrop-filter:none!important;padding:0!important;overflow:visible!important}
-  #receipt{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+  @page{margin:6mm}body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important}body::before,#login,#app,.no-print{display:none!important}
+  #receiptModal{display:block!important;position:static!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  #receipt{display:block!important;width:100%!important;max-width:none!important;margin:0 auto!important;padding:0!important;border:0!important}
+  #receipt.thermal-80{width:74mm!important;max-width:74mm!important}#receipt.thermal-58{width:52mm!important;max-width:52mm!important}
 }
 </style>
 </head>
 <body>
 <section id="login" class="login-wrap">
   <div class="login-card">
-    <div class="brand-box" style="border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px">
-      <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" onerror="this.replaceWith('🔧')"></div>
+    <div class="brand-box" style="margin-bottom:14px">
+      <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith('🔧')"></div>
       <div class="brand-title">JAMBUAA</div>
       <div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div>
     </div>
@@ -138,7 +122,7 @@ button:disabled{opacity:.52;cursor:not-allowed}
   <aside class="sidebar">
     <div class="brand-box">
       <div class="brand-left">
-        <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" onerror="this.replaceWith('🔧')"></div>
+        <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith('🔧')"></div>
         <div><div class="brand-title">JAMBUAA</div><div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div></div>
       </div>
     </div>
@@ -171,7 +155,6 @@ button:disabled{opacity:.52;cursor:not-allowed}
         <div class="card stat-card"><div class="stat-label">Jumlah servis</div><div id="countSum" class="stat">0</div></div>
       </div>
       <div class="card stat-card" style="margin-top:12px"><div class="stat-label">Estimasi laba keseluruhan (internal pemilik)</div><div id="profitSum" class="stat">Rp0</div></div>
-
       <div class="summary-split" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
         <div class="summary-card">
           <div class="summary-head"><span>📅 Ringkasan Minggu Ini</span><span id="weekCount" class="badge badge-ok">0 servis</span></div>
@@ -186,44 +169,27 @@ button:disabled{opacity:.52;cursor:not-allowed}
           <div class="pill-violet" style="margin-top:auto;margin-bottom:0"><span>Estimasi Laba</span><b id="monthProfit">Rp0</b></div>
         </div>
       </div>
-
       <div class="card">
         <h2>Rincian Mingguan &amp; Bulanan</h2>
         <div class="seg-bar">
-          <div class="seg-group">
-            <button id="btnWeekly" type="button" class="seg-btn active">Per Minggu</button>
-            <button id="btnMonthly" type="button" class="seg-btn">Per Bulan</button>
-          </div>
-          <div class="inline-flex">
-            <input id="reportMonth" type="month" style="width:auto;min-height:38px;padding:6px 10px">
-            <button id="clearReportMonth" type="button" class="secondary btn-sm">Semua Bulan</button>
-          </div>
+          <div class="inline-flex"><button id="btnWeekly" type="button" class="seg-btn active">Per Minggu</button><button id="btnMonthly" type="button" class="seg-btn">Per Bulan</button></div>
+          <div class="inline-flex"><input id="reportMonth" type="month" style="width:auto;min-height:38px;padding:6px 10px"><button id="clearReportMonth" type="button" class="secondary btn-sm">Semua Bulan</button></div>
         </div>
-        <div class="tablewrap">
-          <table><thead><tr><th>Periode</th><th>Servis</th><th>Tagihan</th><th>Diterima</th><th>Piutang</th><th>Estimasi Laba</th></tr></thead><tbody id="reportRows"></tbody></table>
-        </div>
+        <div class="tablewrap"><table><thead><tr><th>Periode</th><th>Servis</th><th>Tagihan</th><th>Diterima</th><th>Piutang</th><th>Estimasi Laba</th></tr></thead><tbody id="reportRows"></tbody></table></div>
       </div>
-
       <details class="card" style="border-color:rgba(220,91,82,.42)">
         <summary style="cursor:pointer;color:#ffb4ae;font-weight:700">⚠️ Reset / Mulai Ulang Data Lama</summary>
         <p class="muted small" style="margin:10px 0">Menghapus data lama untuk memulai pembukuan dari nol (konfirmasi ketik <b>RESET</b>).</p>
-        <div class="btn-row">
-          <button id="resetTxBtn" type="button" class="secondary">Reset Transaksi, Piutang &amp; Pembelian</button>
-          <button id="resetAllBtn" type="button" class="danger">Reset Semua Data (Termasuk Stok &amp; Pelanggan)</button>
-        </div>
+        <div class="btn-row"><button id="resetTxBtn" type="button" class="secondary">Reset Transaksi, Piutang &amp; Pembelian</button><button id="resetAllBtn" type="button" class="danger">Reset Semua Data (Termasuk Stok &amp; Pelanggan)</button></div>
         <div id="resetmsg" class="msg hidden"></div>
       </details>
     </section>
 
     <section id="form" class="page hidden">
       <div id="editBanner" class="edit-banner hidden">
-        <div>
-          <b>✏️ Mode Ubah Transaksi Tersimpan</b>
-          <span id="editBannerText">Sedang mengedit transaksi lama. Perubahan akan menimpa transaksi ini tanpa membuat transaksi baru.</span>
-        </div>
+        <div><b>✏️ Mode Ubah Transaksi Tersimpan</b><span id="editBannerText">Perubahan akan memperbarui transaksi ini tanpa membuat transaksi baru.</span></div>
         <button id="cancelEditBtn" type="button" class="secondary btn-sm">Batal Ubah</button>
       </div>
-
       <div class="calc-banner">
         <div class="calc-check">✓</div>
         <div><b id="calcBannerTitle">Perhitungan Otomatis Siap!</b><span id="calcBannerSub">Total tagihan dan sisa pembayaran dihitung otomatis.</span></div>
@@ -237,23 +203,18 @@ button:disabled{opacity:.52;cursor:not-allowed}
           <div class="pill-violet"><span>Total Tagihan</span><b id="bill">Rp0</b></div>
           <div class="pay-row"><span>DP / Dibayar</span><b id="dpview">Rp0</b></div>
           <div class="pill-gold"><span>Sisa Pembayaran</span><b id="due">Rp0</b></div>
-          <div class="owner-mini">
-            <div class="owner-box">Modal sparepart (pemilik)<b id="cap">Rp0</b></div>
-            <div class="owner-box">Estimasi laba (pemilik)<b id="profit">Rp0</b></div>
-          </div>
+          <div class="owner-mini"><div class="owner-box">Modal sparepart (pemilik)<b id="cap">Rp0</b></div><div class="owner-box">Estimasi laba (pemilik)<b id="profit">Rp0</b></div></div>
         </div>
         <div class="summary-card">
           <div class="summary-head">🏍️ Motor &amp; Pelanggan</div>
           <div class="moto-hero">
-            <div class="moto-svg-wrap"><svg viewBox="0 0 120 64" width="120" height="64" fill="none"><circle cx="28" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><circle cx="92" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><path d="M28 46L48 25H75L92 46M40 21H58L68 13H82" stroke="#e8eaf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div id="cardBike" class="moto-name">Motor belum diisi</div>
-            <div id="cardCust" class="cust-name">Nama Pelanggan</div>
+            <div style="margin-bottom:6px"><svg viewBox="0 0 120 64" width="120" height="64" fill="none"><circle cx="28" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><circle cx="92" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><path d="M28 46L48 25H75L92 46M40 21H58L68 13H82" stroke="#e8eaf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div id="cardBike" class="moto-name">Motor belum diisi</div><div id="cardCust" class="cust-name">Nama Pelanggan</div>
           </div>
           <ul id="cardPartsList" class="parts-checklist"><li><span class="check-dot">•</span><span>Belum ada item</span></li></ul>
-          <button type="button" id="cardPrintBtn" style="width:100%;margin-top:auto">🖨️ Cetak Nota</button>
+          <button type="button" id="cardPrintBtn" style="width:100%;margin-top:auto">🖨️ Cetak Nota / Simpan PNG</button>
         </div>
       </div>
-
       <div class="card">
         <h2 id="formHeading">Input Data Servis per Motor</h2>
         <div class="row">
@@ -273,13 +234,12 @@ button:disabled{opacity:.52;cursor:not-allowed}
         <label>Catatan tambahan</label><textarea id="notes" placeholder="Catatan kondisi motor..."></textarea>
         <div class="btn-row">
           <button id="save" type="button">Simpan Transaksi Motor</button>
-          <button id="printReceipt" type="button" class="secondary">Pratinjau / Cetak Nota Pelanggan</button>
+          <button id="printReceipt" type="button" class="secondary">Cetak Nota / Simpan PNG</button>
           <button id="resetform" type="button" class="secondary">Reset Form</button>
         </div>
         <div id="txmsg" class="msg hidden"></div>
       </div>
     </section>
-
     <section id="hist" class="page hidden">
       <div class="card">
         <h2>Riwayat Transaksi</h2>
@@ -381,15 +341,24 @@ button:disabled{opacity:.52;cursor:not-allowed}
   </main>
 </div>
 
-<!-- MODAL NOTA TERPISAH AGAR CETAK TIDAK PERNAH KOSONG/TERPOTONG -->
-<div id="receiptModal" class="receipt-modal hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Nota Servis">
+<div id="receiptModal" class="receipt-modal hidden" role="dialog" aria-modal="true" aria-label="Pilihan Cetak Nota">
   <div class="receipt-actions no-print">
-    <div style="font-weight:700;color:var(--g2);font-size:14px">🧾 Pratinjau Nota Pelanggan</div>
-    <div class="inline-flex">
-      <button id="modalPrintBtn" type="button" class="btn-sm">🖨️ Cetak Langsung</button>
-      <button id="modalPopupPrintBtn" type="button" class="secondary btn-sm">🪟 Buka Jendela Cetak</button>
-      <button id="modalCloseBtn" type="button" class="danger btn-sm">✕ Tutup</button>
+    <div class="receipt-actions-top">
+      <div><div style="font-weight:800;color:var(--g2);font-size:15px">🧾 Pilih Cara Cetak Nota</div><div class="muted small">Unduh PNG atau cetak langsung ke mesin printer.</div></div>
+      <div class="inline-flex">
+        <select id="printSize" aria-label="Ukuran Kertas" style="width:auto;min-height:36px;padding:6px 10px;font-size:12.5px">
+          <option value="a4">Kertas A4 / PDF</option><option value="80mm">Thermal 80mm</option><option value="58mm">Thermal 58mm</option>
+        </select>
+        <button id="modalCloseBtn" type="button" class="danger btn-sm" style="margin:0">✕ Tutup</button>
+      </div>
     </div>
+    <div class="receipt-actions-grid">
+      <button id="modalPngBtn" type="button" class="png-btn">🖼️ Simpan PNG</button>
+      <button id="modalSharePngBtn" type="button" class="secondary">📲 Bagikan PNG</button>
+      <button id="modalPrintBtn" type="button">🖨️ Cetak Langsung</button>
+      <button id="modalPopupPrintBtn" type="button" class="secondary">🪟 Jendela Cetak</button>
+    </div>
+    <div id="receiptMsg" class="msg hidden" style="margin:0"></div>
   </div>
   <div id="receipt" class="receipt">
     <div class="brand">JAMBUAA GARAGE</div>
@@ -409,7 +378,6 @@ button:disabled{opacity:.52;cursor:not-allowed}
     <p style="text-align:center;margin-top:20px;font-size:13px">Terima kasih telah mempercayakan servis motor Anda.<br><b>JAMBUAA GARAGE</b></p>
   </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=supabase.createClient("https://eznxaqdvdgtibhsgphkf.supabase.co","sb_publishable_bHdN9V8FtIyIp2Z_hKJnMA_rTYyQN14");
@@ -434,12 +402,12 @@ function bindMoneyInputs(root=document){
   });
 }
 bindMoneyInputs();
-$('buydate').value=todayISO();$('date').value=todayISO();$('paydate').value=todayISO();
+$('buydate').value=$('date').value=$('paydate').value=todayISO();
 
 function say(id,s,ok=false){const el=$(id);el.textContent=s;el.classList.remove('hidden');el.style.border=ok?'1px solid rgba(47,201,125,.65)':'1px solid rgba(220,91,82,.65)';el.style.color=ok?'#a5f0cb':'#ffb8b2';}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function signed(u){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('out').classList.remove('hidden');$('who').textContent=u.email;refresh();}
-function loggedout(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('out').classList.remove('hidden');$('out').classList.add('hidden');$('who').textContent='';}
+function loggedout(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('out').classList.add('hidden');$('who').textContent='';}
 
 async function doLogin(){
   if($('in').dataset.busy==='1')return;
@@ -454,22 +422,18 @@ $('in').onclick=doLogin;$('password').addEventListener('keydown',e=>{if(e.key===
 $('out').onclick=async()=>{await db.auth.signOut();loggedout();};
 db.auth.onAuthStateChange((e,s)=>s?signed(s.user):loggedout());
 
-function switchTab(pageId,customTitle){
-  const btn=document.querySelector(`.tab[data-p="${pageId}"]`);
+function switchTab(p,customTitle){
+  const btn=document.querySelector(`.tab[data-p="${p}"]`);
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
-  $(pageId).classList.remove('hidden');
+  $(p).classList.remove('hidden');
   $('pageTitle').textContent=customTitle||(btn?.dataset.title)||btn?.textContent.trim()||'';
-  if(pageId==='dash')refresh();
-  if(pageId==='hist')loadHist();
-  if(pageId==='stock')loadStock();
-  if(pageId==='buy')loadPurchases();
-  if(pageId==='customers')loadMasters();
-  if(pageId==='finance'){loadDebts();loadPayments();loadServiceHistory();}
+  if(p==='dash')refresh();if(p==='hist')loadHist();if(p==='stock')loadStock();if(p==='buy')loadPurchases();
+  if(p==='customers')loadMasters();if(p==='finance'){loadDebts();loadPayments();loadServiceHistory();}
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.p));
 
-let seq=0,editingTxId=null,editingTxOriginal=null;
+let seq=0,editingTxId=null,editingTxOriginal=null,lastReceiptData=null,tx=[],serviceHistData=[];
 
 function parseTxItem(it){
   return {
@@ -482,16 +446,15 @@ function parseTxItem(it){
 }
 
 async function resolveMasterInfo(t){
-  let phone=t.customer_phone||t.phone||t.master_phone||'';
-  let plate=t.plate_number||t.vehicle_plate||'';
+  let phone=t.customer_phone||t.phone||t.master_phone||'',plate=t.plate_number||t.vehicle_plate||'';
   if((!phone||!plate)&&t.master_vehicle_id){
     try{
-      const {data:veh}=await db.from('garage_vehicles').select('plate_number,customer_id').eq('id',t.master_vehicle_id).maybeSingle();
-      if(veh){
-        if(!plate&&veh.plate_number)plate=veh.plate_number;
-        if(!phone&&veh.customer_id){
-          const {data:cust}=await db.from('garage_customers').select('phone').eq('id',veh.customer_id).maybeSingle();
-          if(cust&&cust.phone)phone=cust.phone;
+      const {data:vh}=await db.from('garage_vehicles').select('plate_number,customer_id').eq('id',t.master_vehicle_id).maybeSingle();
+      if(vh){
+        if(!plate&&vh.plate_number)plate=vh.plate_number;
+        if(!phone&&vh.customer_id){
+          const {data:cu}=await db.from('garage_customers').select('phone').eq('id',vh.customer_id).maybeSingle();
+          if(cu?.phone)phone=cu.phone;
         }
       }
     }catch(e){}
@@ -499,88 +462,106 @@ async function resolveMasterInfo(t){
   return {phone,plate};
 }
 
-function populateReceipt(d){
+function applyPaperClass(){
+  const s=$('printSize').value;$('receipt').classList.remove('thermal-80','thermal-58');
+  if(s==='80mm')$('receipt').classList.add('thermal-80');
+  if(s==='58mm')$('receipt').classList.add('thermal-58');
+}
+$('printSize').onchange=applyPaperClass;
+
+function openReceiptModal(d){
+  lastReceiptData=d;
   const bike=[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-';
   const ph=String(d.phone||'').trim(),ds=String(d.service_description||'').trim(),nt=String(d.notes||'').trim();
-  const idStr=d.id?String(d.id).slice(0,8).toUpperCase():'';
-  $('rid').textContent=idStr||'-';$('ridwrap').classList.toggle('hidden',!idStr);
-  $('rcust').textContent=d.customer_name||'-';
-  $('rphone').textContent=ph||'-';$('rphonewrap').classList.toggle('hidden',!ph);
-  $('rbike').textContent=bike;
-  $('rdate').textContent=d.service_date||'-';
+  const idS=d.id?String(d.id).slice(0,8).toUpperCase():'';
+  $('rid').textContent=idS||'-';$('ridwrap').classList.toggle('hidden',!idS);
+  $('rcust').textContent=d.customer_name||'-';$('rphone').textContent=ph||'-';$('rphonewrap').classList.toggle('hidden',!ph);
+  $('rbike').textContent=bike;$('rdate').textContent=d.service_date||'-';
   $('rdesc').textContent=ds||'-';$('rdescwrap').classList.toggle('hidden',!ds);
   $('rnote').textContent=nt||'-';$('rnotewrap').classList.toggle('hidden',!nt);
-
-  const parts=(d.parts||[]).filter(p=>p.name);
-  const partsSubtotal=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0));
-  const hasItemPrices=parts.some(p=>p.selling>0);
-  let rpartsHtml=parts.map((p,i)=>{
-    const lineTotal=Number(p.qty||1)*Number(p.selling||0);
-    return `<div class="amount"><span>${i+1}. ${esc(p.name)} (${p.qty} pcs)</span><b>${hasItemPrices?money(lineTotal):'-'}</b></div>`;
-  }).join('');
-  if(!hasItemPrices&&partsSubtotal>0){
-    rpartsHtml+=`<div class="amount"><span>Total sparepart</span><b>${money(partsSubtotal)}</b></div>`;
-  }
-  $('rparts').innerHTML=rpartsHtml||'<p class="muted">-</p>';
-
-  let ex='';
-  if(Number(d.labor_cost||0)>0)ex+=`<div class="amount"><span>Biaya jasa servis</span><b>${money(d.labor_cost)}</b></div>`;
+  const parts=(d.parts||[]).filter(p=>p.name),sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0)),hasP=parts.some(p=>p.selling>0);
+  let hp=parts.map((p,i)=>`<div class="amount"><span>${i+1}. ${esc(p.name)} (${p.qty} pcs)</span><b>${hasP?money(p.qty*p.selling):'-'}</b></div>`).join('');
+  if(!hasP&&sub>0)hp+=`<div class="amount"><span>Total sparepart</span><b>${money(sub)}</b></div>`;
+  $('rparts').innerHTML=hp||'<p class="muted">-</p>';
+  let ex='';if(Number(d.labor_cost||0)>0)ex+=`<div class="amount"><span>Biaya jasa servis</span><b>${money(d.labor_cost)}</b></div>`;
   if(Number(d.other_cost||0)>0)ex+=`<div class="amount"><span>Biaya lain-lain</span><b>${money(d.other_cost)}</b></div>`;
   $('rextra').innerHTML=ex;
-
   const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);
-  $('rbill').textContent=money(bill);
-  $('rdp').textContent=money(dp);
+  $('rbill').textContent=money(bill);$('rdp').textContent=money(dp);
   $('rstatus').textContent=due===0?'Status Pembayaran':'Sisa pembayaran';
   $('rdue').textContent=due===0?'LUNAS':money(due);
-}
-
-function openReceiptModal(d,autoPrint=false){
-  populateReceipt(d);
-  $('receiptModal').classList.remove('hidden');
-  $('receiptModal').scrollTop=0;
-  if(autoPrint){
-    setTimeout(()=>{try{window.print();}catch(e){}},180);
-  }
+  applyPaperClass();$('receiptMsg').classList.add('hidden');$('receiptModal').classList.remove('hidden');$('receiptModal').scrollTop=0;
 }
 function closeReceiptModal(){$('receiptModal').classList.add('hidden');}
-function openPrintPopup(){
-  const html=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Nota Servis - JAMBUAA GARAGE</title><style>body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#151515;margin:0;padding:18px}.receipt{max-width:580px;margin:0 auto}.brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.5px;text-align:center}.amount{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}.balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:8px}h3{border-bottom:1px solid #ccc;padding-bottom:7px;margin:14px 0 8px}hr{border:0;border-top:1px solid #ccc;margin:10px 0}</style></head><body><div class="receipt">${$('receipt').innerHTML}</div><script>window.onload=function(){setTimeout(function(){window.print();},150);};<\/script></body></html>`;
-  const w=window.open('','_blank','width=720,height=840');
-  if(!w){alert('Pop-up diblokir browser. Gunakan tombol "Cetak Langsung" atau izinkan pop-up.');return;}
-  w.document.open();w.document.write(html);w.document.close();
-}
-$('modalPrintBtn').onclick=()=>window.print();
-$('modalPopupPrintBtn').onclick=openPrintPopup;
-$('modalCloseBtn').onclick=closeReceiptModal;
-$('receiptModal').addEventListener('click',e=>{if(e.target===$('receiptModal'))closeReceiptModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('receiptModal').classList.contains('hidden'))closeReceiptModal();});
 
-function currentFormReceiptData(){
-  const x=calc();
-  return {
-    id:editingTxId||null,
-    customer_name:$('cust').value.trim()||'-',
-    phone:$('phone').value.trim(),
-    vehicle_name:$('bike').value.trim()||'-',
-    plate_number:$('plate').value.trim(),
-    service_date:$('date').value||todayISO(),
-    service_description:$('desc').value.trim(),
-    notes:$('notes').value.trim(),
-    parts:x.parts,
-    labor_cost:v('labor'),
-    other_cost:v('other'),
-    total_bill:x.bill,
-    paid:v('dp')
-  };
+function makePng(d){
+  return new Promise((res,rej)=>{
+    try{
+      const sz=$('printSize').value,W=sz==='58mm'?384:(sz==='80mm'?576:760),pad=sz==='58mm'?18:(sz==='80mm'?26:40),fs=sz==='58mm'?17:22,lh=Math.round(fs*1.45);
+      const c=document.createElement('canvas');c.width=W;c.height=3000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,3000);
+      const F=(s,b=false)=>`${b?'bold ':''}${s}px "Segoe UI",Roboto,Arial,sans-serif`;let y=pad+10;
+      const ctr=(t,s,col,b=false)=>{x.font=F(s,b);x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,y);y+=Math.round(s*1.35);};
+      const hr=()=>{y+=6;x.strokeStyle='#ccc';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();y+=16;};
+      const kv=(l,r,b=true)=>{
+        x.font=F(fs,b);const rw=x.measureText(r).width,mw=Math.max(90,W-pad*2-rw-14);x.font=F(fs);
+        const ws=String(l||'-').split(/\s+/),lns=[];let cur=ws[0]||'';
+        for(let i=1;i<ws.length;i++){const t=cur+' '+ws[i];if(x.measureText(t).width<=mw)cur=t;else{lns.push(cur);cur=ws[i];}}lns.push(cur);
+        lns.forEach((ln,i)=>{x.fillStyle='#222';x.textAlign='left';x.font=F(fs);x.fillText(ln,pad,y);if(i===0){x.font=F(fs,b);x.fillStyle='#111';x.textAlign='right';x.fillText(r,W-pad,y);}y+=lh;});
+      };
+      ctr('JAMBUAA GARAGE',Math.round(fs*1.45),sz==='a4'?'#9a7020':'#111',true);ctr('NOTA SERVIS',fs,'#111',true);hr();
+      if(d.id)kv('No. Nota',String(d.id).slice(0,8).toUpperCase());kv('Pelanggan',d.customer_name||'-');
+      if(String(d.phone||'').trim())kv('Nomor HP',String(d.phone).trim());
+      kv('Motor',[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-');kv('Tanggal',d.service_date||'-');
+      if(String(d.service_description||'').trim())kv('Pekerjaan',String(d.service_description).trim());
+      if(String(d.notes||'').trim())kv('Catatan',String(d.notes).trim());
+      y+=6;x.font=F(fs+2,true);x.fillStyle='#111';x.textAlign='left';x.fillText('Rincian Sparepart & Biaya',pad,y);y+=8;hr();
+      const parts=(d.parts||[]).filter(p=>p.name),sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0)),hasP=parts.some(p=>p.selling>0);
+      if(parts.length){parts.forEach((p,i)=>kv(`${i+1}. ${p.name} (${p.qty} pcs)`,hasP?money(p.qty*p.selling):'-'));if(!hasP&&sub>0)kv('Total sparepart',money(sub));}else kv('Sparepart','-');
+      if(Number(d.labor_cost||0)>0)kv('Biaya jasa servis',money(d.labor_cost));if(Number(d.other_cost||0)>0)kv('Biaya lain-lain',money(d.other_cost));hr();
+      const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);kv('Total tagihan',money(bill));kv('DP / Dibayar',money(dp));
+      y+=4;const bh=lh+16;x.fillStyle='#f4e4b8';x.fillRect(pad,y-fs,W-pad*2,bh);x.font=F(fs+1,true);x.fillStyle='#111';
+      x.textAlign='left';x.fillText(due===0?'Status Pembayaran':'Sisa pembayaran',pad+12,y+6);x.textAlign='right';x.fillText(due===0?'LUNAS':money(due),W-pad-12,y+6);
+      y+=bh+14;ctr('Terima kasih telah mempercayakan',Math.max(13,fs-2),'#333');ctr('servis motor Anda.',Math.max(13,fs-2),'#333');ctr('JAMBUAA GARAGE',fs,'#111',true);
+      const fh=Math.min(3000,y+pad),o=document.createElement('canvas');o.width=W;o.height=fh;o.getContext('2d').drawImage(c,0,0,W,fh,0,0,W,fh);
+      o.toBlob(b=>b?res(b):rej(new Error('Gagal membuat PNG.')),'image/png');
+    }catch(e){rej(e);}
+  });
 }
+const pngName=d=>`Nota_JAMBUAA_${String(d?.customer_name||'Servis').replace(/[^a-z0-9]+/gi,'_')}_${d?.service_date||todayISO()}.png`;
+
+$('modalPngBtn').onclick=async()=>{
+  if(!lastReceiptData)return;$('modalPngBtn').disabled=true;
+  try{
+    const b=await makePng(lastReceiptData),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=pngName(lastReceiptData);document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4e3);say('receiptMsg','Nota PNG tersimpan! Cek folder Download / Galeri.',true);
+  }catch(e){say('receiptMsg','Gagal: '+e.message);}finally{$('modalPngBtn').disabled=false;}
+};
+$('modalSharePngBtn').onclick=async()=>{
+  if(!lastReceiptData)return;$('modalSharePngBtn').disabled=true;
+  try{
+    const b=await makePng(lastReceiptData),f=new File([b],pngName(lastReceiptData),{type:'image/png'});
+    if(navigator.canShare?.({files:[f]})){await navigator.share({title:'Nota JAMBUAA GARAGE',files:[f]});say('receiptMsg','Nota PNG dibagikan.',true);}
+    else{$('modalPngBtn').click();}
+  }catch(e){if(e.name!=='AbortError')say('receiptMsg','Gagal: '+e.message);}finally{$('modalSharePngBtn').disabled=false;}
+};
+$('modalPrintBtn').onclick=()=>{applyPaperClass();window.print();};
+$('modalPopupPrintBtn').onclick=()=>{
+  const s=$('printSize').value,mw=s==='58mm'?'52mm':(s==='80mm'?'74mm':'580px');
+  const w=window.open('','_blank','width=720,height=840');
+  if(!w){say('receiptMsg','Pop-up diblokir. Gunakan "Cetak Langsung" atau "Simpan PNG".');return;}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Nota JAMBUAA GARAGE</title><style>@page{margin:6mm}body{font-family:Arial,sans-serif;color:#111;margin:0;padding:12px}.r{max-width:${mw};margin:0 auto}.brand{color:${s==='a4'?'#9a7020':'#111'};font-size:${s==='58mm'?'17px':'22px'};font-weight:bold;text-align:center}.amount{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:${s==='58mm'?'12px':'14px'}}.balance{background:#f4e4b8;padding:9px 11px;font-weight:bold;border-radius:8px;margin-top:8px}h3{border-bottom:1px solid #ccc;padding-bottom:6px}hr{border:0;border-top:1px solid #ccc}</style></head><body><div class="r">${$('receipt').innerHTML}</div><script>onload=()=>setTimeout(()=>print(),180)<\/script></body></html>`);
+  w.document.close();
+};
+$('modalCloseBtn').onclick=closeReceiptModal;
+$('receiptModal').onclick=e=>{if(e.target===$('receiptModal'))closeReceiptModal();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('receiptModal').classList.contains('hidden'))closeReceiptModal();});
 
 function addLine(preset=null){
   let id=++seq,e=document.createElement('div');e.className='line';
   e.innerHTML=`<div class="linehead"><b>Sparepart #${id}</b><button type="button" class="danger btn-sm rm">Hapus</button></div><div class="row"><div><label>Nama sparepart</label><input class="nm" placeholder="Contoh: Oli mesin"></div><div><label>Sumber</label><select class="source"><option value="job">Pembelian khusus</option><option value="stock">Ready stock</option></select></div><div><label>Jumlah</label><input class="qty" type="number" min="1" value="1"></div><div><label>Modal/unit</label><input class="capital money-input" type="text" inputmode="numeric" value="0"></div><div><label>Jual/unit</label><input class="selling money-input" type="text" inputmode="numeric" value="0"></div></div><p class="muted small subtotal">Subtotal -</p>`;
   if(preset){
-    e.querySelector('.nm').value=preset.name||'';
-    e.querySelector('.source').value=preset.source==='stock'?'stock':'job';
+    e.querySelector('.nm').value=preset.name||'';e.querySelector('.source').value=preset.source==='stock'?'stock':'job';
     e.querySelector('.qty').value=Math.max(1,Number(preset.qty||1));
     e.querySelector('.capital').value=String(Math.max(0,Number(preset.capital||0)));
     e.querySelector('.selling').value=String(Math.max(0,Number(preset.selling||0)));
@@ -612,75 +593,48 @@ function calc(){
 }
 $('add').onclick=()=>addLine();
 ['labor','other','dp','cust','phone','bike','plate','date','desc'].forEach(id=>$(id).addEventListener('input',calc));
-$('printReceipt').onclick=()=>openReceiptModal(currentFormReceiptData(),false);
-$('cardPrintBtn').onclick=()=>openReceiptModal(currentFormReceiptData(),true);
+const currentFormReceiptData=()=>{const x=calc();return{id:editingTxId||null,customer_name:$('cust').value.trim()||'-',phone:$('phone').value.trim(),vehicle_name:$('bike').value.trim()||'-',plate_number:$('plate').value.trim(),service_date:$('date').value||todayISO(),service_description:$('desc').value.trim(),notes:$('notes').value.trim(),parts:x.parts,labor_cost:v('labor'),other_cost:v('other'),total_bill:x.bill,paid:v('dp')};};
+$('printReceipt').onclick=$('cardPrintBtn').onclick=()=>openReceiptModal(currentFormReceiptData());
 
 function setEditMode(txObj=null){
-  editingTxId=txObj?txObj.id:null;
-  editingTxOriginal=txObj||null;
-  const isEdit=!!editingTxId;
-  $('editBanner').classList.toggle('hidden',!isEdit);
+  editingTxId=txObj?txObj.id:null;editingTxOriginal=txObj||null;
+  const isEdit=!!editingTxId;$('editBanner').classList.toggle('hidden',!isEdit);
   $('formHeading').textContent=isEdit?'Ubah Data Servis per Motor':'Input Data Servis per Motor';
   $('save').textContent=isEdit?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';
-  if(isEdit){
-    $('editBannerText').textContent=`ID: ${String(txObj.id).slice(0,8).toUpperCase()} • ${txObj.customer_name} (${txObj.vehicle_name}). Perubahan langsung memperbarui transaksi ini.`;
-  }
+  if(isEdit)$('editBannerText').textContent=`ID: ${String(txObj.id).slice(0,8).toUpperCase()} • ${txObj.customer_name} (${txObj.vehicle_name}). Perubahan menimpa transaksi ini tanpa membuat baru.`;
 }
-
 function resetTxForm(){
-  setEditMode(null);
-  ['cust','phone','bike','plate','desc','notes'].forEach(id=>$(id).value='');
+  setEditMode(null);['cust','phone','bike','plate','desc','notes'].forEach(id=>$(id).value='');
   ['labor','other','dp'].forEach(id=>{$(id).value='0';formatRupiahInput($(id));});
-  $('date').value=todayISO();$('lines').innerHTML='';seq=0;addLine();
-  $('txmsg').classList.add('hidden');calc();
+  $('date').value=todayISO();$('lines').innerHTML='';seq=0;addLine();$('txmsg').classList.add('hidden');calc();
 }
-$('resetform').onclick=resetTxForm;
-$('cancelEditBtn').onclick=resetTxForm;
+$('resetform').onclick=$('cancelEditBtn').onclick=resetTxForm;
 addLine();
-
-async function insertTransactionItemsSmart(txId,parts,sample){
-  const capKey=sample&&('unit_capital_price' in sample)?'unit_capital_price':(sample&&('cost' in sample)?'cost':'capital_price');
-  const sellKey=sample&&('unit_selling_price' in sample)?'unit_selling_price':(sample&&('price' in sample)?'price':'selling_price');
-  const srcKey=sample&&('item_source' in sample)?'item_source':'source';
-  const build=(withSource,withPrices)=>parts.map(p=>{
-    const row={transaction_id:txId,item_name:p.name,quantity:p.qty};
-    if(withSource)row[srcKey]=p.source;
-    if(withPrices){row[capKey]=p.capital;row[sellKey]=p.selling;}
-    return row;
-  });
-  let r=await db.from('transaction_items').insert(build(true,true));
+  async function insertItemsSmart(txId,parts,sample){
+  const ck=sample&&('unit_capital_price' in sample)?'unit_capital_price':(sample&&('cost' in sample)?'cost':'capital_price');
+  const sk=sample&&('unit_selling_price' in sample)?'unit_selling_price':(sample&&('price' in sample)?'price':'selling_price');
+  const sr=sample&&('item_source' in sample)?'item_source':'source';
+  const mk=(wS,wP)=>parts.map(p=>{const o={transaction_id:txId,item_name:p.name,quantity:p.qty};if(wS)o[sr]=p.source;if(wP){o[ck]=p.capital;o[sk]=p.selling;}return o;});
+  let r=await db.from('transaction_items').insert(mk(true,true));
   if(r.error&&/column|schema/i.test(r.error.message)){
-    r=await db.from('transaction_items').insert(build(false,true));
-    if(r.error&&/column|schema/i.test(r.error.message)){
-      r=await db.from('transaction_items').insert(build(false,false));
-    }
+    r=await db.from('transaction_items').insert(mk(false,true));
+    if(r.error&&/column|schema/i.test(r.error.message))r=await db.from('transaction_items').insert(mk(false,false));
   }
-  if(r.error)throw new Error('Item sparepart gagal disimpan: '+r.error.message);
+  if(r.error)throw new Error('Item gagal disimpan: '+r.error.message);
 }
 
-async function adjustStockDiffOnEdit(oldItems,newParts){
-  const hasSourceInfo=oldItems.some(it=>('source' in it)||('item_source' in it));
-  const delta=new Map();
-  if(hasSourceInfo){
-    oldItems.forEach(it=>{
-      const p=parseTxItem(it);
-      if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();delta.set(k,{name:p.name,diff:(delta.get(k)?.diff||0)+p.qty});}
-    });
-    newParts.forEach(p=>{
-      if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();delta.set(k,{name:p.name,diff:(delta.get(k)?.diff||0)-p.qty});}
-    });
+async function adjustStockOnEdit(oldItems,newParts){
+  if(!oldItems.some(it=>('source' in it)||('item_source' in it)))return[];
+  const d=new Map();
+  oldItems.forEach(it=>{const p=parseTxItem(it);if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();d.set(k,{n:p.name,q:(d.get(k)?.q||0)+p.qty});}});
+  newParts.forEach(p=>{if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();d.set(k,{n:p.name,q:(d.get(k)?.q||0)-p.qty});}});
+  const w=[];
+  for(const e of d.values()){
+    if(!e.q)continue;
+    const {data:sp}=await db.from('spareparts').select('id,name,stock').ilike('name',e.n).limit(1).maybeSingle();
+    if(sp){const nx=Number(sp.stock||0)+e.q;if(nx<0)w.push(`Stok "${sp.name}" kurang (jadi 0).`);await db.from('spareparts').update({stock:Math.max(0,nx)}).eq('id',sp.id);}
   }
-  const warnings=[];
-  for(const entry of delta.values()){
-    if(entry.diff===0)continue;
-    const {data:sp}=await db.from('spareparts').select('id,name,stock').ilike('name',entry.name).limit(1).maybeSingle();
-    if(sp){
-      const nextStock=Number(sp.stock||0)+entry.diff;
-      if(nextStock<0)warnings.push(`Stok "${sp.name}" kurang (sisa jadi 0).`);
-      await db.from('spareparts').update({stock:Math.max(0,nextStock)}).eq('id',sp.id);
-    }
-  }
-  return warnings;
+  return w;
 }
 
 $('save').onclick=async()=>{
@@ -698,48 +652,23 @@ $('save').onclick=async()=>{
       let p=r.data||{},w=Array.isArray(p.warnings)?p.warnings:[];
       say('txmsg','Transaksi tersimpan. ID: '+(p.transaction_id||'-')+(w.length?' '+w.join(' '):''),true);
     }else{
-      const orig=editingTxOriginal||{};
-      const payload={
-        customer_name:c,
-        vehicle_name:bike,
-        service_description:$('desc').value.trim()||'Servis motor',
-        labor_cost:v('labor'),
-        other_cost:v('other'),
-        parts_cost:x.cap,
-        total_bill:x.bill,
-        paid:v('dp'),
-        service_date:$('date').value||todayISO(),
-        notes:$('notes').value.trim()||null
-      };
-      if('plate_number' in orig)payload.plate_number=$('plate').value.trim()||null;
-      if('master_phone' in orig)payload.master_phone=$('phone').value.trim()||null;
-      if('customer_phone' in orig)payload.customer_phone=$('phone').value.trim()||null;
-      if('phone' in orig)payload.phone=$('phone').value.trim()||null;
-
-      const {data:upd,error:updErr}=await db.from('transactions').update(payload).eq('id',editingTxId).select();
-      if(updErr)throw new Error(updErr.message);
+      const o=editingTxOriginal||{};
+      const pay={customer_name:c,vehicle_name:bike,service_description:$('desc').value.trim()||'Servis motor',labor_cost:v('labor'),other_cost:v('other'),parts_cost:x.cap,total_bill:x.bill,paid:v('dp'),service_date:$('date').value||todayISO(),notes:$('notes').value.trim()||null};
+      if('plate_number' in o)pay.plate_number=$('plate').value.trim()||null;
+      if('master_phone' in o)pay.master_phone=$('phone').value.trim()||null;
+      if('customer_phone' in o)pay.customer_phone=$('phone').value.trim()||null;
+      if('phone' in o)pay.phone=$('phone').value.trim()||null;
+      const {data:upd,error:uErr}=await db.from('transactions').update(pay).eq('id',editingTxId).select();
+      if(uErr)throw new Error(uErr.message);
       if(!upd||!upd.length)throw new Error('Izin UPDATE (RLS) tabel transactions belum aktif di Supabase.');
-
-      const {error:delItemErr}=await db.from('transaction_items').delete().eq('transaction_id',editingTxId);
-      if(delItemErr)throw new Error('Gagal memperbarui item lama: '+delItemErr.message);
-
-      const oldItems=orig.transaction_items||[];
-      await insertTransactionItemsSmart(editingTxId,x.parts,oldItems[0]||null);
-      const stockWarnings=await adjustStockDiffOnEdit(oldItems,x.parts);
-
+      const {error:dErr}=await db.from('transaction_items').delete().eq('transaction_id',editingTxId);
+      if(dErr)throw new Error(dErr.message);
+      const oldIts=o.transaction_items||[];
+      await insertItemsSmart(editingTxId,x.parts,oldIts[0]||null);
+      const sw=await adjustStockOnEdit(oldIts,x.parts);
       await db.from('payment_records').update({customer_name:c,vehicle_name:bike}).eq('transaction_id',editingTxId);
-      if(orig.master_vehicle_id){
-        try{
-          const {data:veh}=await db.from('garage_vehicles').select('id,customer_id').eq('id',orig.master_vehicle_id).maybeSingle();
-          if(veh){
-            await db.from('garage_vehicles').update({vehicle_name:bike,plate_number:$('plate').value.trim()||null}).eq('id',veh.id);
-            if(veh.customer_id)await db.from('garage_customers').update({name:c,phone:$('phone').value.trim()||null}).eq('id',veh.customer_id);
-          }
-        }catch(e){}
-      }
-
-      const savedId=editingTxId;
-      say('txmsg','Perubahan transaksi tersimpan! ID: '+savedId+(stockWarnings.length?' '+stockWarnings.join(' '):''),true);
+      if(o.master_vehicle_id){try{const {data:vh}=await db.from('garage_vehicles').select('id,customer_id').eq('id',o.master_vehicle_id).maybeSingle();if(vh){await db.from('garage_vehicles').update({vehicle_name:bike,plate_number:$('plate').value.trim()||null}).eq('id',vh.id);if(vh.customer_id)await db.from('garage_customers').update({name:c,phone:$('phone').value.trim()||null}).eq('id',vh.customer_id);}}catch(e){}}
+      say('txmsg','Perubahan tersimpan! ID: '+editingTxId+(sw.length?' '+sw.join(' '):''),true);
       setEditMode(null);
     }
     await Promise.all([refresh(),loadHist(),loadStock(),loadPurchases(),loadDebts(),loadPayments(),loadServiceHistory()]);
@@ -747,7 +676,6 @@ $('save').onclick=async()=>{
   finally{$('save').dataset.busy='0';$('save').disabled=false;$('save').textContent=editingTxId?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';}
 };
 
-let tx=[];
 async function loadHist(){
   let {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(300);
   if(error){$('rows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
@@ -756,69 +684,42 @@ async function loadHist(){
 function renderHist(){
   let q=$('search').value.toLowerCase();
   $('rows').innerHTML=tx.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
-    let sisa=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
-    return `<tr><td>${esc(t.service_date)}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${(t.transaction_items||[]).map(p=>esc(p.item_name)+' × '+p.quantity).join('<br>')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td><td>${money(t.total_bill-t.parts_cost-t.other_cost)}</td><td><button type="button" class="secondary btn-sm" data-reprint="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-edit-tx="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
+    let s=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
+    return `<tr><td>${esc(t.service_date)}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${(t.transaction_items||[]).map(p=>esc(p.item_name)+' × '+p.quantity).join('<br>')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${s===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s)+'</span>'}</td><td>${money(t.total_bill-t.parts_cost-t.other_cost)}</td><td><button type="button" class="secondary btn-sm" data-rp="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-ed="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
   }).join('')||'<tr><td colspan="8">Belum ada transaksi.</td></tr>';
-  $('rows').querySelectorAll('[data-reprint]').forEach(b=>b.onclick=()=>reprintById(b.dataset.reprint));
-  $('rows').querySelectorAll('[data-edit-tx]').forEach(b=>b.onclick=()=>startEditById(b.dataset.editTx));
+  $('rows').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>reprintById(b.dataset.rp));
+  $('rows').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>startEditById(b.dataset.ed));
 }
 $('search').oninput=renderHist;
 
 async function fetchTxById(id){
-  let found=tx.find(x=>x.id===id)||serviceHistData.find(x=>x.id===id);
-  if(found&&Array.isArray(found.transaction_items))return found;
+  let f=tx.find(x=>x.id===id)||serviceHistData.find(x=>x.id===id);
+  if(f&&Array.isArray(f.transaction_items))return f;
   const {data,error}=await db.from('transactions').select('*,transaction_items(*)').eq('id',id).maybeSingle();
   if(error||!data)throw new Error(error?.message||'Transaksi tidak ditemukan.');
   return data;
 }
-
 async function reprintById(id){
   try{
-    const t=await fetchTxById(id);
-    const info=await resolveMasterInfo(t);
-    const parts=(t.transaction_items||[]).map(parseTxItem);
-    openReceiptModal({
-      id:t.id,
-      customer_name:t.customer_name,
-      phone:info.phone,
-      vehicle_name:t.vehicle_name,
-      plate_number:info.plate,
-      service_date:t.service_date,
-      service_description:t.service_description,
-      notes:t.notes,
-      parts,
-      labor_cost:Number(t.labor_cost||0),
-      other_cost:Number(t.other_cost||0),
-      total_bill:Number(t.total_bill||0),
-      paid:Number(t.paid||0)
-    },false);
+    const t=await fetchTxById(id),info=await resolveMasterInfo(t);
+    openReceiptModal({id:t.id,customer_name:t.customer_name,phone:info.phone,vehicle_name:t.vehicle_name,plate_number:info.plate,service_date:t.service_date,service_description:t.service_description,notes:t.notes,parts:(t.transaction_items||[]).map(parseTxItem),labor_cost:+t.labor_cost||0,other_cost:+t.other_cost||0,total_bill:+t.total_bill||0,paid:+t.paid||0});
   }catch(e){alert('Gagal memuat nota: '+e.message);}
 }
-
 async function startEditById(id){
   try{
-    const t=await fetchTxById(id);
-    const info=await resolveMasterInfo(t);
-    switchTab('form','Ubah Transaksi');
-    setEditMode(t);
-    $('cust').value=t.customer_name||'';
-    $('phone').value=info.phone||'';
-    $('bike').value=t.vehicle_name||'';
-    $('plate').value=info.plate||'';
+    const t=await fetchTxById(id),info=await resolveMasterInfo(t);
+    switchTab('form','Ubah Transaksi');setEditMode(t);
+    $('cust').value=t.customer_name||'';$('phone').value=info.phone||'';$('bike').value=t.vehicle_name||'';$('plate').value=info.plate||'';
     $('date').value=String(t.service_date||todayISO()).slice(0,10);
-    $('labor').value=String(Math.max(0,Number(t.labor_cost||0)));formatRupiahInput($('labor'));
-    $('other').value=String(Math.max(0,Number(t.other_cost||0)));formatRupiahInput($('other'));
-    $('dp').value=String(Math.max(0,Number(t.paid||0)));formatRupiahInput($('dp'));
-    $('desc').value=t.service_description||'';
-    $('notes').value=t.notes||'';
+    $('labor').value=String(Math.max(0,+t.labor_cost||0));formatRupiahInput($('labor'));
+    $('other').value=String(Math.max(0,+t.other_cost||0));formatRupiahInput($('other'));
+    $('dp').value=String(Math.max(0,+t.paid||0));formatRupiahInput($('dp'));
+    $('desc').value=t.service_description||'';$('notes').value=t.notes||'';
     $('lines').innerHTML='';seq=0;
-    const items=(t.transaction_items||[]).map(parseTxItem);
-    if(items.length)items.forEach(p=>addLine(p));
-    else addLine();
-    $('txmsg').classList.add('hidden');
-    calc();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }catch(e){alert('Gagal membuka transaksi untuk diubah: '+e.message);}
+    const its=(t.transaction_items||[]).map(parseTxItem);
+    if(its.length)its.forEach(p=>addLine(p));else addLine();
+    $('txmsg').classList.add('hidden');calc();window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){alert('Gagal membuka transaksi: '+e.message);}
 }
 
 async function loadStock(){
@@ -826,222 +727,128 @@ async function loadStock(){
   if(error){$('stockrows').innerHTML='<tr><td colspan="6">'+esc(error.message)+'</td></tr>';return;}
   $('stockrows').innerHTML=(data||[]).map(p=>{
     let st=p.stock<=0?'<span class="badge badge-bad">Habis</span>':p.stock<=2?'<span class="badge badge-warn">Menipis</span>':'<span class="badge badge-ok">Aman</span>';
-    return `<tr><td>${esc(p.name)}</td><td>${p.stock}</td><td>${money(p.capital_price)}</td><td>${money(p.selling_price)}</td><td>${st}</td><td><button type="button" class="danger btn-sm" data-del-stock="${esc(p.id)}" data-del-name="${esc(p.name)}">Hapus</button></td></tr>`;
+    return `<tr><td>${esc(p.name)}</td><td>${p.stock}</td><td>${money(p.capital_price)}</td><td>${money(p.selling_price)}</td><td>${st}</td><td><button type="button" class="danger btn-sm" data-ds="${esc(p.id)}" data-dn="${esc(p.name)}">Hapus</button></td></tr>`;
   }).join('')||'<tr><td colspan="6">Belum ada data stok.</td></tr>';
-  $('stockrows').querySelectorAll('[data-del-stock]').forEach(b=>b.onclick=()=>deleteStock(b.dataset.delStock,b.dataset.delName));
+  $('stockrows').querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>deleteStock(b.dataset.ds,b.dataset.dn));
 }
 async function deleteStock(id,name){
-  if(!confirm(`Hapus produk stok "${name}"?`))return;
-  $('stocklistmsg').classList.add('hidden');
-  try{
-    const {data,error}=await db.from('spareparts').delete().eq('id',id).select();
-    if(error)throw error;if(!data||!data.length)throw new Error('Izin DELETE (RLS) tabel spareparts belum aktif di Supabase.');
-    say('stocklistmsg',`Stok "${name}" dihapus.`,true);await loadStock();
-  }catch(e){say('stocklistmsg','Gagal: '+e.message);}
+  if(!confirm(`Hapus produk stok "${name}"?`))return;$('stocklistmsg').classList.add('hidden');
+  try{const {data,error}=await db.from('spareparts').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel spareparts belum aktif.');say('stocklistmsg',`Stok "${name}" dihapus.`,true);await loadStock();}catch(e){say('stocklistmsg','Gagal: '+e.message);}
 }
-$('saves').onclick=async()=>{
-  let name=$('sn').value.trim();if(!name){say('smsg','Nama wajib diisi');return;}
-  let {error}=await db.from('spareparts').insert({name,stock:v('ss'),capital_price:v('sc'),selling_price:v('sp')});
-  if(error)say('smsg',error.message);else{say('smsg','Sparepart tersimpan',true);$('sn').value='';loadStock();}
-};
+$('saves').onclick=async()=>{let n=$('sn').value.trim();if(!n){say('smsg','Nama wajib diisi');return;}let {error}=await db.from('spareparts').insert({name:n,stock:v('ss'),capital_price:v('sc'),selling_price:v('sp')});if(error)say('smsg',error.message);else{say('smsg','Sparepart tersimpan',true);$('sn').value='';loadStock();}};
 
-function updateBuyTotal(){$('buytotal').textContent=money(v('buycost')*Math.max(1,Number($('buyqty').value||1)));}
+const updateBuyTotal=()=>{$('buytotal').textContent=money(v('buycost')*Math.max(1,Number($('buyqty').value||1)));};
 $('buycost').addEventListener('input',updateBuyTotal);$('buyqty').addEventListener('input',updateBuyTotal);
-
 async function loadPurchases(){
   let {data,error}=await db.from('purchase_records').select('*').order('purchase_date',{ascending:false}).limit(300);
   if(error){$('buyrows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
-  $('buyrows').innerHTML=(data||[]).map(r=>`<tr><td>${esc(r.purchase_date)}</td><td>${r.purchase_type==='stock'?'<span class="badge badge-ok">Stok</span>':'<span class="badge badge-warn">Pekerjaan</span>'}</td><td>${esc(r.item_name)}</td><td>${esc(r.store_name||'-')}</td><td>${r.quantity}</td><td>${money(r.unit_cost)}</td><td>${esc(r.job_reference||'-')}</td><td><button type="button" class="danger btn-sm" data-del-buy="${esc(r.id)}" data-del-type="${esc(r.purchase_type)}" data-del-name="${esc(r.item_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada pembelian.</td></tr>';
-  $('buyrows').querySelectorAll('[data-del-buy]').forEach(b=>b.onclick=()=>deletePurchase(b.dataset.delBuy,b.dataset.delType,b.dataset.delName));
+  $('buyrows').innerHTML=(data||[]).map(r=>`<tr><td>${esc(r.purchase_date)}</td><td>${r.purchase_type==='stock'?'<span class="badge badge-ok">Stok</span>':'<span class="badge badge-warn">Pekerjaan</span>'}</td><td>${esc(r.item_name)}</td><td>${esc(r.store_name||'-')}</td><td>${r.quantity}</td><td>${money(r.unit_cost)}</td><td>${esc(r.job_reference||'-')}</td><td><button type="button" class="danger btn-sm" data-db="${esc(r.id)}" data-dn="${esc(r.item_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada pembelian.</td></tr>';
+  $('buyrows').querySelectorAll('[data-db]').forEach(b=>b.onclick=()=>deletePurchase(b.dataset.db,b.dataset.dn));
 }
-async function deletePurchase(id,type,name){
-  if(!confirm(type==='stock'?`Hapus catatan pembelian stok "${name}"?`:`Hapus data pembelian khusus "${name}"?`))return;
-  $('buylistmsg').classList.add('hidden');
-  try{
-    const {data,error}=await db.from('purchase_records').delete().eq('id',id).select();
-    if(error)throw error;if(!data||!data.length)throw new Error('Izin DELETE (RLS) tabel purchase_records belum aktif di Supabase.');
-    say('buylistmsg',`Pembelian "${name}" dihapus.`,true);await loadPurchases();
-  }catch(e){say('buylistmsg','Gagal: '+e.message);}
+async function deletePurchase(id,name){
+  if(!confirm(`Hapus pembelian "${name}"?`))return;$('buylistmsg').classList.add('hidden');
+  try{const {data,error}=await db.from('purchase_records').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel purchase_records belum aktif.');say('buylistmsg',`Pembelian "${name}" dihapus.`,true);await loadPurchases();}catch(e){say('buylistmsg','Gagal: '+e.message);}
 }
 $('savebuy').onclick=async()=>{
-  if($('savebuy').dataset.busy==='1')return;
-  let name=$('buyname').value.trim(),qty=Math.max(1,Number($('buyqty').value||1)),cost=v('buycost'),sell=v('buysell'),type=$('buytype').value;
-  if(!name){say('buymsg','Nama wajib diisi.');return;}
-  try{
-    $('savebuy').dataset.busy='1';$('savebuy').disabled=true;$('savebuy').textContent='Menyimpan…';
-    let r=await db.rpc('record_sparepart_purchase',{p_purchase_type:type,p_item_name:name,p_store_name:$('store').value.trim()||null,p_job_reference:$('jobref').value.trim()||null,p_quantity:qty,p_unit_cost:cost,p_unit_selling_price:sell,p_purchase_date:$('buydate').value||todayISO()});
-    if(r.error)throw new Error(r.error.message);
-    say('buymsg',type==='stock'?'Pembelian tersimpan & stok bertambah.':'Pembelian khusus dicatat.',true);
-    $('buyname').value='';$('store').value='';$('jobref').value='';$('buyqty').value='1';$('buycost').value='0';$('buysell').value='0';
-    updateBuyTotal();bindMoneyInputs();loadPurchases();loadStock();
-  }catch(e){say('buymsg','Gagal: '+e.message);}
-  finally{$('savebuy').dataset.busy='0';$('savebuy').disabled=false;$('savebuy').textContent='Simpan Pembelian';}
+  if($('savebuy').dataset.busy==='1')return;let n=$('buyname').value.trim(),q=Math.max(1,Number($('buyqty').value||1)),t=$('buytype').value;if(!n){say('buymsg','Nama wajib diisi.');return;}
+  try{$('savebuy').dataset.busy='1';$('savebuy').disabled=true;$('savebuy').textContent='Menyimpan…';let r=await db.rpc('record_sparepart_purchase',{p_purchase_type:t,p_item_name:n,p_store_name:$('store').value.trim()||null,p_job_reference:$('jobref').value.trim()||null,p_quantity:q,p_unit_cost:v('buycost'),p_unit_selling_price:v('buysell'),p_purchase_date:$('buydate').value||todayISO()});if(r.error)throw new Error(r.error.message);say('buymsg',t==='stock'?'Pembelian tersimpan & stok bertambah.':'Pembelian khusus dicatat.',true);$('buyname').value='';$('store').value='';$('jobref').value='';$('buyqty').value='1';$('buycost').value='0';$('buysell').value='0';updateBuyTotal();bindMoneyInputs();loadPurchases();loadStock();}catch(e){say('buymsg','Gagal: '+e.message);}finally{$('savebuy').dataset.busy='0';$('savebuy').disabled=false;$('savebuy').textContent='Simpan Pembelian';}
 };
 
 async function loadMasters(){
   const [{data:c,error:ce},{data:vh,error:ve}]=await Promise.all([db.from('garage_customers').select('id,name,phone,created_at').order('name').limit(1000),db.from('garage_vehicles').select('id,customer_id,vehicle_name,plate_number,created_at').order('vehicle_name').limit(2000)]);
   if(ce||ve){$('masterrows').innerHTML='<tr><td colspan="6">'+esc((ce||ve).message)+'</td></tr>';return;}
-  const byC=new Map((c||[]).map(x=>[x.id,x])),rows=(vh||[]).map(v=>({c:byC.get(v.customer_id),v})).filter(x=>x.c),q=$('mastersearch').value.toLowerCase();
-  $('masterrows').innerHTML=rows.filter(x=>[x.c.name,x.c.phone,x.v.vehicle_name,x.v.plate_number].join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><b>${esc(x.c.name)}</b></td><td>${esc(x.c.phone||'-')}</td><td>${esc(x.v.vehicle_name)}</td><td>${esc(x.v.plate_number||'-')}</td><td>${esc(String(x.v.created_at||'').slice(0,10))}</td><td><button type="button" class="danger btn-sm" data-del-vehicle="${esc(x.v.id)}" data-del-cust="${esc(x.c.id)}" data-del-label="${esc(x.c.name+' - '+x.v.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada data.</td></tr>';
-  $('masterrows').querySelectorAll('[data-del-vehicle]').forEach(b=>b.onclick=()=>deleteMaster(b.dataset.delVehicle,b.dataset.delCust,b.dataset.delLabel));
+  const byC=new Map((c||[]).map(x=>[x.id,x])),rows=(vh||[]).map(x=>({c:byC.get(x.customer_id),v:x})).filter(x=>x.c),q=$('mastersearch').value.toLowerCase();
+  $('masterrows').innerHTML=rows.filter(x=>[x.c.name,x.c.phone,x.v.vehicle_name,x.v.plate_number].join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><b>${esc(x.c.name)}</b></td><td>${esc(x.c.phone||'-')}</td><td>${esc(x.v.vehicle_name)}</td><td>${esc(x.v.plate_number||'-')}</td><td>${esc(String(x.v.created_at||'').slice(0,10))}</td><td><button type="button" class="danger btn-sm" data-dv="${esc(x.v.id)}" data-dc="${esc(x.c.id)}" data-dl="${esc(x.c.name+' - '+x.v.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada data.</td></tr>';
+  $('masterrows').querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>deleteMaster(b.dataset.dv,b.dataset.dc,b.dataset.dl));
 }
 $('mastersearch').oninput=loadMasters;
 async function deleteMaster(vid,cid,label){
-  if(!confirm(`Hapus pelanggan & motor "${label}"?`))return;
-  $('masterlistmsg').classList.add('hidden');
-  try{
-    await db.from('transactions').update({master_vehicle_id:null}).eq('master_vehicle_id',vid);
-    const {data:delV,error:errV}=await db.from('garage_vehicles').delete().eq('id',vid).select();
-    if(errV)throw errV;if(!delV||!delV.length)throw new Error('Izin DELETE (RLS) tabel garage_vehicles belum aktif di Supabase.');
-    const {data:remV}=await db.from('garage_vehicles').select('id').eq('customer_id',cid).limit(1);
-    if(!remV||!remV.length)await db.from('garage_customers').delete().eq('id',cid);
-    say('masterlistmsg',`Data "${label}" dihapus.`,true);await loadMasters();
-  }catch(e){say('masterlistmsg','Gagal: '+e.message);}
+  if(!confirm(`Hapus "${label}"?`))return;$('masterlistmsg').classList.add('hidden');
+  try{await db.from('transactions').update({master_vehicle_id:null}).eq('master_vehicle_id',vid);const {data:dv,error:ev}=await db.from('garage_vehicles').delete().eq('id',vid).select();if(ev)throw ev;if(!dv?.length)throw new Error('Izin DELETE (RLS) tabel garage_vehicles belum aktif.');const {data:rv}=await db.from('garage_vehicles').select('id').eq('customer_id',cid).limit(1);if(!rv?.length)await db.from('garage_customers').delete().eq('id',cid);say('masterlistmsg',`Data "${label}" dihapus.`,true);await loadMasters();}catch(e){say('masterlistmsg','Gagal: '+e.message);}
 }
 $('savemaster').onclick=async()=>{
-  if($('savemaster').dataset.busy==='1')return;
-  const name=$('mcname').value.trim(),phone=$('mcphone').value.trim(),vehicle=$('mvname').value.trim(),plate=$('mvplate').value.trim();
-  if(!name||!vehicle){say('mastermsg','Nama dan motor wajib diisi.');return;}
-  try{
-    $('savemaster').dataset.busy='1';$('savemaster').disabled=true;$('savemaster').textContent='Menyimpan…';
-    const {data,error}=await db.rpc('register_garage_customer_vehicle',{p_customer_name:name,p_phone:phone||null,p_vehicle_name:vehicle,p_plate_number:plate||null});
-    if(error)throw error;say('mastermsg','Tersimpan. ID: '+(data?.customer_id||'-'),true);
-    $('mcname').value='';$('mcphone').value='';$('mvname').value='';$('mvplate').value='';await loadMasters();
-  }catch(e){say('mastermsg','Gagal: '+e.message);}
-  finally{$('savemaster').dataset.busy='0';$('savemaster').disabled=false;$('savemaster').textContent='Simpan Pelanggan & Motor';}
+  if($('savemaster').dataset.busy==='1')return;const n=$('mcname').value.trim(),vh=$('mvname').value.trim();if(!n||!vh){say('mastermsg','Nama dan motor wajib diisi.');return;}
+  try{$('savemaster').dataset.busy='1';$('savemaster').disabled=true;$('savemaster').textContent='Menyimpan…';const {data,error}=await db.rpc('register_garage_customer_vehicle',{p_customer_name:n,p_phone:$('mcphone').value.trim()||null,p_vehicle_name:vh,p_plate_number:$('mvplate').value.trim()||null});if(error)throw error;say('mastermsg','Tersimpan. ID: '+(data?.customer_id||'-'),true);$('mcname').value='';$('mcphone').value='';$('mvname').value='';$('mvplate').value='';await loadMasters();}catch(e){say('mastermsg','Gagal: '+e.message);}finally{$('savemaster').dataset.busy='0';$('savemaster').disabled=false;$('savemaster').textContent='Simpan Pelanggan & Motor';}
 };
 
 let selectedDebt=null,debtTransactions=[];
 async function loadDebts(){
   const {data,error}=await db.from('transactions').select('id,customer_name,vehicle_name,service_date,total_bill,paid,master_vehicle_id').order('service_date',{ascending:false}).limit(1000);
   if(error){$('debrows').innerHTML='<tr><td colspan="6">'+esc(error.message)+'</td></tr>';return;}
-  debtTransactions=(data||[]).filter(t=>Number(t.total_bill||0)>Number(t.paid||0));
-  const q=$('debtsearch').value.trim().toLowerCase();
-  $('debrows').innerHTML=debtTransactions.filter(t=>[t.customer_name,t.vehicle_name].join(' ').toLowerCase().includes(q)).map(t=>`<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td><span class="badge badge-warn">${money(Math.max(0,Number(t.total_bill)-Number(t.paid)))}</span></td><td><button type="button" class="secondary btn-sm" data-debt="${esc(t.id)}">Pilih</button><button type="button" class="danger btn-sm" data-del-debt="${esc(t.id)}" data-del-label="${esc(t.customer_name+' - '+t.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Tidak ada piutang.</td></tr>';
+  debtTransactions=(data||[]).filter(t=>+t.total_bill>+t.paid);const q=$('debtsearch').value.trim().toLowerCase();
+  $('debrows').innerHTML=debtTransactions.filter(t=>[t.customer_name,t.vehicle_name].join(' ').toLowerCase().includes(q)).map(t=>`<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td><span class="badge badge-warn">${money(Math.max(0,+t.total_bill-+t.paid))}</span></td><td><button type="button" class="secondary btn-sm" data-debt="${esc(t.id)}">Pilih</button><button type="button" class="danger btn-sm" data-dd="${esc(t.id)}" data-dl="${esc(t.customer_name+' - '+t.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Tidak ada piutang.</td></tr>';
   $('debrows').querySelectorAll('[data-debt]').forEach(b=>b.onclick=()=>selectDebt(b.dataset.debt));
-  $('debrows').querySelectorAll('[data-del-debt]').forEach(b=>b.onclick=()=>deleteDebt(b.dataset.delDebt,b.dataset.delLabel));
+  $('debrows').querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>deleteDebt(b.dataset.dd,b.dataset.dl));
 }
 async function deleteDebt(id,label){
-  if(!confirm(`Hapus pinjaman/piutang "${label}" beserta riwayatnya?`))return;
-  $('debmsg').classList.add('hidden');
-  try{
-    await db.from('payment_records').delete().eq('transaction_id',id);
-    await db.from('transaction_items').delete().eq('transaction_id',id);
-    const {data,error}=await db.from('transactions').delete().eq('id',id).select();
-    if(error)throw error;if(!data||!data.length)throw new Error('Izin DELETE (RLS) tabel transactions belum aktif di Supabase.');
-    if(selectedDebt&&selectedDebt.id===id){selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('savepayment').disabled=true;$('payfull').disabled=true;$('payamount').value='0';formatRupiahInput($('payamount'));}
-    say('debmsg',`Pinjaman "${label}" dihapus.`,true);
-    await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),loadHist(),refresh()]);
-  }catch(e){say('debmsg','Gagal: '+e.message);}
+  if(!confirm(`Hapus piutang "${label}"?`))return;$('debmsg').classList.add('hidden');
+  try{await db.from('payment_records').delete().eq('transaction_id',id);await db.from('transaction_items').delete().eq('transaction_id',id);const {data,error}=await db.from('transactions').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel transactions belum aktif.');if(selectedDebt?.id===id){selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('savepayment').disabled=true;$('payfull').disabled=true;$('payamount').value='0';formatRupiahInput($('payamount'));}say('debmsg',`Piutang "${label}" dihapus.`,true);await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),loadHist(),refresh()]);}catch(e){say('debmsg','Gagal: '+e.message);}
 }
-function selectDebt(id){
-  selectedDebt=debtTransactions.find(t=>t.id===id)||null;if(!selectedDebt)return;
-  const due=Math.max(0,Number(selectedDebt.total_bill)-Number(selectedDebt.paid));
-  $('selecteddebt').textContent=selectedDebt.customer_name+' — '+selectedDebt.vehicle_name+' | Sisa: '+money(due);
-  $('savepayment').disabled=false;$('payfull').disabled=false;$('payamount').value='0';formatRupiahInput($('payamount'));$('paymsg').classList.add('hidden');
-}
+function selectDebt(id){selectedDebt=debtTransactions.find(t=>t.id===id)||null;if(!selectedDebt)return;const d=Math.max(0,+selectedDebt.total_bill-+selectedDebt.paid);$('selecteddebt').textContent=selectedDebt.customer_name+' — '+selectedDebt.vehicle_name+' | Sisa: '+money(d);$('savepayment').disabled=false;$('payfull').disabled=false;$('payamount').value='0';formatRupiahInput($('payamount'));$('paymsg').classList.add('hidden');}
 $('debtsearch').oninput=loadDebts;
-$('payfull').onclick=()=>{if(!selectedDebt)return;$('payamount').value=String(Math.max(0,Number(selectedDebt.total_bill)-Number(selectedDebt.paid)));formatRupiahInput($('payamount'));};
+$('payfull').onclick=()=>{if(!selectedDebt)return;$('payamount').value=String(Math.max(0,+selectedDebt.total_bill-+selectedDebt.paid));formatRupiahInput($('payamount'));};
 $('savepayment').onclick=async()=>{
   if(!selectedDebt||$('savepayment').dataset.busy==='1')return;
-  const amount=v('payamount'),method=$('paymethod').value.trim(),date=$('paydate').value||todayISO(),due=Math.max(0,Number(selectedDebt.total_bill)-Number(selectedDebt.paid));
-  if(amount<=0){say('paymsg','Nominal harus > 0.');return;}if(amount>due){say('paymsg','Melebihi sisa '+money(due));return;}
-  try{
-    $('savepayment').dataset.busy='1';$('savepayment').disabled=true;$('savepayment').textContent='Menyimpan…';
-    const {data,error}=await db.rpc('record_transaction_payment_v11',{p_transaction_id:selectedDebt.id,p_amount:amount,p_payment_date:date,p_method:method||null});
-    if(error)throw error;say('paymsg','Pembayaran dicatat. Sisa: '+money(data?.remaining_due??(due-amount)),true);
-    $('payamount').value='0';$('paymethod').value='';selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('payfull').disabled=true;
-    await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),refresh()]);
-  }catch(e){say('paymsg','Gagal: '+e.message);}
-  finally{$('savepayment').dataset.busy='0';$('savepayment').disabled=!selectedDebt;$('payfull').disabled=!selectedDebt;$('savepayment').textContent='Simpan Pembayaran';formatRupiahInput($('payamount'));}
+  const amt=v('payamount'),due=Math.max(0,+selectedDebt.total_bill-+selectedDebt.paid);if(amt<=0){say('paymsg','Nominal harus > 0.');return;}if(amt>due){say('paymsg','Melebihi sisa '+money(due));return;}
+  try{$('savepayment').dataset.busy='1';$('savepayment').disabled=true;$('savepayment').textContent='Menyimpan…';const {data,error}=await db.rpc('record_transaction_payment_v11',{p_transaction_id:selectedDebt.id,p_amount:amt,p_payment_date:$('paydate').value||todayISO(),p_method:$('paymethod').value.trim()||null});if(error)throw error;say('paymsg','Pembayaran dicatat. Sisa: '+money(data?.remaining_due??(due-amt)),true);$('payamount').value='0';$('paymethod').value='';selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('payfull').disabled=true;await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),refresh()]);}catch(e){say('paymsg','Gagal: '+e.message);}finally{$('savepayment').dataset.busy='0';$('savepayment').disabled=!selectedDebt;$('payfull').disabled=!selectedDebt;$('savepayment').textContent='Simpan Pembayaran';formatRupiahInput($('payamount'));}
 };
 
 async function loadPayments(){
-  const {data,error}=await db.from('payment_records').select('id,transaction_id,customer_name,vehicle_name,amount,payment_date,method,created_at').order('payment_date',{ascending:false}).limit(500);
+  const {data,error}=await db.from('payment_records').select('id,transaction_id,customer_name,vehicle_name,amount,payment_date,method').order('payment_date',{ascending:false}).limit(500);
   if(error){$('payrows').innerHTML='<tr><td colspan="5">'+esc(error.message)+'</td></tr>';return;}
   $('payrows').innerHTML=(data||[]).map(p=>`<tr><td>${esc(p.payment_date||'-')}</td><td><b>${esc(p.customer_name)}</b><br><span class="muted small">${esc(p.vehicle_name)}</span></td><td><span class="badge badge-ok">${money(p.amount)}</span></td><td>${esc(p.method||'-')}</td><td><code>${esc(String(p.transaction_id||'').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="5">Belum ada pembayaran.</td></tr>';
 }
-
-let serviceHistData=[];
 async function loadServiceHistory(){
   const {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(1000);
   if(error){$('servicehistoryrows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
-  serviceHistData=data||[];
-  renderServiceHistory();
+  serviceHistData=data||[];renderServiceHistory();
 }
 function renderServiceHistory(){
   const q=$('servicehistorysearch').value.trim().toLowerCase();
   $('servicehistoryrows').innerHTML=serviceHistData.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
-    const sisa=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
-    return `<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b></td><td>${esc(t.vehicle_name)}</td><td>${esc(t.service_description||'-')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${sisa===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(sisa)+'</span>'}</td><td><button type="button" class="secondary btn-sm" data-reprint-sh="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-edit-sh="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
+    const s=Math.max(0,+t.total_bill-+t.paid);
+    return `<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b></td><td>${esc(t.vehicle_name)}</td><td>${esc(t.service_description||'-')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${s===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s)+'</span>'}</td><td><button type="button" class="secondary btn-sm" data-rpsh="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-edsh="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
   }).join('')||'<tr><td colspan="8">Tidak ada riwayat cocok.</td></tr>';
-  $('servicehistoryrows').querySelectorAll('[data-reprint-sh]').forEach(b=>b.onclick=()=>reprintById(b.dataset.reprintSh));
-  $('servicehistoryrows').querySelectorAll('[data-edit-sh]').forEach(b=>b.onclick=()=>startEditById(b.dataset.editSh));
+  $('servicehistoryrows').querySelectorAll('[data-rpsh]').forEach(b=>b.onclick=()=>reprintById(b.dataset.rpsh));
+  $('servicehistoryrows').querySelectorAll('[data-edsh]').forEach(b=>b.onclick=()=>startEditById(b.dataset.edsh));
 }
 $('servicehistorysearch').oninput=renderServiceHistory;
 
-/* Rincian Mingguan, Bulanan & Reset Data */
 let dashTx=[],reportMode='weekly';
-function getWeekBounds(ds){
-  const d=new Date(ds+'T00:00:00');if(isNaN(d))return null;
-  const day=(d.getDay()+6)%7,s=new Date(d),e=new Date(d);
-  s.setDate(d.getDate()-day);e.setDate(s.getDate()+6);
-  return {start:s.toLocaleDateString('en-CA'),end:e.toLocaleDateString('en-CA')};
-}
-function fmtShort(ds){return new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short'}).format(new Date(ds+'T00:00:00'));}
-function fmtMonth(ym){const [y,m]=ym.split('-');return new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date(Number(y),Number(m)-1,1));}
-function sumRows(arr){
-  return arr.reduce((a,r)=>{
-    const b=+r.total_bill||0,p=+r.paid||0,l=b-(+r.parts_cost||0)-(+r.other_cost||0);
-    a.bill+=b;a.paid+=p;a.due+=Math.max(0,b-p);a.profit+=l;a.count++;return a;
-  },{bill:0,paid:0,due:0,profit:0,count:0});
-}
+function getWeekBounds(ds){const d=new Date(ds+'T00:00:00');if(isNaN(d))return null;const day=(d.getDay()+6)%7,s=new Date(d),e=new Date(d);s.setDate(d.getDate()-day);e.setDate(s.getDate()+6);return{start:s.toLocaleDateString('en-CA'),end:e.toLocaleDateString('en-CA')};}
+const fmtShort=ds=>new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short'}).format(new Date(ds+'T00:00:00'));
+const fmtMonth=ym=>{const [y,m]=ym.split('-');return new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date(+y,+m-1,1));};
+const sumRows=arr=>arr.reduce((a,r)=>{const b=+r.total_bill||0,p=+r.paid||0;a.bill+=b;a.paid+=p;a.due+=Math.max(0,b-p);a.profit+=b-(+r.parts_cost||0)-(+r.other_cost||0);a.count++;return a;},{bill:0,paid:0,due:0,profit:0,count:0});
 function renderReport(){
-  const mf=$('reportMonth').value,filtered=mf?dashTx.filter(t=>String(t.service_date||'').startsWith(mf)):dashTx,groups=new Map();
-  filtered.forEach(t=>{
-    const ds=String(t.service_date||'').slice(0,10);if(ds.length<10)return;
-    let key,label;
-    if(reportMode==='weekly'){const wb=getWeekBounds(ds);if(!wb)return;key=wb.start;label=`${fmtShort(wb.start)} – ${fmtShort(wb.end)} ${wb.end.slice(0,4)}`;}
-    else{key=ds.slice(0,7);label=fmtMonth(key);}
-    if(!groups.has(key))groups.set(key,{key,label,rows:[]});
-    groups.get(key).rows.push(t);
-  });
-  const sorted=[...groups.values()].sort((a,b)=>b.key.localeCompare(a.key));
-  $('reportRows').innerHTML=sorted.map(g=>{
-    const s=sumRows(g.rows);
-    return `<tr><td><b>${esc(g.label)}</b></td><td>${s.count}</td><td>${money(s.bill)}</td><td>${money(s.paid)}</td><td>${s.due===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s.due)+'</span>'}</td><td><b>${money(s.profit)}</b></td></tr>`;
-  }).join('')||'<tr><td colspan="6">Belum ada data pada periode ini.</td></tr>';
+  const mf=$('reportMonth').value,fl=mf?dashTx.filter(t=>String(t.service_date||'').startsWith(mf)):dashTx,g=new Map();
+  fl.forEach(t=>{const ds=String(t.service_date||'').slice(0,10);if(ds.length<10)return;let k,l;if(reportMode==='weekly'){const wb=getWeekBounds(ds);if(!wb)return;k=wb.start;l=`${fmtShort(wb.start)} – ${fmtShort(wb.end)} ${wb.end.slice(0,4)}`;}else{k=ds.slice(0,7);l=fmtMonth(k);}if(!g.has(k))g.set(k,{k,l,rows:[]});g.get(k).rows.push(t);});
+  $('reportRows').innerHTML=[...g.values()].sort((a,b)=>b.k.localeCompare(a.k)).map(x=>{const s=sumRows(x.rows);return`<tr><td><b>${esc(x.l)}</b></td><td>${s.count}</td><td>${money(s.bill)}</td><td>${money(s.paid)}</td><td>${s.due===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s.due)+'</span>'}</td><td><b>${money(s.profit)}</b></td></tr>`;}).join('')||'<tr><td colspan="6">Belum ada data pada periode ini.</td></tr>';
 }
 $('btnWeekly').onclick=()=>{reportMode='weekly';$('btnWeekly').classList.add('active');$('btnMonthly').classList.remove('active');renderReport();};
 $('btnMonthly').onclick=()=>{reportMode='monthly';$('btnMonthly').classList.add('active');$('btnWeekly').classList.remove('active');renderReport();};
-$('reportMonth').oninput=renderReport;
-$('clearReportMonth').onclick=()=>{$('reportMonth').value='';renderReport();};
+$('reportMonth').oninput=renderReport;$('clearReportMonth').onclick=()=>{$('reportMonth').value='';renderReport();};
 
-async function runReset(includeMaster){
-  const label=includeMaster?'SEMUA DATA (Transaksi, Piutang, Pembelian, Stok & Pelanggan)':'TRANSAKSI, PIUTANG & PEMBELIAN';
-  const cek=prompt(`PERINGATAN: Anda akan menghapus permanen ${label}.\n\nKetik RESET (huruf besar) untuk melanjutkan:`);
-  if(cek!=='RESET'){say('resetmsg','Reset dibatalkan.');return;}
+async function runReset(incM){
+  const lb=incM?'SEMUA DATA':'TRANSAKSI, PIUTANG & PEMBELIAN';
+  if(prompt(`PERINGATAN: Hapus permanen ${lb}.\nKetik RESET untuk lanjut:`)!=='RESET'){say('resetmsg','Reset dibatalkan.');return;}
   $('resetmsg').classList.add('hidden');
   try{
-    const wipe=async tbl=>{const {error}=await db.from(tbl).delete().not('id','is',null);if(error)throw new Error(tbl+': '+error.message);};
+    const wipe=async t=>{const {error}=await db.from(t).delete().not('id','is',null);if(error)throw new Error(t+': '+error.message);};
     await wipe('payment_records');await wipe('transaction_items');await wipe('transactions');await wipe('purchase_records');
-    if(includeMaster){await wipe('spareparts');await wipe('garage_vehicles');await wipe('garage_customers');}
+    if(incM){await wipe('spareparts');await wipe('garage_vehicles');await wipe('garage_customers');}
     selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('savepayment').disabled=true;$('payfull').disabled=true;
-    say('resetmsg',`Berhasil reset ${label}. Data dimulai dari nol!`,true);
+    say('resetmsg',`Berhasil reset ${lb}!`,true);
     await Promise.all([refresh(),loadHist(),loadStock(),loadPurchases(),loadMasters(),loadDebts(),loadPayments(),loadServiceHistory()]);
-  }catch(e){say('resetmsg','Reset gagal: '+e.message+'\nPastikan izin DELETE (RLS) di Supabase sudah diaktifkan.');}
+  }catch(e){say('resetmsg','Reset gagal: '+e.message);}
 }
-$('resetTxBtn').onclick=()=>runReset(false);
-$('resetAllBtn').onclick=()=>runReset(true);
+$('resetTxBtn').onclick=()=>runReset(false);$('resetAllBtn').onclick=()=>runReset(true);
 
 async function refresh(){
   let {data,error}=await db.from('transactions').select('id,service_date,total_bill,paid,parts_cost,other_cost');
-  if(error)return;
-  dashTx=data||[];
-  const all=sumRows(dashTx);
+  if(error)return;dashTx=data||[];const all=sumRows(dashTx);
   $('billSum').textContent=money(all.bill);$('paidSum').textContent=money(all.paid);$('dueSum').textContent=money(all.due);$('profitSum').textContent=money(all.profit);$('countSum').textContent=all.count;
-  const today=todayISO(),wb=getWeekBounds(today),curM=today.slice(0,7);
-  const w=sumRows(dashTx.filter(t=>t.service_date>=wb.start&&t.service_date<=wb.end)),m=sumRows(dashTx.filter(t=>String(t.service_date||'').startsWith(curM)));
+  const td=todayISO(),wb=getWeekBounds(td),cm=td.slice(0,7);
+  const w=sumRows(dashTx.filter(t=>t.service_date>=wb.start&&t.service_date<=wb.end)),m=sumRows(dashTx.filter(t=>String(t.service_date||'').startsWith(cm)));
   $('weekCount').textContent=w.count+' servis';$('weekPaid').textContent=money(w.paid);$('weekBill').textContent=money(w.bill);$('weekProfit').textContent=money(w.profit);
   $('monthCount').textContent=m.count+' servis';$('monthPaid').textContent=money(m.paid);$('monthBill').textContent=money(m.bill);$('monthProfit').textContent=money(m.profit);
   renderReport();

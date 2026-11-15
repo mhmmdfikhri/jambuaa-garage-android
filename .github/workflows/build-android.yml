@@ -34,6 +34,61 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Generate Android App Icon from logi.png
+        run: |
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --break-system-packages --quiet pillow
+          python3 - << 'EOF'
+          import os
+          from PIL import Image, ImageOps
+
+          src = next((p for p in ['www/logi.png', 'www/logo.png', 'logi.png', 'logo.png'] if os.path.exists(p)), None)
+          if not src:
+              raise SystemExit('File www/logi.png tidak ditemukan!')
+
+          img = Image.open(src).convert('RGBA')
+          res_dir = 'android/app/src/main/res'
+          lanczos = getattr(Image, 'Resampling', Image).LANCZOS
+
+          sizes = {
+              'mipmap-mdpi': (48, 108),
+              'mipmap-hdpi': (72, 162),
+              'mipmap-xhdpi': (96, 216),
+              'mipmap-xxhdpi': (144, 324),
+              'mipmap-xxxhdpi': (192, 432),
+          }
+
+          for folder, (legacy_sz, fg_sz) in sizes.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+
+              legacy = Image.new('RGBA', (legacy_sz, legacy_sz), (9, 10, 13, 255))
+              fitted = ImageOps.contain(img, (int(legacy_sz * 0.84), int(legacy_sz * 0.84)), lanczos)
+              legacy.paste(fitted, ((legacy_sz - fitted.width) // 2, (legacy_sz - fitted.height) // 2), fitted)
+              legacy.save(os.path.join(out_dir, 'ic_launcher.png'))
+              legacy.save(os.path.join(out_dir, 'ic_launcher_round.png'))
+
+              bg = Image.new('RGBA', (fg_sz, fg_sz), (9, 10, 13, 255))
+              bg.save(os.path.join(out_dir, 'ic_launcher_background.png'))
+
+              fg = Image.new('RGBA', (fg_sz, fg_sz), (0, 0, 0, 0))
+              fg_logo = ImageOps.contain(img, (int(fg_sz * 0.66), int(fg_sz * 0.66)), lanczos)
+              fg.paste(fg_logo, ((fg_sz - fg_logo.width) // 2, (fg_sz - fg_logo.height) // 2), fg_logo)
+              fg.save(os.path.join(out_dir, 'ic_launcher_foreground.png'))
+
+          anydpi_dir = os.path.join(res_dir, 'mipmap-anydpi-v26')
+          os.makedirs(anydpi_dir, exist_ok=True)
+          adaptive_xml = (
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+              '    <background android:drawable="@mipmap/ic_launcher_background"/>\n'
+              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+              '</adaptive-icon>\n'
+          )
+          for name in ('ic_launcher.xml', 'ic_launcher_round.xml'):
+              with open(os.path.join(anydpi_dir, name), 'w') as f:
+                  f.write(adaptive_xml)
+          EOF
+
       - name: Build APK
         working-directory: android
         run: |

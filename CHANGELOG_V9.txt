@@ -1,0 +1,1 @@
+V9: transaksi servis dan pembelian stok diproses melalui RPC PostgreSQL atomik; penguncian baris stok; cache PWA versi V9. Lihat README.txt dan SQL_TAMBAHAN_V9_ATOMIC.sql.

@@ -1,0 +1,10 @@
+{
+  "name": "JAMBUAA GARAGE",
+  "short_name": "Jambuaa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090a0d",
+  "theme_color": "#111111",
+  "description": "Manajemen servis motor, pelanggan, kendaraan, stok, piutang, dan pembayaran."
+}

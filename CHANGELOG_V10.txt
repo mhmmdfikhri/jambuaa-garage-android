@@ -1,0 +1,1 @@
+V10 menambahkan master pelanggan/kendaraan, pencocokan nomor HP dan nomor polisi, RPC transaksi V10, dan tab database pelanggan.

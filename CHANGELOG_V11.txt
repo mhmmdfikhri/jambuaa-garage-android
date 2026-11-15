@@ -1,0 +1,1 @@
+V11 menambahkan tab Piutang & Pembayaran, pencatatan angsuran melalui RPC atomik, riwayat pembayaran, dan pencarian riwayat servis. Lihat SQL_TAMBAHAN_V11_PIUTANG.sql.

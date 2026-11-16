@@ -409,21 +409,76 @@ $('buydate').value=$('date').value=$('paydate').value=todayISO();
 function say(id,s,ok=false){const el=$(id);el.textContent=s;el.classList.remove('hidden');el.style.border=ok?'1px solid rgba(47,201,125,.65)':'1px solid rgba(220,91,82,.65)';el.style.color=ok?'#a5f0cb':'#ffb8b2';}
 function receiptStatus(s, ok=false) { say('receiptMsg', s, ok); }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));}
+
 function signed(u){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('out').classList.remove('hidden');$('who').textContent=u.email;refresh();}
 function loggedout(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('out').classList.add('hidden');$('who').textContent='';}
 
 async function doLogin(){
-if($('in').dataset.busy==='1')return;
-$('in').dataset.busy='1';$('in').disabled=true;$('in').textContent='Memproses…';$('loginmsg').classList.add('hidden');
-try{
-let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-if(error)say('loginmsg',error.message);
-}catch(e){say('loginmsg','Gagal login: '+(e?.message||e));}
-finally{$('in').dataset.busy='0';$('in').disabled=false;$('in').textContent='Masuk';}
+  const emailVal = $('email').value.trim();
+  const passVal = $('password').value;
+
+  if(!emailVal || !passVal){
+    say('loginmsg', 'Email dan password wajib diisi.');
+    return;
+  }
+
+  if($('in').dataset.busy==='1') return;
+  $('in').dataset.busy='1';
+  $('in').disabled=true;
+  $('in').textContent='Memproses…';
+  $('loginmsg').classList.add('hidden');
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: emailVal,
+      password: passVal
+    });
+
+    if (error) {
+      say('loginmsg', error.message || 'Gagal login, periksa kembali email dan password Anda.');
+    } else if (data?.session) {
+      signed(data.session.user);
+    }
+  } catch(e) {
+    say('loginmsg', 'Terjadi kesalahan sistem: ' + (e?.message || e));
+  } finally {
+    $('in').dataset.busy='0';
+    $('in').disabled=false;
+    $('in').textContent='Masuk';
+  }
 }
-$('in').onclick=doLogin;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
-$('out').onclick=async()=>{await db.auth.signOut();loggedout();};
-db.auth.onAuthStateChange((e,s)=>s?signed(s.user):loggedout());
+
+$('in').onclick = doLogin;
+$('password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+$('out').onclick = async () => {
+  await db.auth.signOut();
+  loggedout();
+};
+
+// Cek sesi aktif saat aplikasi pertama kali dimuat
+(async () => {
+  try {
+    const { data: { session }, error } = await db.auth.getSession();
+    if (session?.user) {
+      signed(session.user);
+    } else {
+      loggedout();
+    }
+  } catch (err) {
+    loggedout();
+  }
+})();
+
+db.auth.onAuthStateChange((event, session) => {
+  if (session?.user) {
+    signed(session.user);
+  } else {
+    loggedout();
+  }
+});
 
 function switchTab(p,customTitle){
 const btn=document.querySelector(`.tab[data-p="${p}"]`);
@@ -913,7 +968,6 @@ $('monthCount').textContent=m.count+' servis';$('monthPaid').textContent=money(m
 renderReport();
 }
 
-(async()=>{let {data}=await db.auth.getSession();if(data.session)signed(data.session.user);else loggedout();})();  
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});  
 </script>  
 </body>  

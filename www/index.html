@@ -857,5 +857,303 @@ async function refresh(){
 (async()=>{let {data}=await db.auth.getSession();if(data.session)signed(data.session.user);else loggedout();})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
+/* =====================================================
+   FIX TOMBOL NOTA JAMBUAA GARAGE V11
+   Simpan PNG - Bagikan PNG - Cetak - Jendela Cetak
+===================================================== */
+
+function receiptStatus(text, ok=false) {
+  const el = $('receiptMsg');
+  el.textContent = text;
+  el.classList.remove('hidden');
+  el.style.color = ok ? '#a5f0cb' : '#ffb8b2';
+  el.style.border = ok
+    ? '1px solid rgba(47,201,125,.65)'
+    : '1px solid rgba(220,91,82,.65)';
+}
+
+function receiptFileName() {
+  const d = lastReceiptData || {};
+  const name = String(d.customer_name || 'Servis')
+    .replace(/[^a-z0-9]+/gi, '_');
+
+  return `Nota_JAMBUAA_${name}_${d.service_date || todayISO()}.png`;
+}
+
+/* SIMPAN PNG */
+$('modalPngBtn').onclick = async function() {
+  if (!lastReceiptData) {
+    receiptStatus('Data nota tidak ditemukan.');
+    return;
+  }
+
+  const btn = this;
+  btn.disabled = true;
+  btn.textContent = 'Membuat PNG...';
+
+  try {
+    const blob = await makePng(lastReceiptData);
+    const fileName = receiptFileName();
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.style.display = 'none';
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+
+    receiptStatus(
+      'PNG berhasil dibuat. Periksa folder Download HP Anda.',
+      true
+    );
+
+  } catch(e) {
+    console.error('PNG ERROR:', e);
+    receiptStatus('Gagal membuat PNG: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🖼️ Simpan PNG';
+  }
+};
+
+
+/* BAGIKAN PNG */
+$('modalSharePngBtn').onclick = async function() {
+  if (!lastReceiptData) {
+    receiptStatus('Data nota tidak ditemukan.');
+    return;
+  }
+
+  const btn = this;
+  btn.disabled = true;
+  btn.textContent = 'Menyiapkan...';
+
+  try {
+    const blob = await makePng(lastReceiptData);
+    const file = new File(
+      [blob],
+      receiptFileName(),
+      {type:'image/png'}
+    );
+
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({files:[file]})
+    ) {
+      await navigator.share({
+        title:'Nota JAMBUAA GARAGE',
+        text:'Nota servis JAMBUAA GARAGE',
+        files:[file]
+      });
+
+      receiptStatus('Nota berhasil dibagikan.', true);
+
+    } else {
+      receiptStatus(
+        'HP atau WebView tidak mendukung berbagi file. Gunakan Simpan PNG.'
+      );
+    }
+
+  } catch(e) {
+    if (e.name !== 'AbortError') {
+      console.error('SHARE ERROR:', e);
+      receiptStatus('Gagal membagikan PNG: ' + e.message);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📲 Bagikan PNG';
+  }
+};
+
+
+/* MEMBUAT DOKUMEN CETAK */
+function createReceiptPrintDocument() {
+  const size = $('printSize').value;
+
+  const width = size === '58mm'
+    ? '52mm'
+    : size === '80mm'
+      ? '74mm'
+      : '100%';
+
+  const content = $('receipt').innerHTML;
+
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nota JAMBUAA GARAGE</title>
+
+<style>
+* {
+  box-sizing:border-box;
+}
+
+html,body {
+  margin:0;
+  padding:0;
+  background:#fff;
+  color:#111;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  padding:10px;
+}
+
+.receipt {
+  width:${width};
+  max-width:100%;
+  margin:0 auto;
+  padding:10px;
+  background:#fff;
+  color:#111;
+  overflow-wrap:anywhere;
+}
+
+.brand {
+  text-align:center;
+  font-size:21px;
+  font-weight:bold;
+  color:#9a7020;
+}
+
+.amount {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:6px 0;
+  font-size:13px;
+}
+
+.amount span {
+  flex:1;
+}
+
+.amount b {
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+
+.balance {
+  background:#f4e4b8;
+  padding:10px;
+  font-weight:bold;
+  border-radius:5px;
+}
+
+h3 {
+  border-bottom:1px solid #ccc;
+  padding-bottom:7px;
+}
+
+hr {
+  border:0;
+  border-top:1px solid #ccc;
+}
+
+@page {
+  margin:5mm;
+}
+
+@media print {
+  body {
+    padding:0;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="receipt">
+${content}
+</div>
+
+<script>
+window.onload = function() {
+  setTimeout(function() {
+    window.print();
+  },500);
+};
+<\/script>
+
+</body>
+</html>`;
+}
+
+
+/* CETAK LANGSUNG */
+$('modalPrintBtn').onclick = function() {
+  if (!lastReceiptData) {
+    receiptStatus('Data nota tidak ditemukan.');
+    return;
+  }
+
+  try {
+    const w = window.open('', '_blank');
+
+    if (w) {
+      w.document.open();
+      w.document.write(createReceiptPrintDocument());
+      w.document.close();
+
+      receiptStatus(
+        'Halaman cetak dibuka. Pilih printer atau Simpan sebagai PDF.',
+        true
+      );
+
+    } else {
+      applyPaperClass();
+      window.print();
+
+      receiptStatus(
+        'Jika dialog cetak tidak muncul, gunakan browser Chrome untuk mencetak.'
+      );
+    }
+
+  } catch(e) {
+    console.error('PRINT ERROR:', e);
+    receiptStatus('Gagal membuka cetak: ' + e.message);
+  }
+};
+
+
+/* BUKA JENDELA CETAK */
+$('modalPopupPrintBtn').onclick = function() {
+  if (!lastReceiptData) {
+    receiptStatus('Data nota tidak ditemukan.');
+    return;
+  }
+
+  try {
+    const w = window.open('', '_blank');
+
+    if (!w) {
+      receiptStatus(
+        'Jendela diblokir oleh browser. Izinkan pop-up atau buka aplikasi melalui Chrome.'
+      );
+      return;
+    }
+
+    w.document.open();
+    w.document.write(createReceiptPrintDocument());
+    w.document.close();
+
+    receiptStatus('Jendela cetak berhasil dibuka.', true);
+
+  } catch(e) {
+    console.error('WINDOW ERROR:', e);
+    receiptStatus('Gagal membuka jendela: ' + e.message);
+  }
+};
+
+console.log('JAMBUAA GARAGE: Perbaikan tombol nota aktif.');  
 </body>
 </html>

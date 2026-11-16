@@ -1,692 +1,595 @@
-<!doctype html>  
-<html lang="id">  
-<head>  
-<meta charset="utf-8">  
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">  
-<meta name="theme-color" content="#07080d">  
-<meta name="color-scheme" content="dark">  
-<title>JAMBUAA GARAGE V11</title>  
-<link rel="manifest" href="manifest.json">  
-<link rel="icon" type="image/png" href="logi.png">  
-<link rel="apple-touch-icon" href="logi.png">  
-<style>  
-:root{--bg:#06070c;--p:rgba(17,19,29,.92);--p2:rgba(24,27,41,.95);--g:#e5b84b;--g2:#f8dd89;--t:#f5f3ec;--m:#9ca3b5;--l:rgba(255,255,255,.09);--bgold:rgba(229,184,75,.28)}  
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{min-height:100%}  
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior-y:contain;padding-bottom:env(safe-area-inset-bottom,16px);overflow-x:hidden}  
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(640px circle at 92% 6%,rgba(120,76,225,.20),transparent 58%),radial-gradient(560px circle at 12% 14%,rgba(229,184,75,.14),transparent 58%),linear-gradient(180deg,#090b12,#05060a)}  
-.hidden{display:none!important}.muted{color:var(--m)}.small{font-size:12px}  
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}  
-.login-card,.card,.line{background:linear-gradient(155deg,var(--p2),var(--p));border:1px solid var(--bgold);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.45)}  
-.login-card{width:100%;max-width:420px;padding:24px 20px;margin:0}  
-.app-shell{display:flex;min-height:100vh;max-width:1360px;margin:0 auto}  
-.sidebar{width:242px;flex-shrink:0;background:rgba(12,14,22,.97);border-right:1px solid var(--l);padding:16px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh;overflow-y:auto}  
-.brand-box,.brand-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.brand-box{padding-bottom:12px;border-bottom:1px solid var(--l)}  
-.brand-badge{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:rgba(229,184,75,.15);border:1px solid rgba(229,184,75,.48)}  
-.brand-title{font-size:17px;font-weight:800;letter-spacing:1.6px;color:var(--g2);line-height:1.15}  
-.brand-sub{font-size:11px;letter-spacing:2.4px;display:flex;align-items:center;gap:6px;justify-content:center}  
-.ver-pill{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(229,184,75,.16);color:var(--g2);border:1px solid rgba(229,184,75,.4);font-weight:700}  
-nav.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}  
-.tab{display:flex;align-items:center;gap:9px;width:100%;text-align:left;margin:0;padding:10px 12px;min-height:42px;font-size:13.5px;font-weight:600;border-radius:11px;background:transparent;color:#cfd4e2;border:1px solid transparent;cursor:pointer}  
-.tab:hover{background:rgba(255,255,255,.05);border-color:rgba(229,184,75,.25);color:#fff}  
-.tab.active{background:linear-gradient(135deg,#f8de8b,#d59b28);color:#161005;font-weight:700}  
-.sidebar-footer{padding-top:10px;border-top:1px solid var(--l);display:flex;flex-direction:column;gap:8px}  
-.user-chip{font-size:11.5px;color:var(--m);padding:6px 10px;background:rgba(255,255,255,.03);border:1px solid var(--l);border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}  
-.logout-btn{width:100%;background:rgba(28,31,45,.88);color:#eef0f6;border:1px solid var(--l);min-height:40px;font-size:13.5px;margin:0}  
-.workspace{flex:1;min-width:0;padding:16px 18px 32px}  
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:14px;background:rgba(20,23,35,.93);border:1px solid var(--l)}  
-.topbar-left{display:flex;align-items:center;gap:10px}.home-pill{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(229,184,75,.14);border:1px solid rgba(229,184,75,.35);color:var(--g2)}  
-.topbar-title{font-size:17px;font-weight:700;color:#fff;margin:0}.date-pill{padding:7px 12px;border-radius:10px;background:rgba(10,12,19,.85);border:1px solid var(--bgold);color:var(--g2);font-size:12.5px;font-weight:600}  
-h2{font-size:17px;color:var(--g2);margin:0 0 10px}  
-.calc-banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;margin:0 0 14px;background:linear-gradient(115deg,rgba(24,27,44,.95),rgba(44,32,84,.8));border:1px solid rgba(132,94,232,.36)}  
-.edit-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;margin:0 0 14px;background:rgba(68,47,12,.92);border:1px solid rgba(248,221,137,.55)}  
-.edit-banner b,.calc-banner b{display:block;font-size:15px;color:#fff}.edit-banner span,.calc-banner span{display:block;font-size:12.5px;color:#d7dce8}  
-.calc-check{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;background:#2fc97d;color:#062314;flex-shrink:0;font-weight:900;font-size:19px}  
-.summary-split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}  
-.summary-card{background:rgba(18,21,32,.96);border:1px solid var(--bgold);border-radius:15px;padding:16px;display:flex;flex-direction:column}  
-.summary-head{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--l);font-weight:700;color:#fff;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}  
-.pay-row{display:flex;justify-content:space-between;padding:6px 2px;font-size:13.5px;color:#d7dce8}.pay-row b{color:#fff}  
-.pill-violet{display:flex;justify-content:space-between;padding:10px 13px;border-radius:10px;margin:8px 0 6px;background:linear-gradient(135deg,#5e41c4,#432e94);color:#fff;font-weight:700}  
-.pill-gold{display:flex;justify-content:space-between;padding:11px 13px;border-radius:10px;margin-top:6px;background:linear-gradient(135deg,#f8de8b,#d59b28);color:#171005;font-weight:800}  
-.owner-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--l)}  
-.owner-box{background:rgba(8,10,15,.72);border:1px solid rgba(229,184,75,.2);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--m)}.owner-box b{display:block;color:var(--g2);font-size:14px;margin-top:3px}  
-.moto-hero{text-align:center;padding:6px 4px 10px}.moto-name{font-weight:700;color:#fff}.cust-name{font-size:12.5px;color:var(--g2)}  
-.parts-checklist{list-style:none;padding:8px 0 10px;margin:6px 0 0;border-top:1px solid var(--l);flex:1;font-size:12.5px}  
-.parts-checklist li{display:flex;align-items:center;gap:8px;padding:4px 0}  
-.check-dot{width:18px;height:18px;border-radius:999px;background:rgba(124,82,230,.32);color:#d9c9ff;display:grid;place-items:center;font-size:11px;flex-shrink:0}  
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}  
-.stat-card{margin:0}.stat-label{font-size:13px;color:var(--m)}.stat{font-size:22px;color:var(--g2);font-weight:700;margin-top:8px}  
-.seg-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}  
-.seg-btn{background:rgba(34,38,52,.9);color:#eef0f6;border:1px solid var(--l);padding:8px 14px;min-height:38px;font-size:13px;margin:0}.seg-btn.active{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0}  
-label{display:block;color:var(--m);font-size:13px;margin:10px 0 5px}  
-input,textarea,select,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--l);min-height:44px}  
-input,textarea,select{background:rgba(9,11,17,.92);color:var(--t);width:100%;min-width:0}  
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--g)}textarea{min-height:74px;resize:vertical}  
-button{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0;font-weight:700;margin:4px 4px 4px 0;cursor:pointer}  
-.secondary{background:rgba(34,38,52,.9);color:#eef0f6;border:1px solid var(--l)}.png-btn{background:linear-gradient(135deg,#52d699,#259e67);color:#042013}.danger{background:linear-gradient(135deg,#99463b,#6f2d24);color:#fff}  
-.btn-sm{padding:6px 10px;min-height:32px;font-size:12px;margin:2px 4px 2px 0;border-radius:8px;white-space:nowrap}  
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}  
-.btn-row,.inline-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn-row{margin-top:8px}  
-.tablewrap{overflow-x:auto;margin-top:8px}  
-table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px 8px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}  
-th{color:var(--g2);white-space:nowrap;font-weight:700}tbody tr:hover{background:rgba(229,184,75,.05)}  
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}  
-.badge-ok{background:rgba(47,201,125,.16);color:#75e2b0;border:1px solid rgba(47,201,125,.35)}  
-.badge-warn{background:rgba(229,157,60,.16);color:#ffd08a;border:1px solid rgba(229,157,60,.38)}  
-.badge-bad{background:rgba(220,91,82,.18);color:#ffaaa4;border:1px solid rgba(220,91,82,.38)}  
-.linehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.linehead b{color:var(--g2)}  
-.msg{background:rgba(22,25,36,.96);padding:11px 13px;margin:12px 0 4px;white-space:pre-wrap;border-radius:10px;font-size:13.5px}  
-.receipt-modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,10,.88);overflow-y:auto;padding:14px 12px 32px;display:flex;flex-direction:column;align-items:center}  
-.receipt-actions{width:100%;max-width:620px;display:flex;flex-direction:column;gap:10px;margin:0 auto 12px;background:#121520;border:1px solid var(--bgold);border-radius:14px;padding:12px 14px}  
-.receipt-actions-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}  
-.receipt-actions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.receipt-actions-grid button{margin:0;width:100%;min-height:42px;font-size:13px;padding:8px}  
-.receipt{background:#fff;color:#151515;border-radius:12px;padding:22px;width:100%;max-width:620px;margin:0 auto;border:1px solid #ddd}  
-.receipt.thermal-80{max-width:340px;padding:14px;font-size:13px}.receipt.thermal-58{max-width:255px;padding:10px;font-size:12px}  
-.receipt.thermal-58 .brand{font-size:17px}.receipt.thermal-58 .amount{font-size:12px;padding:4px 0}  
-.receipt h3,.receipt b{color:#111}.receipt .brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.4px;text-align:center}  
-.receipt .amount{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}.receipt .balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:8px}  
-button:disabled{opacity:.52;cursor:not-allowed}  
-@media(max-width:860px){  
-  .app-shell{flex-direction:column}.sidebar{width:100%;height:auto;position:sticky;top:0;z-index:25;padding:10px 12px;border-right:0;border-bottom:1px solid var(--bgold);gap:8px}  
-  .brand-box{flex-direction:row;text-align:left;padding:0;border-bottom:0;justify-content:space-between}.brand-left{flex-direction:row;gap:10px}.brand-badge{width:38px;height:38px}  
-  nav.side-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}nav.side-nav::-webkit-scrollbar{display:none}  
-  .tab{width:auto;flex-shrink:0;padding:8px 12px;min-height:38px;font-size:13px;background:rgba(28,31,45,.82);border:1px solid var(--l)}  
-  .sidebar-footer{flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px}.logout-btn{width:auto;padding:6px 12px;min-height:34px;font-size:12.5px}  
-  .workspace{padding:12px}.summary-split{grid-template-columns:1fr}.receipt{padding:16px}  
-}  
-@media print{  
-  @page{margin:6mm}body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important}body::before,#login,#app,.no-print{display:none!important}  
-  #receiptModal{display:block!important;position:static!important;background:#fff!important;padding:0!important;overflow:visible!important}  
-  #receipt{display:block!important;width:100%!important;max-width:none!important;margin:0 auto!important;padding:0!important;border:0!important}  
-  #receipt.thermal-80{width:74mm!important;max-width:74mm!important}#receipt.thermal-58{width:52mm!important;max-width:52mm!important}  
-}  
-</style>  
-</head>  
-<body>  
-<section id="login" class="login-wrap">  
-  <div class="login-card">  
-    <div class="brand-box" style="margin-bottom:14px">  
-      <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith('🔧')"></div>  
-      <div class="brand-title">JAMBUAA</div>  
-      <div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div>  
-    </div>  
-    <h2>Login Pemilik</h2>  
-    <p class="muted small">Masuk untuk mengelola servis motor, stok sparepart, pelanggan, dan piutang.</p>  
-    <label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Email pemilik">  
-    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">  
-    <div class="btn-row"><button id="in" type="button" style="width:100%">Masuk</button></div>  
-    <div id="loginmsg" class="msg hidden"></div>  
-  </div>  
-</section>  
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<meta name="color-scheme" content="dark">
+<title>JAMBUAA GARAGE V11</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="logi.png">
+<link rel="apple-touch-icon" href="logi.png">
+<style>
+:root{--bg:#06070c;--p:rgba(17,19,29,.92);--p2:rgba(24,27,41,.95);--g:#e5b84b;--g2:#f8dd89;--t:#f5f3ec;--m:#9ca3b5;--l:rgba(255,255,255,.09);--bgold:rgba(229,184,75,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior-y:contain;padding-bottom:env(safe-area-inset-bottom,16px);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(640px circle at 92% 6%,rgba(120,76,225,.20),transparent 58%),radial-gradient(560px circle at 12% 14%,rgba(229,184,75,.14),transparent 58%),linear-gradient(180deg,#090b12,#05060a)}
+.hidden{display:none!important}.muted{color:var(--m)}.small{font-size:12px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card,.card,.line{background:linear-gradient(155deg,var(--p2),var(--p));border:1px solid var(--bgold);border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.login-card{width:100%;max-width:420px;padding:24px 20px;margin:0}
+.app-shell{display:flex;min-height:100vh;max-width:1360px;margin:0 auto}
+.sidebar{width:242px;flex-shrink:0;background:rgba(12,14,22,.97);border-right:1px solid var(--l);padding:16px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand-box,.brand-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.brand-box{padding-bottom:12px;border-bottom:1px solid var(--l)}
+.brand-badge{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:rgba(229,184,75,.15);border:1px solid rgba(229,184,75,.48)}
+.brand-title{font-size:17px;font-weight:800;letter-spacing:1.6px;color:var(--g2);line-height:1.15}
+.brand-sub{font-size:11px;letter-spacing:2.4px;display:flex;align-items:center;gap:6px;justify-content:center}
+.ver-pill{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(229,184,75,.16);color:var(--g2);border:1px solid rgba(229,184,75,.4);font-weight:700}
+nav.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.tab{display:flex;align-items:center;gap:9px;width:100%;text-align:left;margin:0;padding:10px 12px;min-height:42px;font-size:13.5px;font-weight:600;border-radius:11px;background:transparent;color:#cfd4e2;border:1px solid transparent;cursor:pointer}
+.tab:hover{background:rgba(255,255,255,.05);border-color:rgba(229,184,75,.25);color:#fff}
+.tab.active{background:linear-gradient(135deg,#f8de8b,#d59b28);color:#161005;font-weight:700}
+.sidebar-footer{padding-top:10px;border-top:1px solid var(--l);display:flex;flex-direction:column;gap:8px}
+.user-chip{font-size:11.5px;color:var(--m);padding:6px 10px;background:rgba(255,255,255,.03);border:1px solid var(--l);border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-btn{width:100%;background:rgba(28,31,45,.88);color:#eef0f6;border:1px solid var(--l);min-height:40px;font-size:13.5px;margin:0}
+.workspace{flex:1;min-width:0;padding:16px 18px 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:14px;background:rgba(20,23,35,.93);border:1px solid var(--l)}
+.topbar-left{display:flex;align-items:center;gap:10px}.home-pill{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(229,184,75,.14);border:1px solid rgba(229,184,75,.35);color:var(--g2)}
+.topbar-title{font-size:17px;font-weight:700;color:#fff;margin:0}.date-pill{padding:7px 12px;border-radius:10px;background:rgba(10,12,19,.85);border:1px solid var(--bgold);color:var(--g2);font-size:12.5px;font-weight:600}
+h2{font-size:17px;color:var(--g2);margin:0 0 10px}
+.calc-banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;margin:0 0 14px;background:linear-gradient(115deg,rgba(24,27,44,.95),rgba(44,32,84,.8));border:1px solid rgba(132,94,232,.36)}
+.edit-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;margin:0 0 14px;background:rgba(68,47,12,.92);border:1px solid rgba(248,221,137,.55)}
+.edit-banner b,.calc-banner b{display:block;font-size:15px;color:#fff}.edit-banner span,.calc-banner span{display:block;font-size:12.5px;color:#d7dce8}
+.calc-check{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;background:#2fc97d;color:#062314;flex-shrink:0;font-weight:900;font-size:19px}
+.summary-split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}
+.summary-card{background:rgba(18,21,32,.96);border:1px solid var(--bgold);border-radius:15px;padding:16px;display:flex;flex-direction:column}
+.summary-head{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--l);font-weight:700;color:#fff;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pay-row{display:flex;justify-content:space-between;padding:6px 2px;font-size:13.5px;color:#d7dce8}.pay-row b{color:#fff}
+.pill-violet{display:flex;justify-content:space-between;padding:10px 13px;border-radius:10px;margin:8px 0 6px;background:linear-gradient(135deg,#5e41c4,#432e94);color:#fff;font-weight:700}
+.pill-gold{display:flex;justify-content:space-between;padding:11px 13px;border-radius:10px;margin-top:6px;background:linear-gradient(135deg,#f8de8b,#d59b28);color:#171005;font-weight:800}
+.owner-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--l)}
+.owner-box{background:rgba(8,10,15,.72);border:1px solid rgba(229,184,75,.2);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--m)}.owner-box b{display:block;color:var(--g2);font-size:14px;margin-top:3px}
+.moto-hero{text-align:center;padding:6px 4px 10px}.moto-name{font-weight:700;color:#fff}.cust-name{font-size:12.5px;color:var(--g2)}
+.parts-checklist{list-style:none;padding:8px 0 10px;margin:6px 0 0;border-top:1px solid var(--l);flex:1;font-size:12.5px}
+.parts-checklist li{display:flex;align-items:center;gap:8px;padding:4px 0}
+.check-dot{width:18px;height:18px;border-radius:999px;background:rgba(124,82,230,.32);color:#d9c9ff;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat-card{margin:0}.stat-label{font-size:13px;color:var(--m)}.stat{font-size:22px;color:var(--g2);font-weight:700;margin-top:8px}
+.seg-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.seg-btn{background:rgba(34,38,52,.9);color:#eef0f6;border:1px solid var(--l);padding:8px 14px;min-height:38px;font-size:13px;margin:0}.seg-btn.active{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0}
+label{display:block;color:var(--m);font-size:13px;margin:10px 0 5px}
+input,textarea,select,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--l);min-height:44px}
+input,textarea,select{background:rgba(9,11,17,.92);color:var(--t);width:100%;min-width:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--g)}textarea{min-height:74px;resize:vertical}
+button{background:linear-gradient(135deg,#f8de8b,#c89228);color:#181207;border:0;font-weight:700;margin:4px 4px 4px 0;cursor:pointer}
+.secondary{background:rgba(34,38,52,.9);color:#eef0f6;border:1px solid var(--l)}.png-btn{background:linear-gradient(135deg,#52d699,#259e67);color:#042013}.danger{background:linear-gradient(135deg,#99463b,#6f2d24);color:#fff}
+.btn-sm{padding:6px 10px;min-height:32px;font-size:12px;margin:2px 4px 2px 0;border-radius:8px;white-space:nowrap}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.btn-row,.inline-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn-row{margin-top:8px}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px 8px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}
+th{color:var(--g2);white-space:nowrap;font-weight:700}tbody tr:hover{background:rgba(229,184,75,.05)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.badge-ok{background:rgba(47,201,125,.16);color:#75e2b0;border:1px solid rgba(47,201,125,.35)}
+.badge-warn{background:rgba(229,157,60,.16);color:#ffd08a;border:1px solid rgba(229,157,60,.38)}
+.badge-bad{background:rgba(220,91,82,.18);color:#ffaaa4;border:1px solid rgba(220,91,82,.38)}
+.linehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.linehead b{color:var(--g2)}
+.msg{background:rgba(22,25,36,.96);padding:11px 13px;margin:12px 0 4px;white-space:pre-wrap;border-radius:10px;font-size:13.5px}
+.receipt-modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,10,.88);overflow-y:auto;padding:14px 12px 32px;display:flex;flex-direction:column;align-items:center}
+.receipt-actions{width:100%;max-width:620px;display:flex;flex-direction:column;gap:10px;margin:0 auto 12px;background:#121520;border:1px solid var(--bgold);border-radius:14px;padding:12px 14px}
+.receipt-actions-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.receipt-actions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.receipt-actions-grid button{margin:0;width:100%;min-height:42px;font-size:13px;padding:8px}
+.receipt{background:#fff;color:#151515;border-radius:12px;padding:22px;width:100%;max-width:620px;margin:0 auto;border:1px solid #ddd}
+.receipt.thermal-80{max-width:340px;padding:14px;font-size:13px}.receipt.thermal-58{max-width:255px;padding:10px;font-size:12px}
+.receipt.thermal-58 .brand{font-size:17px}.receipt.thermal-58 .amount{font-size:12px;padding:4px 0}
+.receipt h3,.receipt b{color:#111}.receipt .brand{color:#9a7020;font-size:22px;font-weight:bold;letter-spacing:1.4px;text-align:center}
+.receipt .amount{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}.receipt .balance{background:#f4e4b8;padding:10px 12px;font-weight:bold;border-radius:8px;margin-top:8px}
+button:disabled{opacity:.52;cursor:not-allowed}
+@media(max-width:860px){
+  .app-shell{flex-direction:column}.sidebar{width:100%;height:auto;position:sticky;top:0;z-index:25;padding:10px 12px;border-right:0;border-bottom:1px solid var(--bgold);gap:8px}
+  .brand-box{flex-direction:row;text-align:left;padding:0;border-bottom:0;justify-content:space-between}.brand-left{flex-direction:row;gap:10px}.brand-badge{width:38px;height:38px}
+  nav.side-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}nav.side-nav::-webkit-scrollbar{display:none}
+  .tab{width:auto;flex-shrink:0;padding:8px 12px;min-height:38px;font-size:13px;background:rgba(28,31,45,.82);border:1px solid var(--l)}
+  .sidebar-footer{flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px}.logout-btn{width:auto;padding:6px 12px;min-height:34px;font-size:12.5px}
+  .workspace{padding:12px}.summary-split{grid-template-columns:1fr}.receipt{padding:16px}
+}
+@media print{
+  @page{margin:6mm}body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important}body::before,#login,#app,.no-print{display:none!important}
+  #receiptModal{display:block!important;position:static!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  #receipt{display:block!important;width:100%!important;max-width:none!important;margin:0 auto!important;padding:0!important;border:0!important}
+  #receipt.thermal-80{width:74mm!important;max-width:74mm!important}#receipt.thermal-58{width:52mm!important;max-width:52mm!important}
+}
+</style>
+</head>
+<body>
+<section id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-box" style="margin-bottom:14px">
+      <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith('🔧')"></div>
+      <div class="brand-title">JAMBUAA</div>
+      <div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div>
+    </div>
+    <h2>Login Pemilik</h2>
+    <p class="muted small">Masuk untuk mengelola servis motor, stok sparepart, pelanggan, dan piutang.</p>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Email pemilik">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+    <div class="btn-row"><button id="in" type="button" style="width:100%">Masuk</button></div>
+    <div id="loginmsg" class="msg hidden"></div>
+  </div>
+</section>
 
-<div id="app" class="app-shell hidden">  
-  <aside class="sidebar">  
-    <div class="brand-box">  
-      <div class="brand-left">  
-        <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith('🔧')"></div>  
-        <div><div class="brand-title">JAMBUAA</div><div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div></div>  
-      </div>  
-    </div>  
-    <nav class="side-nav" aria-label="Menu utama">  
-      <button class="tab active" data-p="dash" data-title="Dashboard">🏠 Dashboard</button>  
-      <button class="tab" data-p="form" data-title="Transaksi Baru">🛠️ Transaksi per Motor</button>  
-      <button class="tab" data-p="hist" data-title="Riwayat Transaksi">🕒 Riwayat</button>  
-      <button class="tab" data-p="stock" data-title="Stok Sparepart">📦 Stok Sparepart</button>  
-      <button class="tab" data-p="buy" data-title="Pembelian Sparepart">🛒 Pembelian</button>  
-      <button class="tab" data-p="customers" data-title="Pelanggan & Motor">👥 Pelanggan &amp; Motor</button>  
-      <button class="tab" data-p="finance" data-title="Piutang & Pembayaran">📊 Piutang &amp; Pembayaran</button>  
-    </nav>  
-    <div class="sidebar-footer">  
-      <div id="who" class="user-chip"></div>  
-      <button id="out" type="button" class="logout-btn hidden">↪ Keluar</button>  
-    </div>  
-  </aside>  
+<div id="app" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-left">
+        <div class="brand-badge"><img src="logi.png" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.replaceWith('🔧')"></div>
+        <div><div class="brand-title">JAMBUAA</div><div class="brand-sub">GARAGE <span class="ver-pill">V11</span></div></div>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="Menu utama">
+      <button class="tab active" data-p="dash" data-title="Dashboard">🏠 Dashboard</button>
+      <button class="tab" data-p="form" data-title="Transaksi Baru">🛠️ Transaksi per Motor</button>
+      <button class="tab" data-p="hist" data-title="Riwayat Transaksi">🕒 Riwayat</button>
+      <button class="tab" data-p="stock" data-title="Stok Sparepart">📦 Stok Sparepart</button>
+      <button class="tab" data-p="buy" data-title="Pembelian Sparepart">🛒 Pembelian</button>
+      <button class="tab" data-p="customers" data-title="Pelanggan & Motor">👥 Pelanggan &amp; Motor</button>
+      <button class="tab" data-p="finance" data-title="Piutang & Pembayaran">📊 Piutang &amp; Pembayaran</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="who" class="user-chip"></div>
+      <button id="out" type="button" class="logout-btn hidden">↪ Keluar</button>
+    </div>
+  </aside>
 
-  <main class="workspace">  
-    <div class="topbar">  
-      <div class="topbar-left"><div class="home-pill">🏠</div><h1 id="pageTitle" class="topbar-title">Dashboard</h1></div>  
-      <div class="date-pill">📅 <span id="topDateBadge">-</span></div>  
-    </div>  
+  <main class="workspace">
+    <div class="topbar">
+      <div class="topbar-left"><div class="home-pill">🏠</div><h1 id="pageTitle" class="topbar-title">Dashboard</h1></div>
+      <div class="date-pill">📅 <span id="topDateBadge">-</span></div>
+    </div>
 
-    <section id="dash" class="page">  
-      <div class="grid">  
-        <div class="card stat-card"><div class="stat-label">Omzet diterima</div><div id="paidSum" class="stat">Rp0</div></div>  
-        <div class="card stat-card"><div class="stat-label">Total tagihan</div><div id="billSum" class="stat">Rp0</div></div>  
-        <div class="card stat-card"><div class="stat-label">Piutang</div><div id="dueSum" class="stat">Rp0</div></div>  
-        <div class="card stat-card"><div class="stat-label">Jumlah servis</div><div id="countSum" class="stat">0</div></div>  
-      </div>  
-      <div class="card stat-card" style="margin-top:12px"><div class="stat-label">Estimasi laba keseluruhan (internal pemilik)</div><div id="profitSum" class="stat">Rp0</div></div>  
-      <div class="summary-split" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">  
-        <div class="summary-card">  
-          <div class="summary-head"><span>📅 Ringkasan Minggu Ini</span><span id="weekCount" class="badge badge-ok">0 servis</span></div>  
-          <div class="pay-row"><span>Omzet diterima</span><b id="weekPaid">Rp0</b></div>  
-          <div class="pay-row"><span>Total tagihan</span><b id="weekBill">Rp0</b></div>  
-          <div class="pill-gold" style="margin-top:auto"><span>Estimasi Laba</span><b id="weekProfit">Rp0</b></div>  
-        </div>  
-        <div class="summary-card">  
-          <div class="summary-head"><span>🗓️ Ringkasan Bulan Ini</span><span id="monthCount" class="badge badge-ok">0 servis</span></div>  
-          <div class="pay-row"><span>Omzet diterima</span><b id="monthPaid">Rp0</b></div>  
-          <div class="pay-row"><span>Total tagihan</span><b id="monthBill">Rp0</b></div>  
-          <div class="pill-violet" style="margin-top:auto;margin-bottom:0"><span>Estimasi Laba</span><b id="monthProfit">Rp0</b></div>  
-        </div>  
-      </div>  
-      <div class="card">  
-        <h2>Rincian Mingguan &amp; Bulanan</h2>  
-        <div class="seg-bar">  
-          <div class="inline-flex"><button id="btnWeekly" type="button" class="seg-btn active">Per Minggu</button><button id="btnMonthly" type="button" class="seg-btn">Per Bulan</button></div>  
-          <div class="inline-flex"><input id="reportMonth" type="month" style="width:auto;min-height:38px;padding:6px 10px"><button id="clearReportMonth" type="button" class="secondary btn-sm">Semua Bulan</button></div>  
-        </div>  
-        <div class="tablewrap"><table><thead><tr><th>Periode</th><th>Servis</th><th>Tagihan</th><th>Diterima</th><th>Piutang</th><th>Estimasi Laba</th></tr></thead><tbody id="reportRows"></tbody></table></div>  
-      </div>  
-      <details class="card" style="border-color:rgba(220,91,82,.42)">  
-        <summary style="cursor:pointer;color:#ffb4ae;font-weight:700">⚠️ Reset / Mulai Ulang Data Lama</summary>  
-        <p class="muted small" style="margin:10px 0">Menghapus data lama untuk memulai pembukuan dari nol (konfirmasi ketik <b>RESET</b>).</p>  
-        <div class="btn-row"><button id="resetTxBtn" type="button" class="secondary">Reset Transaksi, Piutang &amp; Pembelian</button><button id="resetAllBtn" type="button" class="danger">Reset Semua Data (Termasuk Stok &amp; Pelanggan)</button></div>  
-        <div id="resetmsg" class="msg hidden"></div>  
-      </details>  
-    </section>  
+    <section id="dash" class="page">
+      <div class="grid">
+        <div class="card stat-card"><div class="stat-label">Omzet diterima</div><div id="paidSum" class="stat">Rp0</div></div>
+        <div class="card stat-card"><div class="stat-label">Total tagihan</div><div id="billSum" class="stat">Rp0</div></div>
+        <div class="card stat-card"><div class="stat-label">Piutang</div><div id="dueSum" class="stat">Rp0</div></div>
+        <div class="card stat-card"><div class="stat-label">Jumlah servis</div><div id="countSum" class="stat">0</div></div>
+      </div>
+      <div class="card stat-card" style="margin-top:12px"><div class="stat-label">Estimasi laba keseluruhan (internal pemilik)</div><div id="profitSum" class="stat">Rp0</div></div>
+      <div class="summary-split" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div class="summary-card">
+          <div class="summary-head"><span>📅 Ringkasan Minggu Ini</span><span id="weekCount" class="badge badge-ok">0 servis</span></div>
+          <div class="pay-row"><span>Omzet diterima</span><b id="weekPaid">Rp0</b></div>
+          <div class="pay-row"><span>Total tagihan</span><b id="weekBill">Rp0</b></div>
+          <div class="pill-gold" style="margin-top:auto"><span>Estimasi Laba</span><b id="weekProfit">Rp0</b></div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-head"><span>🗓️ Ringkasan Bulan Ini</span><span id="monthCount" class="badge badge-ok">0 servis</span></div>
+          <div class="pay-row"><span>Omzet diterima</span><b id="monthPaid">Rp0</b></div>
+          <div class="pay-row"><span>Total tagihan</span><b id="monthBill">Rp0</b></div>
+          <div class="pill-violet" style="margin-top:auto;margin-bottom:0"><span>Estimasi Laba</span><b id="monthProfit">Rp0</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Rincian Mingguan &amp; Bulanan</h2>
+        <div class="seg-bar">
+          <div class="inline-flex"><button id="btnWeekly" type="button" class="seg-btn active">Per Minggu</button><button id="btnMonthly" type="button" class="seg-btn">Per Bulan</button></div>
+          <div class="inline-flex"><input id="reportMonth" type="month" style="width:auto;min-height:38px;padding:6px 10px"><button id="clearReportMonth" type="button" class="secondary btn-sm">Semua Bulan</button></div>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Periode</th><th>Servis</th><th>Tagihan</th><th>Diterima</th><th>Piutang</th><th>Estimasi Laba</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+      </div>
+      <details class="card" style="border-color:rgba(220,91,82,.42)">
+        <summary style="cursor:pointer;color:#ffb4ae;font-weight:700">⚠️ Reset / Mulai Ulang Data Lama</summary>
+        <p class="muted small" style="margin:10px 0">Menghapus data lama untuk memulai pembukuan dari nol (konfirmasi ketik <b>RESET</b>).</p>
+        <div class="btn-row"><button id="resetTxBtn" type="button" class="secondary">Reset Transaksi, Piutang &amp; Pembelian</button><button id="resetAllBtn" type="button" class="danger">Reset Semua Data (Termasuk Stok &amp; Pelanggan)</button></div>
+        <div id="resetmsg" class="msg hidden"></div>
+      </details>
+    </section>
 
-    <section id="form" class="page hidden">  
-      <div id="editBanner" class="edit-banner hidden">  
-        <div><b>✏️ Mode Ubah Transaksi Tersimpan</b><span id="editBannerText">Perubahan akan memperbarui transaksi ini tanpa membuat transaksi baru.</span></div>  
-        <button id="cancelEditBtn" type="button" class="secondary btn-sm">Batal Ubah</button>  
-      </div>  
-      <div class="calc-banner">  
-        <div class="calc-check">✓</div>  
-        <div><b id="calcBannerTitle">Perhitungan Otomatis Siap!</b><span id="calcBannerSub">Total tagihan dan sisa pembayaran dihitung otomatis.</span></div>  
-      </div>  
-      <div class="summary-split">  
-        <div class="summary-card">  
-          <div class="summary-head">📄 Rincian Pembayaran</div>  
-          <div class="pay-row"><span>Total Sparepart</span><b id="sell">Rp0</b></div>  
-          <div class="pay-row"><span>Biaya Jasa</span><b id="laborview">Rp0</b></div>  
-          <div class="pay-row"><span>Biaya Lainnya</span><b id="otherview">Rp0</b></div>  
-          <div class="pill-violet"><span>Total Tagihan</span><b id="bill">Rp0</b></div>  
-          <div class="pay-row"><span>DP / Dibayar</span><b id="dpview">Rp0</b></div>  
-          <div class="pill-gold"><span>Sisa Pembayaran</span><b id="due">Rp0</b></div>  
-          <div class="owner-mini"><div class="owner-box">Modal sparepart (pemilik)<b id="cap">Rp0</b></div><div class="owner-box">Estimasi laba (pemilik)<b id="profit">Rp0</b></div></div>  
-        </div>  
-        <div class="summary-card">  
-          <div class="summary-head">🏍️ Motor &amp; Pelanggan</div>  
-          <div class="moto-hero">  
-            <div style="margin-bottom:6px"><svg viewBox="0 0 120 64" width="120" height="64" fill="none"><circle cx="28" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><circle cx="92" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><path d="M28 46L48 25H75L92 46M40 21H58L68 13H82" stroke="#e8eaf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>  
-            <div id="cardBike" class="moto-name">Motor belum diisi</div><div id="cardCust" class="cust-name">Nama Pelanggan</div>  
-          </div>  
-          <ul id="cardPartsList" class="parts-checklist"><li><span class="check-dot">•</span><span>Belum ada item</span></li></ul>  
-          <button type="button" id="cardPrintBtn" style="width:100%;margin-top:auto">🖨️ Cetak Nota / Simpan PNG</button>  
-        </div>  
-      </div>  
-      <div class="card">  
-        <h2 id="formHeading">Input Data Servis per Motor</h2>  
-        <div class="row">  
-          <div><label>Nama pelanggan</label><input id="cust" placeholder="Contoh: Budi"></div>  
-          <div><label>Nomor HP</label><input id="phone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>  
-          <div><label>Motor / tipe</label><input id="bike" placeholder="Yamaha NMAX"></div>  
-          <div><label>Nomor polisi</label><input id="plate" placeholder="DD 1234 XX"></div>  
-          <div><label>Tanggal servis</label><input id="date" type="date"></div>  
-          <div><label>Biaya jasa (Rp)</label><input id="labor" class="money-input" type="text" inputmode="numeric" value="0"></div>  
-          <div><label>Biaya lain (Rp)</label><input id="other" class="money-input" type="text" inputmode="numeric" value="0"></div>  
-          <div><label>DP / sudah dibayar (Rp)</label><input id="dp" class="money-input" type="text" inputmode="numeric" value="0"></div>  
-        </div>  
-        <h2 style="margin-top:18px">Daftar Sparepart untuk Motor Ini</h2>  
-        <div id="lines"></div>  
-        <button id="add" type="button" class="secondary">+ Tambah Sparepart</button>  
-        <label>Deskripsi pekerjaan</label><textarea id="desc" placeholder="Servis CVT, ganti oli..."></textarea>  
-        <label>Catatan tambahan</label><textarea id="notes" placeholder="Catatan kondisi motor..."></textarea>  
-        <div class="btn-row">  
-          <button id="save" type="button">Simpan Transaksi Motor</button>  
-          <button id="printReceipt" type="button" class="secondary">Cetak Nota / Simpan PNG</button>  
-          <button id="resetform" type="button" class="secondary">Reset Form</button>  
-        </div>  
-        <div id="txmsg" class="msg hidden"></div>  
-      </div>  
-    </section>  
+    <section id="form" class="page hidden">
+      <div id="editBanner" class="edit-banner hidden">
+        <div><b>✏️ Mode Ubah Transaksi Tersimpan</b><span id="editBannerText">Perubahan akan memperbarui transaksi ini tanpa membuat transaksi baru.</span></div>
+        <button id="cancelEditBtn" type="button" class="secondary btn-sm">Batal Ubah</button>
+      </div>
+      <div class="calc-banner">
+        <div class="calc-check">✓</div>
+        <div><b id="calcBannerTitle">Perhitungan Otomatis Siap!</b><span id="calcBannerSub">Total tagihan dan sisa pembayaran dihitung otomatis.</span></div>
+      </div>
+      <div class="summary-split">
+        <div class="summary-card">
+          <div class="summary-head">📄 Rincian Pembayaran</div>
+          <div class="pay-row"><span>Total Sparepart</span><b id="sell">Rp0</b></div>
+          <div class="pay-row"><span>Biaya Jasa</span><b id="laborview">Rp0</b></div>
+          <div class="pay-row"><span>Biaya Lainnya</span><b id="otherview">Rp0</b></div>
+          <div class="pill-violet"><span>Total Tagihan</span><b id="bill">Rp0</b></div>
+          <div class="pay-row"><span>DP / Dibayar</span><b id="dpview">Rp0</b></div>
+          <div class="pill-gold"><span>Sisa Pembayaran</span><b id="due">Rp0</b></div>
+          <div class="owner-mini"><div class="owner-box">Modal sparepart (pemilik)<b id="cap">Rp0</b></div><div class="owner-box">Estimasi laba (pemilik)<b id="profit">Rp0</b></div></div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-head">🏍️ Motor &amp; Pelanggan</div>
+          <div class="moto-hero">
+            <div style="margin-bottom:6px"><svg viewBox="0 0 120 64" width="120" height="64" fill="none"><circle cx="28" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><circle cx="92" cy="46" r="13" stroke="#f8dd89" stroke-width="3" fill="rgba(229,184,75,.08)"/><path d="M28 46L48 25H75L92 46M40 21H58L68 13H82" stroke="#e8eaf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div id="cardBike" class="moto-name">Motor belum diisi</div><div id="cardCust" class="cust-name">Nama Pelanggan</div>
+          </div>
+          <ul id="cardPartsList" class="parts-checklist"><li><span class="check-dot">•</span><span>Belum ada item</span></li></ul>
+          <button type="button" id="cardPrintBtn" style="width:100%;margin-top:auto">🖨️ Cetak Nota / Simpan PNG</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 id="formHeading">Input Data Servis per Motor</h2>
+        <div class="row">
+          <div><label>Nama pelanggan</label><input id="cust" placeholder="Contoh: Budi"></div>
+          <div><label>Nomor HP</label><input id="phone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+          <div><label>Motor / tipe</label><input id="bike" placeholder="Yamaha NMAX"></div>
+          <div><label>Nomor polisi</label><input id="plate" placeholder="DD 1234 XX"></div>
+          <div><label>Tanggal servis</label><input id="date" type="date"></div>
+          <div><label>Biaya jasa (Rp)</label><input id="labor" class="money-input" type="text" inputmode="numeric" value="0"></div>
+          <div><label>Biaya lain (Rp)</label><input id="other" class="money-input" type="text" inputmode="numeric" value="0"></div>
+          <div><label>DP / sudah dibayar (Rp)</label><input id="dp" class="money-input" type="text" inputmode="numeric" value="0"></div>
+        </div>
+        <h2 style="margin-top:18px">Daftar Sparepart untuk Motor Ini</h2>
+        <div id="lines"></div>
+        <button id="add" type="button" class="secondary">+ Tambah Sparepart</button>
+        <label>Deskripsi pekerjaan</label><textarea id="desc" placeholder="Servis CVT, ganti oli..."></textarea>
+        <label>Catatan tambahan</label><textarea id="notes" placeholder="Catatan kondisi motor..."></textarea>
+        <div class="btn-row">
+          <button id="save" type="button">Simpan Transaksi Motor</button>
+          <button id="printReceipt" type="button" class="secondary">Cetak Nota / Simpan PNG</button>
+          <button id="resetform" type="button" class="secondary">Reset Form</button>
+        </div>
+        <div id="txmsg" class="msg hidden"></div>
+      </div>
+    </section>
+    <section id="hist" class="page hidden">
+      <div class="card">
+        <h2>Riwayat Transaksi</h2>
+        <input id="search" placeholder="Cari pelanggan, motor, atau deskripsi servis...">
+        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Sparepart</th><th>Tagihan</th><th>DP</th><th>Sisa</th><th>Laba</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+    </section>
 
-    <section id="hist" class="page hidden">  
-      <div class="card">  
-        <h2>Riwayat Transaksi</h2>  
-        <input id="search" placeholder="Cari pelanggan, motor, atau deskripsi servis...">  
-        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Sparepart</th><th>Tagihan</th><th>DP</th><th>Sisa</th><th>Laba</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>  
-      </div>  
-    </section>  
+    <section id="stock" class="page hidden">
+      <div class="card">
+        <h2>Tambah Stok Sparepart</h2>
+        <div class="row">
+          <div><label>Nama</label><input id="sn" placeholder="Contoh: Kampas rem depan"></div>
+          <div><label>Stok</label><input id="ss" type="number" value="0" min="0"></div>
+          <div><label>Modal/unit</label><input id="sc" class="money-input" type="text" inputmode="numeric" value="0"></div>
+          <div><label>Jual/unit</label><input id="sp" class="money-input" type="text" inputmode="numeric" value="0"></div>
+        </div>
+        <div class="btn-row"><button id="saves" type="button">Simpan Sparepart</button></div>
+        <div id="smsg" class="msg hidden"></div>
+      </div>
+      <div class="card">
+        <h2>Daftar Stok</h2><div id="stocklistmsg" class="msg hidden"></div>
+        <div class="tablewrap"><table><thead><tr><th>Nama</th><th>Stok</th><th>Modal</th><th>Jual</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="stockrows"></tbody></table></div>
+      </div>
+    </section>
 
-    <section id="stock" class="page hidden">  
-      <div class="card">  
-        <h2>Tambah Stok Sparepart</h2>  
-        <div class="row">  
-          <div><label>Nama</label><input id="sn" placeholder="Contoh: Kampas rem depan"></div>  
-          <div><label>Stok</label><input id="ss" type="number" value="0" min="0"></div>  
-          <div><label>Modal/unit</label><input id="sc" class="money-input" type="text" inputmode="numeric" value="0"></div>  
-          <div><label>Jual/unit</label><input id="sp" class="money-input" type="text" inputmode="numeric" value="0"></div>  
-        </div>  
-        <div class="btn-row"><button id="saves" type="button">Simpan Sparepart</button></div>  
-        <div id="smsg" class="msg hidden"></div>  
-      </div>  
-      <div class="card">  
-        <h2>Daftar Stok</h2><div id="stocklistmsg" class="msg hidden"></div>  
-        <div class="tablewrap"><table><thead><tr><th>Nama</th><th>Stok</th><th>Modal</th><th>Jual</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="stockrows"></tbody></table></div>  
-      </div>  
-    </section>  
+    <section id="buy" class="page hidden">
+      <div class="card">
+        <h2>Catat Pembelian Sparepart</h2>
+        <div class="row">
+          <div><label>Jenis pembelian</label><select id="buytype"><option value="job">Untuk pekerjaan pelanggan (tidak menambah stok)</option><option value="stock">Untuk stok bengkel (menambah stok)</option></select></div>
+          <div><label>Nama sparepart</label><input id="buyname" placeholder="Contoh: Kampas rem"></div>
+          <div><label>Nama toko (opsional)</label><input id="store" placeholder="Opsional"></div>
+          <div><label>Nama pelanggan / motor (opsional)</label><input id="jobref" placeholder="Budi - Beat"></div>
+          <div><label>Jumlah</label><input id="buyqty" type="number" min="1" value="1"></div>
+          <div><label>Modal/unit (Rp)</label><input id="buycost" class="money-input" type="text" inputmode="numeric" value="0"></div>
+          <div><label>Jual/unit (Rp)</label><input id="buysell" class="money-input" type="text" inputmode="numeric" value="0"></div>
+          <div><label>Tanggal</label><input id="buydate" type="date"></div>
+        </div>
+        <div class="owner-box" style="margin-top:12px">Total modal pembelian<b id="buytotal">Rp0</b></div>
+        <div class="btn-row"><button id="savebuy" type="button">Simpan Pembelian</button></div>
+        <div id="buymsg" class="msg hidden"></div>
+      </div>
+      <div class="card">
+        <h2>Riwayat Pembelian</h2><div id="buylistmsg" class="msg hidden"></div>
+        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Sparepart</th><th>Toko</th><th>Jumlah</th><th>Modal/unit</th><th>Referensi</th><th>Aksi</th></tr></thead><tbody id="buyrows"></tbody></table></div>
+      </div>
+    </section>
 
-    <section id="buy" class="page hidden">  
-      <div class="card">  
-        <h2>Catat Pembelian Sparepart</h2>  
-        <div class="row">  
-          <div><label>Jenis pembelian</label><select id="buytype"><option value="job">Untuk pekerjaan pelanggan (tidak menambah stok)</option><option value="stock">Untuk stok bengkel (menambah stok)</option></select></div>  
-          <div><label>Nama sparepart</label><input id="buyname" placeholder="Contoh: Kampas rem"></div>  
-          <div><label>Nama toko (opsional)</label><input id="store" placeholder="Opsional"></div>  
-          <div><label>Nama pelanggan / motor (opsional)</label><input id="jobref" placeholder="Budi - Beat"></div>  
-          <div><label>Jumlah</label><input id="buyqty" type="number" min="1" value="1"></div>  
-          <div><label>Modal/unit (Rp)</label><input id="buycost" class="money-input" type="text" inputmode="numeric" value="0"></div>  
-          <div><label>Jual/unit (Rp)</label><input id="buysell" class="money-input" type="text" inputmode="numeric" value="0"></div>  
-          <div><label>Tanggal</label><input id="buydate" type="date"></div>  
-        </div>  
-        <div class="owner-box" style="margin-top:12px">Total modal pembelian<b id="buytotal">Rp0</b></div>  
-        <div class="btn-row"><button id="savebuy" type="button">Simpan Pembelian</button></div>  
-        <div id="buymsg" class="msg hidden"></div>  
-      </div>  
-      <div class="card">  
-        <h2>Riwayat Pembelian</h2><div id="buylistmsg" class="msg hidden"></div>  
-        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Sparepart</th><th>Toko</th><th>Jumlah</th><th>Modal/unit</th><th>Referensi</th><th>Aksi</th></tr></thead><tbody id="buyrows"></tbody></table></div>  
-      </div>  
-    </section>  
+    <section id="customers" class="page hidden">
+      <div class="card">
+        <h2>Daftarkan Pelanggan &amp; Motor</h2>
+        <div class="row">
+          <div><label>Nama pelanggan</label><input id="mcname" placeholder="Nama lengkap"></div>
+          <div><label>Nomor HP</label><input id="mcphone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+          <div><label>Motor / tipe</label><input id="mvname" placeholder="Honda Beat"></div>
+          <div><label>Nomor polisi</label><input id="mvplate" placeholder="DD 1234 XX"></div>
+        </div>
+        <div class="btn-row"><button id="savemaster" type="button">Simpan Pelanggan &amp; Motor</button></div>
+        <div id="mastermsg" class="msg hidden"></div>
+      </div>
+      <div class="card">
+        <h2>Database Pelanggan</h2>
+        <input id="mastersearch" placeholder="Cari nama, nomor HP, motor, atau plat">
+        <div id="masterlistmsg" class="msg hidden"></div>
+        <div class="tablewrap"><table><thead><tr><th>Pelanggan</th><th>HP</th><th>Motor</th><th>Plat</th><th>Terdaftar</th><th>Aksi</th></tr></thead><tbody id="masterrows"></tbody></table></div>
+      </div>
+    </section>
 
-    <section id="customers" class="page hidden">  
-      <div class="card">  
-        <h2>Daftarkan Pelanggan &amp; Motor</h2>  
-        <div class="row">  
-          <div><label>Nama pelanggan</label><input id="mcname" placeholder="Nama lengkap"></div>  
-          <div><label>Nomor HP</label><input id="mcphone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>  
-          <div><label>Motor / tipe</label><input id="mvname" placeholder="Honda Beat"></div>  
-          <div><label>Nomor polisi</label><input id="mvplate" placeholder="DD 1234 XX"></div>  
-        </div>  
-        <div class="btn-row"><button id="savemaster" type="button">Simpan Pelanggan &amp; Motor</button></div>  
-        <div id="mastermsg" class="msg hidden"></div>  
-      </div>  
-      <div class="card">  
-        <h2>Database Pelanggan</h2>  
-        <input id="mastersearch" placeholder="Cari nama, nomor HP, motor, atau plat">  
-        <div id="masterlistmsg" class="msg hidden"></div>  
-        <div class="tablewrap"><table><thead><tr><th>Pelanggan</th><th>HP</th><th>Motor</th><th>Plat</th><th>Terdaftar</th><th>Aksi</th></tr></thead><tbody id="masterrows"></tbody></table></div>  
-      </div>  
-    </section>  
+    <section id="finance" class="page hidden">
+      <div class="card">
+        <h2>Piutang Pelanggan</h2>
+        <input id="debtsearch" placeholder="Cari pelanggan atau motor...">
+        <div id="debmsg" class="msg hidden"></div>
+        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody id="debrows"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>Catat Pembayaran</h2>
+        <p id="selecteddebt" class="muted small">Pilih transaksi dari daftar piutang di atas.</p>
+        <label>Nominal pembayaran (Rp)</label>
+        <div class="inline-flex"><input id="payamount" class="money-input" type="text" inputmode="numeric" value="0" style="flex:1;min-width:180px"><button id="payfull" type="button" class="secondary" disabled>Isi Nominal Lunas</button></div>
+        <div class="row">
+          <div><label>Tanggal pembayaran</label><input id="paydate" type="date"></div>
+          <div><label>Metode / keterangan</label><input id="paymethod" placeholder="Tunai, transfer, QRIS"></div>
+        </div>
+        <div class="btn-row"><button id="savepayment" type="button" disabled>Simpan Pembayaran</button></div>
+        <div id="paymsg" class="msg hidden"></div>
+      </div>
+      <div class="card">
+        <h2>Riwayat Pembayaran</h2>
+        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Nominal</th><th>Metode</th><th>ID</th></tr></thead><tbody id="payrows"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>Riwayat Servis Kendaraan</h2>
+        <input id="servicehistorysearch" placeholder="Nama pelanggan / motor / deskripsi">
+        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Motor</th><th>Deskripsi</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody id="servicehistoryrows"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+</div>
 
-    <section id="finance" class="page hidden">  
-      <div class="card">  
-        <h2>Piutang Pelanggan</h2>  
-        <input id="debtsearch" placeholder="Cari pelanggan atau motor...">  
-        <div id="debmsg" class="msg hidden"></div>  
-        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody id="debrows"></tbody></table></div>  
-      </div>  
-      <div class="card">  
-        <h2>Catat Pembayaran</h2>  
-        <p id="selecteddebt" class="muted small">Pilih transaksi dari daftar piutang di atas.</p>  
-        <label>Nominal pembayaran (Rp)</label>  
-        <div class="inline-flex"><input id="payamount" class="money-input" type="text" inputmode="numeric" value="0" style="flex:1;min-width:180px"><button id="payfull" type="button" class="secondary" disabled>Isi Nominal Lunas</button></div>  
-        <div class="row">  
-          <div><label>Tanggal pembayaran</label><input id="paydate" type="date"></div>  
-          <div><label>Metode / keterangan</label><input id="paymethod" placeholder="Tunai, transfer, QRIS"></div>  
-        </div>  
-        <div class="btn-row"><button id="savepayment" type="button" disabled>Simpan Pembayaran</button></div>  
-        <div id="paymsg" class="msg hidden"></div>  
-      </div>  
-      <div class="card">  
-        <h2>Riwayat Pembayaran</h2>  
-        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan / Motor</th><th>Nominal</th><th>Metode</th><th>ID</th></tr></thead><tbody id="payrows"></tbody></table></div>  
-      </div>  
-      <div class="card">  
-        <h2>Riwayat Servis Kendaraan</h2>  
-        <input id="servicehistorysearch" placeholder="Nama pelanggan / motor / deskripsi">  
-        <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Motor</th><th>Deskripsi</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody id="servicehistoryrows"></tbody></table></div>  
-      </div>  
-    </section>  
-  </main>  
-</div>  
-
-<div id="receiptModal" class="receipt-modal hidden" role="dialog" aria-modal="true" aria-label="Pilihan Cetak Nota">  
-  <div class="receipt-actions no-print">  
-    <div class="receipt-actions-top">  
-      <div><div style="font-weight:800;color:var(--g2);font-size:15px">🧾 Pilih Cara Cetak Nota</div><div class="muted small">Unduh PNG atau cetak langsung ke mesin printer.</div></div>  
-      <div class="inline-flex">  
-        <select id="printSize" aria-label="Ukuran Kertas" style="width:auto;min-height:36px;padding:6px 10px;font-size:12.5px">  
-          <option value="a4">Kertas A4 / PDF</option><option value="80mm">Thermal 80mm</option><option value="58mm">Thermal 58mm</option>  
-        </select>  
-        <button id="modalCloseBtn" type="button" class="danger btn-sm" style="margin:0">✕ Tutup</button>  
-      </div>  
-    </div>  
-    <div class="receipt-actions-grid">  
-      <button id="modalPngBtn" type="button" class="png-btn">🖼️ Simpan PNG</button>  
-      <button id="modalSharePngBtn" type="button" class="secondary">📲 Bagikan PNG</button>  
-      <button id="modalPrintBtn" type="button">🖨️ Cetak Langsung</button>  
-      <button id="modalPopupPrintBtn" type="button" class="secondary">🪟 Jendela Cetak</button>  
-    </div>  
-    <div id="receiptMsg" class="msg hidden" style="margin:0"></div>  
-  </div>  
-  <div id="receipt" class="receipt">  
-    <div class="brand">JAMBUAA GARAGE</div>  
-    <p style="text-align:center;margin:4px 0 16px;font-weight:600">NOTA SERVIS</p>  
-    <div class="amount" id="ridwrap"><span>No. Nota</span><b id="rid">-</b></div>  
-    <div class="amount"><span>Pelanggan</span><b id="rcust">-</b></div>  
-    <div class="amount" id="rphonewrap"><span>Nomor HP</span><b id="rphone">-</b></div>  
-    <div class="amount"><span>Motor</span><b id="rbike">-</b></div>  
-    <div class="amount"><span>Tanggal</span><b id="rdate">-</b></div>  
-    <div class="amount" id="rdescwrap"><span>Pekerjaan</span><b id="rdesc" style="text-align:right">-</b></div>  
-    <div class="amount" id="rnotewrap"><span>Catatan</span><b id="rnote" style="text-align:right">-</b></div>  
-    <h3 style="border-bottom:1px solid #ccc;padding-bottom:7px;margin:14px 0 8px">Rincian Sparepart &amp; Biaya</h3>  
-    <div id="rparts"></div><div id="rextra"></div><hr style="border:0;border-top:1px solid #ccc;margin:10px 0">  
-    <div class="amount"><span>Total tagihan</span><b id="rbill">Rp0</b></div>  
-    <div class="amount"><span>DP / Dibayar</span><b id="rdp">Rp0</b></div>  
-    <div class="amount balance"><span id="rstatus">Sisa pembayaran</span><b id="rdue">Rp0</b></div>  
-    <p style="text-align:center;margin-top:20px;font-size:13px">Terima kasih telah mempercayakan servis motor Anda.<br><b>JAMBUAA GARAGE</b></p>  
-  </div>  
-</div>  
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
-<script>  
-const db=supabase.createClient("https://eznxaqdvdgtibhsgphkf.supabase.co","sb_publishable_bHdN9V8FtIyIp2Z_hKJnMA_rTYyQN14");  
-const $=x=>document.getElementById(x);  
-const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));  
-const digits=x=>Number(String(x??'').replace(/[^0-9]/g,''))||0;  
-const v=id=>Math.max(0,digits($(id).value));  
-const todayISO=()=>new Date().toLocaleDateString('en-CA');  
-$('topDateBadge').textContent=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric'}).format(new Date());  
+<div id="receiptModal" class="receipt-modal hidden" role="dialog" aria-modal="true" aria-label="Pilihan Cetak Nota">
+  <div class="receipt-actions no-print">
+    <div class="receipt-actions-top">
+      <div><div style="font-weight:800;color:var(--g2);font-size:15px">🧾 Pilih Cara Cetak Nota</div><div class="muted small">Unduh PNG atau cetak langsung ke mesin printer.</div></div>
+      <div class="inline-flex">
+        <select id="printSize" aria-label="Ukuran Kertas" style="width:auto;min-height:36px;padding:6px 10px;font-size:12.5px">
+          <option value="a4">Kertas A4 / PDF</option><option value="80mm">Thermal 80mm</option><option value="58mm">Thermal 58mm</option>
+        </select>
+        <button id="modalCloseBtn" type="button" class="danger btn-sm" style="margin:0">✕ Tutup</button>
+      </div>
+    </div>
+    <div class="receipt-actions-grid">
+      <button id="modalPngBtn" type="button" class="png-btn">🖼️ Simpan PNG</button>
+      <button id="modalSharePngBtn" type="button" class="secondary">📲 Bagikan PNG</button>
+      <button id="modalPrintBtn" type="button">🖨️ Cetak Langsung</button>
+      <button id="modalPopupPrintBtn" type="button" class="secondary">🪟 Jendela Cetak</button>
+    </div>
+    <div id="receiptMsg" class="msg hidden" style="margin:0"></div>
+  </div>
+  <div id="receipt" class="receipt">
+    <div class="brand">JAMBUAA GARAGE</div>
+    <p style="text-align:center;margin:4px 0 16px;font-weight:600">NOTA SERVIS</p>
+    <div class="amount" id="ridwrap"><span>No. Nota</span><b id="rid">-</b></div>
+    <div class="amount"><span>Pelanggan</span><b id="rcust">-</b></div>
+    <div class="amount" id="rphonewrap"><span>Nomor HP</span><b id="rphone">-</b></div>
+    <div class="amount"><span>Motor</span><b id="rbike">-</b></div>
+    <div class="amount"><span>Tanggal</span><b id="rdate">-</b></div>
+    <div class="amount" id="rdescwrap"><span>Pekerjaan</span><b id="rdesc" style="text-align:right">-</b></div>
+    <div class="amount" id="rnotewrap"><span>Catatan</span><b id="rnote" style="text-align:right">-</b></div>
+    <h3 style="border-bottom:1px solid #ccc;padding-bottom:7px;margin:14px 0 8px">Rincian Sparepart &amp; Biaya</h3>
+    <div id="rparts"></div><div id="rextra"></div><hr style="border:0;border-top:1px solid #ccc;margin:10px 0">
+    <div class="amount"><span>Total tagihan</span><b id="rbill">Rp0</b></div>
+    <div class="amount"><span>DP / Dibayar</span><b id="rdp">Rp0</b></div>
+    <div class="amount balance"><span id="rstatus">Sisa pembayaran</span><b id="rdue">Rp0</b></div>
+    <p style="text-align:center;margin-top:20px;font-size:13px">Terima kasih telah mempercayakan servis motor Anda.<br><b>JAMBUAA GARAGE</b></p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient("https://eznxaqdvdgtibhsgphkf.supabase.co","sb_publishable_bHdN9V8FtIyIp2Z_hKJnMA_rTYyQN14");
+const $=x=>document.getElementById(x);
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
+const digits=x=>Number(String(x??'').replace(/[^0-9]/g,''))||0;
+const v=id=>Math.max(0,digits($(id).value));
+const todayISO=()=>new Date().toLocaleDateString('en-CA');
+$('topDateBadge').textContent=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric'}).format(new Date());
 
 function formatRupiahInput(el){el.value=digits(el.value).toLocaleString('id-ID');}
 function bindMoneyInputs(root=document){
-root.querySelectorAll('.money-input').forEach(el=>{
-if(el.dataset.moneyBound)return;
-el.dataset.moneyBound='1';
-el.addEventListener('input',()=>{
-let pos=el.selectionStart,old=el.value.length;formatRupiahInput(el);
-let d=el.value.length-old;try{el.setSelectionRange(Math.max(0,pos+d),Math.max(0,pos+d));}catch(e){}
-calc();
-});
-formatRupiahInput(el);
-});
+  root.querySelectorAll('.money-input').forEach(el=>{
+    if(el.dataset.moneyBound)return;
+    el.dataset.moneyBound='1';
+    el.addEventListener('input',()=>{
+      let pos=el.selectionStart,old=el.value.length;formatRupiahInput(el);
+      let d=el.value.length-old;try{el.setSelectionRange(Math.max(0,pos+d),Math.max(0,pos+d));}catch(e){}
+      calc();
+    });
+    formatRupiahInput(el);
+  });
 }
 bindMoneyInputs();
 $('buydate').value=$('date').value=$('paydate').value=todayISO();
 
 function say(id,s,ok=false){const el=$(id);el.textContent=s;el.classList.remove('hidden');el.style.border=ok?'1px solid rgba(47,201,125,.65)':'1px solid rgba(220,91,82,.65)';el.style.color=ok?'#a5f0cb':'#ffb8b2';}
-function receiptStatus(s, ok=false) { say('receiptMsg', s, ok); }
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));}
-
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function signed(u){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('out').classList.remove('hidden');$('who').textContent=u.email;refresh();}
 function loggedout(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('out').classList.add('hidden');$('who').textContent='';}
 
 async function doLogin(){
-  const emailVal = $('email').value.trim();
-  const passVal = $('password').value;
-
-  if(!emailVal || !passVal){
-    say('loginmsg', 'Email dan password wajib diisi.');
-    return;
-  }
-
-  if($('in').dataset.busy==='1') return;
-  $('in').dataset.busy='1';
-  $('in').disabled=true;
-  $('in').textContent='Memproses…';
-  $('loginmsg').classList.add('hidden');
-
-  try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email: emailVal,
-      password: passVal
-    });
-
-    if (error) {
-      say('loginmsg', error.message || 'Gagal login, periksa kembali email dan password Anda.');
-    } else if (data?.session) {
-      signed(data.session.user);
-    }
-  } catch(e) {
-    say('loginmsg', 'Terjadi kesalahan sistem: ' + (e?.message || e));
-  } finally {
-    $('in').dataset.busy='0';
-    $('in').disabled=false;
-    $('in').textContent='Masuk';
-  }
+  if($('in').dataset.busy==='1')return;
+  $('in').dataset.busy='1';$('in').disabled=true;$('in').textContent='Memproses…';$('loginmsg').classList.add('hidden');
+  try{
+    let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    if(error)say('loginmsg',error.message);
+  }catch(e){say('loginmsg','Gagal login: '+(e?.message||e));}
+  finally{$('in').dataset.busy='0';$('in').disabled=false;$('in').textContent='Masuk';}
 }
-
-$('in').onclick = doLogin;
-$('password').addEventListener('keydown', e => {
-  if (e.key === 'Enter') doLogin();
-});
-
-$('out').onclick = async () => {
-  await db.auth.signOut();
-  loggedout();
-};
-
-// Cek sesi aktif saat aplikasi pertama kali dimuat
-(async () => {
-  try {
-    const { data: { session }, error } = await db.auth.getSession();
-    if (session?.user) {
-      signed(session.user);
-    } else {
-      loggedout();
-    }
-  } catch (err) {
-    loggedout();
-  }
-})();
-
-db.auth.onAuthStateChange((event, session) => {
-  if (session?.user) {
-    signed(session.user);
-  } else {
-    loggedout();
-  }
-});
+$('in').onclick=doLogin;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+$('out').onclick=async()=>{await db.auth.signOut();loggedout();};
+db.auth.onAuthStateChange((e,s)=>s?signed(s.user):loggedout());
 
 function switchTab(p,customTitle){
-const btn=document.querySelector(`.tab[data-p="${p}"]`);
-document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
-document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
-$(p).classList.remove('hidden');
-$('pageTitle').textContent=customTitle||(btn?.dataset.title)||btn?.textContent.trim()||'';
-if(p==='dash')refresh();if(p==='hist')loadHist();if(p==='stock')loadStock();if(p==='buy')loadPurchases();
-if(p==='customers')loadMasters();if(p==='finance'){loadDebts();loadPayments();loadServiceHistory();}
+  const btn=document.querySelector(`.tab[data-p="${p}"]`);
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
+  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+  $(p).classList.remove('hidden');
+  $('pageTitle').textContent=customTitle||(btn?.dataset.title)||btn?.textContent.trim()||'';
+  if(p==='dash')refresh();if(p==='hist')loadHist();if(p==='stock')loadStock();if(p==='buy')loadPurchases();
+  if(p==='customers')loadMasters();if(p==='finance'){loadDebts();loadPayments();loadServiceHistory();}
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.p));
 
 let seq=0,editingTxId=null,editingTxOriginal=null,lastReceiptData=null,tx=[],serviceHistData=[];
 
 function parseTxItem(it){
-return {
-name:String(it.item_name??it.name??'').trim(),
-source:it.source??it.item_source??'job',
-qty:Math.max(1,Number(it.quantity??it.qty??1)),
-capital:Number(it.capital_price??it.unit_capital_price??it.capital??it.cost??0),
-selling:Number(it.selling_price??it.unit_selling_price??it.selling??it.price??0)
-};
+  return {
+    name:String(it.item_name??it.name??'').trim(),
+    source:it.source??it.item_source??'job',
+    qty:Math.max(1,Number(it.quantity??it.qty??1)),
+    capital:Number(it.capital_price??it.unit_capital_price??it.capital??it.cost??0),
+    selling:Number(it.selling_price??it.unit_selling_price??it.selling??it.price??0)
+  };
 }
 
 async function resolveMasterInfo(t){
-let phone=t.customer_phone||t.phone||t.master_phone||'',plate=t.plate_number||t.vehicle_plate||'';
-if((!phone||!plate)&&t.master_vehicle_id){
-try{
-const {data:vh}=await db.from('garage_vehicles').select('plate_number,customer_id').eq('id',t.master_vehicle_id).maybeSingle();
-if(vh){
-if(!plate&&vh.plate_number)plate=vh.plate_number;
-if(!phone&&vh.customer_id){
-const {data:cu}=await db.from('garage_customers').select('phone').eq('id',vh.customer_id).maybeSingle();
-if(cu?.phone)phone=cu.phone;
-}
-}
-}catch(e){}
-}
-return {phone,plate};
+  let phone=t.customer_phone||t.phone||t.master_phone||'',plate=t.plate_number||t.vehicle_plate||'';
+  if((!phone||!plate)&&t.master_vehicle_id){
+    try{
+      const {data:vh}=await db.from('garage_vehicles').select('plate_number,customer_id').eq('id',t.master_vehicle_id).maybeSingle();
+      if(vh){
+        if(!plate&&vh.plate_number)plate=vh.plate_number;
+        if(!phone&&vh.customer_id){
+          const {data:cu}=await db.from('garage_customers').select('phone').eq('id',vh.customer_id).maybeSingle();
+          if(cu?.phone)phone=cu.phone;
+        }
+      }
+    }catch(e){}
+  }
+  return {phone,plate};
 }
 
 function applyPaperClass(){
-const s=$('printSize').value;$('receipt').classList.remove('thermal-80','thermal-58');
-if(s==='80mm')$('receipt').classList.add('thermal-80');
-if(s==='58mm')$('receipt').classList.add('thermal-58');
+  const s=$('printSize').value;$('receipt').classList.remove('thermal-80','thermal-58');
+  if(s==='80mm')$('receipt').classList.add('thermal-80');
+  if(s==='58mm')$('receipt').classList.add('thermal-58');
 }
 $('printSize').onchange=applyPaperClass;
 
 function openReceiptModal(d){
-lastReceiptData=d;
-const bike=[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-';
-const ph=String(d.phone||'').trim(),ds=String(d.service_description||'').trim(),nt=String(d.notes||'').trim();
-const idS=d.id?String(d.id).slice(0,8).toUpperCase():'';
-$('rid').textContent=idS||'-';$('ridwrap').classList.toggle('hidden',!idS);
-$('rcust').textContent=d.customer_name||'-';$('rphone').textContent=ph||'-';$('rphonewrap').classList.toggle('hidden',!ph);
-$('rbike').textContent=bike;$('rdate').textContent=d.service_date||'-';
-$('rdesc').textContent=ds||'-';$('rdescwrap').classList.toggle('hidden',!ds);
-$('rnote').textContent=nt||'-';$('rnotewrap').classList.toggle('hidden',!nt);
-const parts=(d.parts||[]).filter(p=>p.name),sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0)),hasP=parts.some(p=>p.selling>0);
-let hp=parts.map((p,i)=>`<div class="amount"><span>${i+1}. ${esc(p.name)} (${p.qty} pcs)</span><b>${hasP?money(p.qty*p.selling):'-'}</b></div>`).join('');
-if(!hasP&&sub>0)hp+=`<div class="amount"><span>Total sparepart</span><b>${money(sub)}</b></div>`;
-$('rparts').innerHTML=hp||'<p class="muted">-</p>';
-let ex='';if(Number(d.labor_cost||0)>0)ex+=`<div class="amount"><span>Biaya jasa servis</span><b>${money(d.labor_cost)}</b></div>`;
-if(Number(d.other_cost||0)>0)ex+=`<div class="amount"><span>Biaya lain-lain</span><b>${money(d.other_cost)}</b></div>`;
-$('rextra').innerHTML=ex;
-const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);
-$('rbill').textContent=money(bill);$('rdp').textContent=money(dp);
-$('rstatus').textContent=due===0?'Status Pembayaran':'Sisa pembayaran';
-$('rdue').textContent=due===0?'LUNAS':money(due);
-applyPaperClass();$('receiptMsg').classList.add('hidden');$('receiptModal').classList.remove('hidden');$('receiptModal').scrollTop=0;
+  lastReceiptData=d;
+  const bike=[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-';
+  const ph=String(d.phone||'').trim(),ds=String(d.service_description||'').trim(),nt=String(d.notes||'').trim();
+  const idS=d.id?String(d.id).slice(0,8).toUpperCase():'';
+  $('rid').textContent=idS||'-';$('ridwrap').classList.toggle('hidden',!idS);
+  $('rcust').textContent=d.customer_name||'-';$('rphone').textContent=ph||'-';$('rphonewrap').classList.toggle('hidden',!ph);
+  $('rbike').textContent=bike;$('rdate').textContent=d.service_date||'-';
+  $('rdesc').textContent=ds||'-';$('rdescwrap').classList.toggle('hidden',!ds);
+  $('rnote').textContent=nt||'-';$('rnotewrap').classList.toggle('hidden',!nt);
+  const parts=(d.parts||[]).filter(p=>p.name),sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0)),hasP=parts.some(p=>p.selling>0);
+  let hp=parts.map((p,i)=>`<div class="amount"><span>${i+1}. ${esc(p.name)} (${p.qty} pcs)</span><b>${hasP?money(p.qty*p.selling):'-'}</b></div>`).join('');
+  if(!hasP&&sub>0)hp+=`<div class="amount"><span>Total sparepart</span><b>${money(sub)}</b></div>`;
+  $('rparts').innerHTML=hp||'<p class="muted">-</p>';
+  let ex='';if(Number(d.labor_cost||0)>0)ex+=`<div class="amount"><span>Biaya jasa servis</span><b>${money(d.labor_cost)}</b></div>`;
+  if(Number(d.other_cost||0)>0)ex+=`<div class="amount"><span>Biaya lain-lain</span><b>${money(d.other_cost)}</b></div>`;
+  $('rextra').innerHTML=ex;
+  const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);
+  $('rbill').textContent=money(bill);$('rdp').textContent=money(dp);
+  $('rstatus').textContent=due===0?'Status Pembayaran':'Sisa pembayaran';
+  $('rdue').textContent=due===0?'LUNAS':money(due);
+  applyPaperClass();$('receiptMsg').classList.add('hidden');$('receiptModal').classList.remove('hidden');$('receiptModal').scrollTop=0;
 }
 function closeReceiptModal(){$('receiptModal').classList.add('hidden');}
 
 function makePng(d){
-return new Promise((res,rej)=>{
-try{
-const sz=$('printSize').value,W=sz==='58mm'?384:(sz==='80mm'?576:760),pad=sz==='58mm'?18:(sz==='80mm'?26:40),fs=sz==='58mm'?17:22,lh=Math.round(fs*1.45);
-const c=document.createElement('canvas');c.width=W;c.height=3000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,3000);
-const F=(s,b=false)=>`${b?'bold ':''}${s}px "Segoe UI",Roboto,Arial,sans-serif`;let y=pad+10;
-const ctr=(t,s,col,b=false)=>{x.font=F(s,b);x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,y);y+=Math.round(s*1.35);};
-const hr=()=>{y+=6;x.strokeStyle='#ccc';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();y+=16;};
-const kv=(l,r,b=true)=>{
-x.font=F(fs,b);const rw=x.measureText(r).width,mw=Math.max(90,W-pad*2-rw-14);x.font=F(fs);
-const ws=String(l||'-').split(/\s+/),lns=[];let cur=ws[0]||'';
-for(let i=1;i<ws.length;i++){const t=cur+' '+ws[i];if(x.measureText(t).width<=mw)cur=t;else{lns.push(cur);cur=ws[i];}}lns.push(cur);
-lns.forEach((ln,i)=>{x.fillStyle='#222';x.textAlign='left';x.font=F(fs);x.fillText(ln,pad,y);if(i===0){x.font=F(fs,b);x.fillStyle='#111';x.textAlign='right';x.fillText(r,W-pad,y);}y+=lh;});
-};
-ctr('JAMBUAA GARAGE',Math.round(fs*1.45),sz==='a4'?'#9a7020':'#111',true);ctr('NOTA SERVIS',fs,'#111',true);hr();
-if(d.id)kv('No. Nota',String(d.id).slice(0,8).toUpperCase());kv('Pelanggan',d.customer_name||'-');
-if(String(d.phone||'').trim())kv('Nomor HP',String(d.phone).trim());
-kv('Motor',[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-');kv('Tanggal',d.service_date||'-');
-if(String(d.service_description||'').trim())kv('Pekerjaan',String(d.service_description).trim());
-if(String(d.notes||'').trim())kv('Catatan',String(d.notes).trim());
-y+=6;x.font=F(fs+2,true);x.fillStyle='#111';x.textAlign='left';x.fillText('Rincian Sparepart & Biaya',pad,y);y+=8;hr();
-const parts=(d.parts||[]).filter(p=>p.name),sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0)),hasP=parts.some(p=>p.selling>0);
-if(parts.length){parts.forEach((p,i)=>kv(`${i+1}. ${p.name} (${p.qty} pcs)`,hasP?money(p.qty*p.selling):'-'));if(!hasP&&sub>0)kv('Total sparepart',money(sub));}else kv('Sparepart','-');
-if(Number(d.labor_cost||0)>0)kv('Biaya jasa servis',money(d.labor_cost));if(Number(d.other_cost||0)>0)kv('Biaya lain-lain',money(d.other_cost));hr();
-const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);kv('Total tagihan',money(bill));kv('DP / Dibayar',money(dp));
-y+=4;const bh=lh+16;x.fillStyle='#f4e4b8';x.fillRect(pad,y-fs,W-pad*2,bh);x.font=F(fs+1,true);x.fillStyle='#111';
-x.textAlign='left';x.fillText(due===0?'Status Pembayaran':'Sisa pembayaran',pad+12,y+6);x.textAlign='right';x.fillText(due===0?'LUNAS':money(due),W-pad-12,y+6);
-y+=bh+14;ctr('Terima kasih telah mempercayakan',Math.max(13,fs-2),'#333');ctr('servis motor Anda.',Math.max(13,fs-2),'#333');ctr('JAMBUAA GARAGE',fs,'#111',true);
-const fh=Math.min(3000,y+pad),o=document.createElement('canvas');o.width=W;o.height=fh;o.getContext('2d').drawImage(c,0,0,W,fh,0,0,W,fh);
-o.toBlob(b=>b?res(b):rej(new Error('Gagal membuat PNG.')),'image/png');
-}catch(e){rej(e);}
-});
+  return new Promise((res,rej)=>{
+    try{
+      const sz=$('printSize').value,W=sz==='58mm'?384:(sz==='80mm'?576:760),pad=sz==='58mm'?18:(sz==='80mm'?26:40),fs=sz==='58mm'?17:22,lh=Math.round(fs*1.45);
+      const c=document.createElement('canvas');c.width=W;c.height=3000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,3000);
+      const F=(s,b=false)=>`${b?'bold ':''}${s}px "Segoe UI",Roboto,Arial,sans-serif`;let y=pad+10;
+      const ctr=(t,s,col,b=false)=>{x.font=F(s,b);x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,y);y+=Math.round(s*1.35);};
+      const hr=()=>{y+=6;x.strokeStyle='#ccc';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();y+=16;};
+      const kv=(l,r,b=true)=>{
+        x.font=F(fs,b);const rw=x.measureText(r).width,mw=Math.max(90,W-pad*2-rw-14);x.font=F(fs);
+        const ws=String(l||'-').split(/\s+/),lns=[];let cur=ws[0]||'';
+        for(let i=1;i<ws.length;i++){const t=cur+' '+ws[i];if(x.measureText(t).width<=mw)cur=t;else{lns.push(cur);cur=ws[i];}}lns.push(cur);
+        lns.forEach((ln,i)=>{x.fillStyle='#222';x.textAlign='left';x.font=F(fs);x.fillText(ln,pad,y);if(i===0){x.font=F(fs,b);x.fillStyle='#111';x.textAlign='right';x.fillText(r,W-pad,y);}y+=lh;});
+      };
+      ctr('JAMBUAA GARAGE',Math.round(fs*1.45),sz==='a4'?'#9a7020':'#111',true);ctr('NOTA SERVIS',fs,'#111',true);hr();
+      if(d.id)kv('No. Nota',String(d.id).slice(0,8).toUpperCase());kv('Pelanggan',d.customer_name||'-');
+      if(String(d.phone||'').trim())kv('Nomor HP',String(d.phone).trim());
+      kv('Motor',[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-');kv('Tanggal',d.service_date||'-');
+      if(String(d.service_description||'').trim())kv('Pekerjaan',String(d.service_description).trim());
+      if(String(d.notes||'').trim())kv('Catatan',String(d.notes).trim());
+      y+=6;x.font=F(fs+2,true);x.fillStyle='#111';x.textAlign='left';x.fillText('Rincian Sparepart & Biaya',pad,y);y+=8;hr();
+      const parts=(d.parts||[]).filter(p=>p.name),sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0)),hasP=parts.some(p=>p.selling>0);
+      if(parts.length){parts.forEach((p,i)=>kv(`${i+1}. ${p.name} (${p.qty} pcs)`,hasP?money(p.qty*p.selling):'-'));if(!hasP&&sub>0)kv('Total sparepart',money(sub));}else kv('Sparepart','-');
+      if(Number(d.labor_cost||0)>0)kv('Biaya jasa servis',money(d.labor_cost));if(Number(d.other_cost||0)>0)kv('Biaya lain-lain',money(d.other_cost));hr();
+      const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);kv('Total tagihan',money(bill));kv('DP / Dibayar',money(dp));
+      y+=4;const bh=lh+16;x.fillStyle='#f4e4b8';x.fillRect(pad,y-fs,W-pad*2,bh);x.font=F(fs+1,true);x.fillStyle='#111';
+      x.textAlign='left';x.fillText(due===0?'Status Pembayaran':'Sisa pembayaran',pad+12,y+6);x.textAlign='right';x.fillText(due===0?'LUNAS':money(due),W-pad-12,y+6);
+      y+=bh+14;ctr('Terima kasih telah mempercayakan',Math.max(13,fs-2),'#333');ctr('servis motor Anda.',Math.max(13,fs-2),'#333');ctr('JAMBUAA GARAGE',fs,'#111',true);
+      const fh=Math.min(3000,y+pad),o=document.createElement('canvas');o.width=W;o.height=fh;o.getContext('2d').drawImage(c,0,0,W,fh,0,0,W,fh);
+      o.toBlob(b=>b?res(b):rej(new Error('Gagal membuat PNG.')),'image/png');
+    }catch(e){rej(e);}
+  });
 }
 const pngName=d=>`Nota_JAMBUAA_${String(d?.customer_name||'Servis').replace(/[^a-z0-9]+/gi,'_')}_${d?.service_date||todayISO()}.png`;
 
 $('modalPngBtn').onclick=async()=>{
-if(!lastReceiptData)return;$('modalPngBtn').disabled=true;
-try{
-const b=await makePng(lastReceiptData),u=URL.createObjectURL(b),a=document.createElement('a');
-a.href=u;a.download=pngName(lastReceiptData);document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(u),4e3);receiptStatus('Nota PNG tersimpan! Cek folder Download / Galeri.',true);
-}catch(e){receiptStatus('Gagal: '+e.message);}finally{$('modalPngBtn').disabled=false;}
+  if(!lastReceiptData)return;$('modalPngBtn').disabled=true;
+  try{
+    const b=await makePng(lastReceiptData),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=pngName(lastReceiptData);document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4e3);say('receiptMsg','Nota PNG tersimpan! Cek folder Download / Galeri.',true);
+  }catch(e){say('receiptMsg','Gagal: '+e.message);}finally{$('modalPngBtn').disabled=false;}
 };
-
 $('modalSharePngBtn').onclick=async()=>{
-if(!lastReceiptData)return;$('modalSharePngBtn').disabled=true;
-try{
-const b=await makePng(lastReceiptData),f=new File([b],pngName(lastReceiptData),{type:'image/png'});
-if(navigator.canShare?.({files:[f]})){await navigator.share({title:'Nota JAMBUAA GARAGE',files:[f]});receiptStatus('Nota PNG dibagikan.',true);}
-else{$('modalPngBtn').click();}
-}catch(e){if(e.name!=='AbortError')receiptStatus('Gagal: '+e.message);}finally{$('modalSharePngBtn').disabled=false;}
+  if(!lastReceiptData)return;$('modalSharePngBtn').disabled=true;
+  try{
+    const b=await makePng(lastReceiptData),f=new File([b],pngName(lastReceiptData),{type:'image/png'});
+    if(navigator.canShare?.({files:[f]})){await navigator.share({title:'Nota JAMBUAA GARAGE',files:[f]});say('receiptMsg','Nota PNG dibagikan.',true);}
+    else{$('modalPngBtn').click();}
+  }catch(e){if(e.name!=='AbortError')say('receiptMsg','Gagal: '+e.message);}finally{$('modalSharePngBtn').disabled=false;}
 };
-
-function createReceiptPrintDocument(){
-const s=$('printSize').value,mw=s==='58mm'?'52mm':(s==='80mm'?'74mm':'580px');
-return `<!doctype html><html><head><meta charset="utf-8"><title>Nota JAMBUAA GARAGE</title><style>@page{margin:6mm}body{font-family:Arial,sans-serif;color:#111;margin:0;padding:12px}.r{max-width:${mw};margin:0 auto}.brand{color:${s==='a4'?'#9a7020':'#111'};font-size:${s==='58mm'?'17px':'22px'};font-weight:bold;text-align:center}.amount{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:${s==='58mm'?'12px':'14px'}}.balance{background:#f4e4b8;padding:9px 11px;font-weight:bold;border-radius:8px;margin-top:8px}h3{border-bottom:1px solid #ccc;padding-bottom:6px}hr{border:0;border-top:1px solid #ccc}</style></head><body><div class="r">${$('receipt').innerHTML}</div><script>window.onload=()=>setTimeout(()=>window.print(),200);<\/script></body></html>`;
-}
-
-$('modalPrintBtn').onclick=function(){  
-  if(!lastReceiptData){receiptStatus('Data nota tidak ditemukan.');return;}  
-  try{  
-    const w=window.open('','_blank');  
-    if(w){  
-      w.document.open();  
-      w.document.write(createReceiptPrintDocument());  
-      w.document.close();  
-      receiptStatus('Halaman cetak dibuka. Pilih printer atau Simpan sebagai PDF.',true);  
-    }else{  
-      applyPaperClass();  
-      window.print();  
-      receiptStatus('Jika dialog cetak tidak muncul, gunakan browser Chrome untuk mencetak.');  
-    }  
-  }catch(e){  
-    console.error('PRINT ERROR:', e);  
-    receiptStatus('Gagal membuka cetak: '+e.message);  
-  }  
-};  
-
-$('modalPopupPrintBtn').onclick=function(){  
-  if(!lastReceiptData){receiptStatus('Data nota tidak ditemukan.');return;}  
-  try{  
-    const w=window.open('','_blank');  
-    if(!w){  
-      receiptStatus('Jendela diblokir oleh browser. Izinkan pop-up atau buka aplikasi melalui Chrome.');  
-      return;  
-    }  
-    w.document.open();  
-    w.document.write(createReceiptPrintDocument());  
-    w.document.close();  
-    receiptStatus('Jendela cetak berhasil dibuka.',true);  
-  }catch(e){  
-    console.error('WINDOW ERROR:', e);  
-    receiptStatus('Gagal membuka jendela: '+e.message);  
-  }  
-};  
-
+$('modalPrintBtn').onclick=()=>{applyPaperClass();window.print();};
+$('modalPopupPrintBtn').onclick=()=>{
+  const s=$('printSize').value,mw=s==='58mm'?'52mm':(s==='80mm'?'74mm':'580px');
+  const w=window.open('','_blank','width=720,height=840');
+  if(!w){say('receiptMsg','Pop-up diblokir. Gunakan "Cetak Langsung" atau "Simpan PNG".');return;}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Nota JAMBUAA GARAGE</title><style>@page{margin:6mm}body{font-family:Arial,sans-serif;color:#111;margin:0;padding:12px}.r{max-width:${mw};margin:0 auto}.brand{color:${s==='a4'?'#9a7020':'#111'};font-size:${s==='58mm'?'17px':'22px'};font-weight:bold;text-align:center}.amount{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:${s==='58mm'?'12px':'14px'}}.balance{background:#f4e4b8;padding:9px 11px;font-weight:bold;border-radius:8px;margin-top:8px}h3{border-bottom:1px solid #ccc;padding-bottom:6px}hr{border:0;border-top:1px solid #ccc}</style></head><body><div class="r">${$('receipt').innerHTML}</div><script>onload=()=>setTimeout(()=>print(),180)<\/script></body></html>`);
+  w.document.close();
+};
 $('modalCloseBtn').onclick=closeReceiptModal;
 $('receiptModal').onclick=e=>{if(e.target===$('receiptModal'))closeReceiptModal();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('receiptModal').classList.contains('hidden'))closeReceiptModal();});
 
 function addLine(preset=null){
-let id=++seq,e=document.createElement('div');e.className='line';
-e.innerHTML=`<div class="linehead"><b>Sparepart #${id}</b><button type="button" class="danger btn-sm rm">Hapus</button></div><div class="row"><div><label>Nama sparepart</label><input class="nm" placeholder="Contoh: Oli mesin"></div><div><label>Sumber</label><select class="source"><option value="job">Pembelian khusus</option><option value="stock">Ready stock</option></select></div><div><label>Jumlah</label><input class="qty" type="number" min="1" value="1"></div><div><label>Modal/unit</label><input class="capital money-input" type="text" inputmode="numeric" value="0"></div><div><label>Jual/unit</label><input class="selling money-input" type="text" inputmode="numeric" value="0"></div></div><p class="muted small subtotal">Subtotal -</p>`;
-if(preset){
-e.querySelector('.nm').value=preset.name||'';e.querySelector('.source').value=preset.source==='stock'?'stock':'job';
-e.querySelector('.qty').value=Math.max(1,Number(preset.qty||1));
-e.querySelector('.capital').value=String(Math.max(0,Number(preset.capital||0)));
-e.querySelector('.selling').value=String(Math.max(0,Number(preset.selling||0)));
+  let id=++seq,e=document.createElement('div');e.className='line';
+  e.innerHTML=`<div class="linehead"><b>Sparepart #${id}</b><button type="button" class="danger btn-sm rm">Hapus</button></div><div class="row"><div><label>Nama sparepart</label><input class="nm" placeholder="Contoh: Oli mesin"></div><div><label>Sumber</label><select class="source"><option value="job">Pembelian khusus</option><option value="stock">Ready stock</option></select></div><div><label>Jumlah</label><input class="qty" type="number" min="1" value="1"></div><div><label>Modal/unit</label><input class="capital money-input" type="text" inputmode="numeric" value="0"></div><div><label>Jual/unit</label><input class="selling money-input" type="text" inputmode="numeric" value="0"></div></div><p class="muted small subtotal">Subtotal -</p>`;
+  if(preset){
+    e.querySelector('.nm').value=preset.name||'';e.querySelector('.source').value=preset.source==='stock'?'stock':'job';
+    e.querySelector('.qty').value=Math.max(1,Number(preset.qty||1));
+    e.querySelector('.capital').value=String(Math.max(0,Number(preset.capital||0)));
+    e.querySelector('.selling').value=String(Math.max(0,Number(preset.selling||0)));
+  }
+  $('lines').append(e);bindMoneyInputs(e);
+  e.querySelectorAll('input,select').forEach(x=>{if(!x.classList.contains('money-input'))x.oninput=calc;});
+  e.querySelector('.rm').onclick=()=>{e.remove();calc();};calc();
 }
-$('lines').append(e);bindMoneyInputs(e);
-e.querySelectorAll('input,select').forEach(x=>{if(!x.classList.contains('money-input'))x.oninput=calc;});
-e.querySelector('.rm').onclick=()=>{e.remove();calc();};calc();
-}
-
 function partData(){return [...$('lines').children].map(e=>({name:e.querySelector('.nm').value.trim(),source:e.querySelector('.source').value,qty:Math.max(1,Number(e.querySelector('.qty').value||1)),capital:digits(e.querySelector('.capital').value),selling:digits(e.querySelector('.selling').value)})).filter(x=>x.name);}
-
 function calc(){
-let cap=0,sell=0;
-[...$('lines').children].forEach(e=>{
-let q=Math.max(1,Number(e.querySelector('.qty').value||1)),c=digits(e.querySelector('.capital').value),s=digits(e.querySelector('.selling').value);
-cap+=q*c;sell+=q*s;e.querySelector('.subtotal').textContent=`Subtotal jual ${money(q*s)} • Modal ${money(q*c)}`;
-});
-let labor=v('labor'),other=v('other'),dp=v('dp'),bill=sell+labor+other,due=Math.max(0,bill-dp);
-$('cap').textContent=money(cap);$('sell').textContent=money(sell);$('laborview').textContent=money(labor);$('otherview').textContent=money(other);
-$('bill').textContent=money(bill);$('dpview').textContent=money(dp);$('due').textContent=money(due);$('profit').textContent=money(bill-cap-other);
-const parts=partData();
-$('cardBike').textContent=[$('bike').value.trim(),$('plate').value.trim()].filter(Boolean).join(' • ')||'Motor belum diisi';
-$('cardCust').textContent=$('cust').value.trim()||'Nama Pelanggan';
-const items=parts.map(p=>`<li><span class="check-dot">✓</span><span>${esc(p.name)} (${p.qty} pcs)</span></li>`);
-if(labor>0)items.push('<li><span class="check-dot">✓</span><span>Jasa Servis</span></li>');
-if(other>0)items.push('<li><span class="check-dot">✓</span><span>Biaya Lainnya</span></li>');
-$('cardPartsList').innerHTML=items.join('')||'<li><span class="check-dot">•</span><span class="muted">Belum ada item</span></li>';
-$('calcBannerTitle').textContent=bill>0?'Perhitungan Berhasil!':'Perhitungan Otomatis Siap!';
-$('calcBannerSub').textContent=bill>0?'Total tagihan dan sisa pembayaran dihitung otomatis.':'Isi data motor, sparepart, dan jasa.';
-return {cap,sell,bill,due,parts};
+  let cap=0,sell=0;
+  [...$('lines').children].forEach(e=>{
+    let q=Math.max(1,Number(e.querySelector('.qty').value||1)),c=digits(e.querySelector('.capital').value),s=digits(e.querySelector('.selling').value);
+    cap+=q*c;sell+=q*s;e.querySelector('.subtotal').textContent=`Subtotal jual ${money(q*s)} • Modal ${money(q*c)}`;
+  });
+  let labor=v('labor'),other=v('other'),dp=v('dp'),bill=sell+labor+other,due=Math.max(0,bill-dp);
+  $('cap').textContent=money(cap);$('sell').textContent=money(sell);$('laborview').textContent=money(labor);$('otherview').textContent=money(other);
+  $('bill').textContent=money(bill);$('dpview').textContent=money(dp);$('due').textContent=money(due);$('profit').textContent=money(bill-cap-other);
+  const parts=partData();
+  $('cardBike').textContent=[$('bike').value.trim(),$('plate').value.trim()].filter(Boolean).join(' • ')||'Motor belum diisi';
+  $('cardCust').textContent=$('cust').value.trim()||'Nama Pelanggan';
+  const items=parts.map(p=>`<li><span class="check-dot">✓</span><span>${esc(p.name)} (${p.qty} pcs)</span></li>`);
+  if(labor>0)items.push('<li><span class="check-dot">✓</span><span>Jasa Servis</span></li>');
+  if(other>0)items.push('<li><span class="check-dot">✓</span><span>Biaya Lainnya</span></li>');
+  $('cardPartsList').innerHTML=items.join('')||'<li><span class="check-dot">•</span><span class="muted">Belum ada item</span></li>';
+  $('calcBannerTitle').textContent=bill>0?'Perhitungan Berhasil!':'Perhitungan Otomatis Siap!';
+  $('calcBannerSub').textContent=bill>0?'Total tagihan dan sisa pembayaran dihitung otomatis.':'Isi data motor, sparepart, dan jasa.';
+  return {cap,sell,bill,due,parts};
 }
 $('add').onclick=()=>addLine();
 ['labor','other','dp','cust','phone','bike','plate','date','desc'].forEach(id=>$(id).addEventListener('input',calc));
@@ -694,236 +597,221 @@ const currentFormReceiptData=()=>{const x=calc();return{id:editingTxId||null,cus
 $('printReceipt').onclick=$('cardPrintBtn').onclick=()=>openReceiptModal(currentFormReceiptData());
 
 function setEditMode(txObj=null){
-editingTxId=txObj?txObj.id:null;editingTxOriginal=txObj||null;
-const isEdit=!!editingTxId;$('editBanner').classList.toggle('hidden',!isEdit);
-$('formHeading').textContent=isEdit?'Ubah Data Servis per Motor':'Input Data Servis per Motor';
-$('save').textContent=isEdit?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';
-if(isEdit)$('editBannerText').textContent=`ID: ${String(txObj.id).slice(0,8).toUpperCase()} • ${txObj.customer_name} (${txObj.vehicle_name}). Perubahan menimpa transaksi ini tanpa membuat baru.`;
+  editingTxId=txObj?txObj.id:null;editingTxOriginal=txObj||null;
+  const isEdit=!!editingTxId;$('editBanner').classList.toggle('hidden',!isEdit);
+  $('formHeading').textContent=isEdit?'Ubah Data Servis per Motor':'Input Data Servis per Motor';
+  $('save').textContent=isEdit?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';
+  if(isEdit)$('editBannerText').textContent=`ID: ${String(txObj.id).slice(0,8).toUpperCase()} • ${txObj.customer_name} (${txObj.vehicle_name}). Perubahan menimpa transaksi ini tanpa membuat baru.`;
 }
-
 function resetTxForm(){
-setEditMode(null);['cust','phone','bike','plate','desc','notes'].forEach(id=>$(id).value='');
-['labor','other','dp'].forEach(id=>{$(id).value='0';formatRupiahInput($(id));});
-$('date').value=todayISO();$('lines').innerHTML='';seq=0;addLine();$('txmsg').classList.add('hidden');calc();
+  setEditMode(null);['cust','phone','bike','plate','desc','notes'].forEach(id=>$(id).value='');
+  ['labor','other','dp'].forEach(id=>{$(id).value='0';formatRupiahInput($(id));});
+  $('date').value=todayISO();$('lines').innerHTML='';seq=0;addLine();$('txmsg').classList.add('hidden');calc();
 }
 $('resetform').onclick=$('cancelEditBtn').onclick=resetTxForm;
 addLine();
 
 async function insertItemsSmart(txId,parts,sample){
-const ck=sample&&('unit_capital_price' in sample)?'unit_capital_price':(sample&&('cost' in sample)?'cost':'capital_price');
-const sk=sample&&('unit_selling_price' in sample)?'unit_selling_price':(sample&&('price' in sample)?'price':'selling_price');
-const sr=sample&&('item_source' in sample)?'item_source':'source';
-const mk=(wS,wP)=>parts.map(p=>{const o={transaction_id:txId,item_name:p.name,quantity:p.qty};if(wS)o[sr]=p.source;if(wP){o[ck]=p.capital;o[sk]=p.selling;}return o;});
-let r=await db.from('transaction_items').insert(mk(true,true));
-if(r.error&&/column|schema/i.test(r.error.message)){
-r=await db.from('transaction_items').insert(mk(false,true));
-if(r.error&&/column|schema/i.test(r.error.message))r=await db.from('transaction_items').insert(mk(false,false));
-}
-if(r.error)throw new Error('Item gagal disimpan: '+r.error.message);
+  const ck=sample&&('unit_capital_price' in sample)?'unit_capital_price':(sample&&('cost' in sample)?'cost':'capital_price');
+  const sk=sample&&('unit_selling_price' in sample)?'unit_selling_price':(sample&&('price' in sample)?'price':'selling_price');
+  const sr=sample&&('item_source' in sample)?'item_source':'source';
+  const mk=(wS,wP)=>parts.map(p=>{const o={transaction_id:txId,item_name:p.name,quantity:p.qty};if(wS)o[sr]=p.source;if(wP){o[ck]=p.capital;o[sk]=p.selling;}return o;});
+  let r=await db.from('transaction_items').insert(mk(true,true));
+  if(r.error&&/column|schema/i.test(r.error.message)){
+    r=await db.from('transaction_items').insert(mk(false,true));
+    if(r.error&&/column|schema/i.test(r.error.message))r=await db.from('transaction_items').insert(mk(false,false));
+  }
+  if(r.error)throw new Error('Item gagal disimpan: '+r.error.message);
 }
 
 async function adjustStockOnEdit(oldItems,newParts){
-if(!oldItems.some(it=>('source' in it)||('item_source' in it)))return[];
-const d=new Map();
-oldItems.forEach(it=>{const p=parseTxItem(it);if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();d.set(k,{n:p.name,q:(d.get(k)?.q||0)+p.qty});}});
-newParts.forEach(p=>{if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();d.set(k,{n:p.name,q:(d.get(k)?.q||0)-p.qty});}});
-const w=[];
-for(const e of d.values()){
-if(!e.q)continue;
-const {data:sp}=await db.from('spareparts').select('id,name,stock').ilike('name',e.n).limit(1).maybeSingle();
-if(sp){const nx=Number(sp.stock||0)+e.q;if(nx<0)w.push(`Stok "${sp.name}" kurang (jadi 0).`);await db.from('spareparts').update({stock:Math.max(0,nx)}).eq('id',sp.id);}
-}
-return w;
+  if(!oldItems.some(it=>('source' in it)||('item_source' in it)))return[];
+  const d=new Map();
+  oldItems.forEach(it=>{const p=parseTxItem(it);if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();d.set(k,{n:p.name,q:(d.get(k)?.q||0)+p.qty});}});
+  newParts.forEach(p=>{if(p.source==='stock'&&p.name){const k=p.name.toLowerCase();d.set(k,{n:p.name,q:(d.get(k)?.q||0)-p.qty});}});
+  const w=[];
+  for(const e of d.values()){
+    if(!e.q)continue;
+    const {data:sp}=await db.from('spareparts').select('id,name,stock').ilike('name',e.n).limit(1).maybeSingle();
+    if(sp){const nx=Number(sp.stock||0)+e.q;if(nx<0)w.push(`Stok "${sp.name}" kurang (jadi 0).`);await db.from('spareparts').update({stock:Math.max(0,nx)}).eq('id',sp.id);}
+  }
+  return w;
 }
 
 $('save').onclick=async()=>{
-if($('save').dataset.busy==='1')return;
-let c=$('cust').value.trim(),bike=$('bike').value.trim(),x=calc();
-if(!c||!bike){say('txmsg','Isi nama pelanggan dan motor.');return;}
-if(!x.parts.length){say('txmsg','Masukkan minimal satu sparepart.');return;}
-if(v('dp')>x.bill){say('txmsg','DP melebihi total tagihan.');return;}
-const isEdit=!!editingTxId;
-try{
-$('save').dataset.busy='1';$('save').disabled=true;$('save').textContent=isEdit?'Memperbarui…':'Menyimpan…';
-if(!isEdit){
-let r=await db.rpc('create_service_transaction_v10',{p_customer_name:c,p_master_phone:$('phone').value.trim()||null,p_vehicle_name:bike,p_plate_number:$('plate').value.trim()||null,p_service_description:$('desc').value.trim()||'Servis motor',p_labor_cost:v('labor'),p_other_cost:v('other'),p_parts_cost:x.cap,p_total_bill:x.bill,p_paid:v('dp'),p_service_date:$('date').value||todayISO(),p_notes:$('notes').value.trim()||null,p_parts:x.parts});
-if(r.error)throw new Error(r.error.message);
-let p=r.data||{},w=Array.isArray(p.warnings)?p.warnings:[];
-say('txmsg','Transaksi tersimpan. ID: '+(p.transaction_id||'-')+(w.length?' '+w.join(' '):''),true);
-}else{
-const o=editingTxOriginal||{};
-const pay={customer_name:c,vehicle_name:bike,service_description:$('desc').value.trim()||'Servis motor',labor_cost:v('labor'),other_cost:v('other'),parts_cost:x.cap,total_bill:x.bill,paid:v('dp'),service_date:$('date').value||todayISO(),notes:$('notes').value.trim()||null};
-if('plate_number' in o)pay.plate_number=$('plate').value.trim()||null;
-if('master_phone' in o)pay.master_phone=$('phone').value.trim()||null;
-if('customer_phone' in o)pay.customer_phone=$('phone').value.trim()||null;
-if('phone' in o)pay.phone=$('phone').value.trim()||null;
-const {data:upd,error:uErr}=await db.from('transactions').update(pay).eq('id',editingTxId).select();
-if(uErr)throw new Error(uErr.message);
-if(!upd||!upd.length)throw new Error('Izin UPDATE (RLS) tabel transactions belum aktif di Supabase.');
-const {error:dErr}=await db.from('transaction_items').delete().eq('transaction_id',editingTxId);
-if(dErr)throw new Error(dErr.message);
-const oldIts=o.transaction_items||[];
-await insertItemsSmart(editingTxId,x.parts,oldIts[0]||null);
-const sw=await adjustStockOnEdit(oldIts,x.parts);
-await db.from('payment_records').update({customer_name:c,vehicle_name:bike}).eq('transaction_id',editingTxId);
-if(o.master_vehicle_id){try{const {data:vh}=await db.from('garage_vehicles').select('id,customer_id').eq('id',o.master_vehicle_id).maybeSingle();if(vh){await db.from('garage_vehicles').update({vehicle_name:bike,plate_number:$('plate').value.trim()||null}).eq('id',vh.id);if(vh.customer_id)await db.from('garage_customers').update({name:c,phone:$('phone').value.trim()||null}).eq('id',vh.customer_id);}}catch(e){}}
-say('txmsg','Perubahan tersimpan! ID: '+editingTxId+(sw.length?' '+sw.join(' '):''),true);
-setEditMode(null);
-}
-await Promise.all([refresh(),loadHist(),loadStock(),loadPurchases(),loadDebts(),loadPayments(),loadServiceHistory()]);
-}catch(e){say('txmsg','Gagal: '+e.message);}
-finally{$('save').dataset.busy='0';$('save').disabled=false;$('save').textContent=editingTxId?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';}
+  if($('save').dataset.busy==='1')return;
+  let c=$('cust').value.trim(),bike=$('bike').value.trim(),x=calc();
+  if(!c||!bike){say('txmsg','Isi nama pelanggan dan motor.');return;}
+  if(!x.parts.length){say('txmsg','Masukkan minimal satu sparepart.');return;}
+  if(v('dp')>x.bill){say('txmsg','DP melebihi total tagihan.');return;}
+  const isEdit=!!editingTxId;
+  try{
+    $('save').dataset.busy='1';$('save').disabled=true;$('save').textContent=isEdit?'Memperbarui…':'Menyimpan…';
+    if(!isEdit){
+      let r=await db.rpc('create_service_transaction_v10',{p_customer_name:c,p_master_phone:$('phone').value.trim()||null,p_vehicle_name:bike,p_plate_number:$('plate').value.trim()||null,p_service_description:$('desc').value.trim()||'Servis motor',p_labor_cost:v('labor'),p_other_cost:v('other'),p_parts_cost:x.cap,p_total_bill:x.bill,p_paid:v('dp'),p_service_date:$('date').value||todayISO(),p_notes:$('notes').value.trim()||null,p_parts:x.parts});
+      if(r.error)throw new Error(r.error.message);
+      let p=r.data||{},w=Array.isArray(p.warnings)?p.warnings:[];
+      say('txmsg','Transaksi tersimpan. ID: '+(p.transaction_id||'-')+(w.length?' '+w.join(' '):''),true);
+    }else{
+      const o=editingTxOriginal||{};
+      const pay={customer_name:c,vehicle_name:bike,service_description:$('desc').value.trim()||'Servis motor',labor_cost:v('labor'),other_cost:v('other'),parts_cost:x.cap,total_bill:x.bill,paid:v('dp'),service_date:$('date').value||todayISO(),notes:$('notes').value.trim()||null};
+      if('plate_number' in o)pay.plate_number=$('plate').value.trim()||null;
+      if('master_phone' in o)pay.master_phone=$('phone').value.trim()||null;
+      if('customer_phone' in o)pay.customer_phone=$('phone').value.trim()||null;
+      if('phone' in o)pay.phone=$('phone').value.trim()||null;
+      const {data:upd,error:uErr}=await db.from('transactions').update(pay).eq('id',editingTxId).select();
+      if(uErr)throw new Error(uErr.message);
+      if(!upd||!upd.length)throw new Error('Izin UPDATE (RLS) tabel transactions belum aktif di Supabase.');
+      const {error:dErr}=await db.from('transaction_items').delete().eq('transaction_id',editingTxId);
+      if(dErr)throw new Error(dErr.message);
+      const oldIts=o.transaction_items||[];
+      await insertItemsSmart(editingTxId,x.parts,oldIts[0]||null);
+      const sw=await adjustStockOnEdit(oldIts,x.parts);
+      await db.from('payment_records').update({customer_name:c,vehicle_name:bike}).eq('transaction_id',editingTxId);
+      if(o.master_vehicle_id){try{const {data:vh}=await db.from('garage_vehicles').select('id,customer_id').eq('id',o.master_vehicle_id).maybeSingle();if(vh){await db.from('garage_vehicles').update({vehicle_name:bike,plate_number:$('plate').value.trim()||null}).eq('id',vh.id);if(vh.customer_id)await db.from('garage_customers').update({name:c,phone:$('phone').value.trim()||null}).eq('id',vh.customer_id);}}catch(e){}}
+      say('txmsg','Perubahan tersimpan! ID: '+editingTxId+(sw.length?' '+sw.join(' '):''),true);
+      setEditMode(null);
+    }
+    await Promise.all([refresh(),loadHist(),loadStock(),loadPurchases(),loadDebts(),loadPayments(),loadServiceHistory()]);
+  }catch(e){say('txmsg','Gagal: '+e.message);}
+  finally{$('save').dataset.busy='0';$('save').disabled=false;$('save').textContent=editingTxId?'Simpan Perubahan Transaksi':'Simpan Transaksi Motor';}
 };
 
 async function loadHist(){
-let {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(300);
-if(error){$('rows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
-tx=data||[];renderHist();
+  let {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(300);
+  if(error){$('rows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
+  tx=data||[];renderHist();
 }
-
 function renderHist(){
-let q=$('search').value.toLowerCase();
-$('rows').innerHTML=tx.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
-let s=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
-return `<tr><td>${esc(t.service_date)}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${(t.transaction_items||[]).map(p=>esc(p.item_name)+' × '+p.quantity).join('<br>')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${s===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s)+'</span>'}</td><td>${money(t.total_bill-t.parts_cost-t.other_cost)}</td><td><button type="button" class="secondary btn-sm" data-rp="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-ed="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
-}).join('')||'<tr><td colspan="8">Belum ada transaksi.</td></tr>';
-$('rows').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>reprintById(b.dataset.rp));
-$('rows').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>startEditById(b.dataset.ed));
+  let q=$('search').value.toLowerCase();
+  $('rows').innerHTML=tx.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
+    let s=Math.max(0,Number(t.total_bill||0)-Number(t.paid||0));
+    return `<tr><td>${esc(t.service_date)}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${(t.transaction_items||[]).map(p=>esc(p.item_name)+' × '+p.quantity).join('<br>')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${s===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s)+'</span>'}</td><td>${money(t.total_bill-t.parts_cost-t.other_cost)}</td><td><button type="button" class="secondary btn-sm" data-rp="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-ed="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
+  }).join('')||'<tr><td colspan="8">Belum ada transaksi.</td></tr>';
+  $('rows').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>reprintById(b.dataset.rp));
+  $('rows').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>startEditById(b.dataset.ed));
 }
 $('search').oninput=renderHist;
 
 async function fetchTxById(id){
-let f=tx.find(x=>x.id===id)||serviceHistData.find(x=>x.id===id);
-if(f&&Array.isArray(f.transaction_items))return f;
-const {data,error}=await db.from('transactions').select('*,transaction_items(*)').eq('id',id).maybeSingle();
-if(error||!data)throw new Error(error?.message||'Transaksi tidak ditemukan.');
-return data;
+  let f=tx.find(x=>x.id===id)||serviceHistData.find(x=>x.id===id);
+  if(f&&Array.isArray(f.transaction_items))return f;
+  const {data,error}=await db.from('transactions').select('*,transaction_items(*)').eq('id',id).maybeSingle();
+  if(error||!data)throw new Error(error?.message||'Transaksi tidak ditemukan.');
+  return data;
 }
-
 async function reprintById(id){
-try{
-const t=await fetchTxById(id),info=await resolveMasterInfo(t);
-openReceiptModal({id:t.id,customer_name:t.customer_name,phone:info.phone,vehicle_name:t.vehicle_name,plate_number:info.plate,service_date:t.service_date,service_description:t.service_description,notes:t.notes,parts:(t.transaction_items||[]).map(parseTxItem),labor_cost:+t.labor_cost||0,other_cost:+t.other_cost||0,total_bill:+t.total_bill||0,paid:+t.paid||0});
-}catch(e){alert('Gagal memuat nota: '+e.message);}
+  try{
+    const t=await fetchTxById(id),info=await resolveMasterInfo(t);
+    openReceiptModal({id:t.id,customer_name:t.customer_name,phone:info.phone,vehicle_name:t.vehicle_name,plate_number:info.plate,service_date:t.service_date,service_description:t.service_description,notes:t.notes,parts:(t.transaction_items||[]).map(parseTxItem),labor_cost:+t.labor_cost||0,other_cost:+t.other_cost||0,total_bill:+t.total_bill||0,paid:+t.paid||0});
+  }catch(e){alert('Gagal memuat nota: '+e.message);}
 }
-
 async function startEditById(id){
-try{
-const t=await fetchTxById(id),info=await resolveMasterInfo(t);
-switchTab('form','Ubah Transaksi');setEditMode(t);
-$('cust').value=t.customer_name||'';$('phone').value=info.phone||'';$('bike').value=t.vehicle_name||'';$('plate').value=info.plate||'';
-$('date').value=String(t.service_date||todayISO()).slice(0,10);
-$('labor').value=String(Math.max(0,+t.labor_cost||0));formatRupiahInput($('labor'));
-$('other').value=String(Math.max(0,+t.other_cost||0));formatRupiahInput($('other'));
-$('dp').value=String(Math.max(0,+t.paid||0));formatRupiahInput($('dp'));
-$('desc').value=t.service_description||'';$('notes').value=t.notes||'';
-$('lines').innerHTML='';seq=0;
-const its=(t.transaction_items||[]).map(parseTxItem);
-if(its.length)its.forEach(p=>addLine(p));else addLine();
-$('txmsg').classList.add('hidden');calc();window.scrollTo({top:0,behavior:'smooth'});
-}catch(e){alert('Gagal membuka transaksi: '+e.message);}
+  try{
+    const t=await fetchTxById(id),info=await resolveMasterInfo(t);
+    switchTab('form','Ubah Transaksi');setEditMode(t);
+    $('cust').value=t.customer_name||'';$('phone').value=info.phone||'';$('bike').value=t.vehicle_name||'';$('plate').value=info.plate||'';
+    $('date').value=String(t.service_date||todayISO()).slice(0,10);
+    $('labor').value=String(Math.max(0,+t.labor_cost||0));formatRupiahInput($('labor'));
+    $('other').value=String(Math.max(0,+t.other_cost||0));formatRupiahInput($('other'));
+    $('dp').value=String(Math.max(0,+t.paid||0));formatRupiahInput($('dp'));
+    $('desc').value=t.service_description||'';$('notes').value=t.notes||'';
+    $('lines').innerHTML='';seq=0;
+    const its=(t.transaction_items||[]).map(parseTxItem);
+    if(its.length)its.forEach(p=>addLine(p));else addLine();
+    $('txmsg').classList.add('hidden');calc();window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){alert('Gagal membuka transaksi: '+e.message);}
 }
 
 async function loadStock(){
-let {data,error}=await db.from('spareparts').select('*').order('name');
-if(error){$('stockrows').innerHTML='<tr><td colspan="6">'+esc(error.message)+'</td></tr>';return;}
-$('stockrows').innerHTML=(data||[]).map(p=>{
-let st=p.stock<=0?'<span class="badge badge-bad">Habis</span>':p.stock<=2?'<span class="badge badge-warn">Menipis</span>':'<span class="badge badge-ok">Aman</span>';
-return `<tr><td>${esc(p.name)}</td><td>${p.stock}</td><td>${money(p.capital_price)}</td><td>${money(p.selling_price)}</td><td>${st}</td><td><button type="button" class="danger btn-sm" data-ds="${esc(p.id)}" data-dn="${esc(p.name)}">Hapus</button></td></tr>`;
-}).join('')||'<tr><td colspan="6">Belum ada data stok.</td></tr>';
-$('stockrows').querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>deleteStock(b.dataset.ds,b.dataset.dn));
+  let {data,error}=await db.from('spareparts').select('*').order('name');
+  if(error){$('stockrows').innerHTML='<tr><td colspan="6">'+esc(error.message)+'</td></tr>';return;}
+  $('stockrows').innerHTML=(data||[]).map(p=>{
+    let st=p.stock<=0?'<span class="badge badge-bad">Habis</span>':p.stock<=2?'<span class="badge badge-warn">Menipis</span>':'<span class="badge badge-ok">Aman</span>';
+    return `<tr><td>${esc(p.name)}</td><td>${p.stock}</td><td>${money(p.capital_price)}</td><td>${money(p.selling_price)}</td><td>${st}</td><td><button type="button" class="danger btn-sm" data-ds="${esc(p.id)}" data-dn="${esc(p.name)}">Hapus</button></td></tr>`;
+  }).join('')||'<tr><td colspan="6">Belum ada data stok.</td></tr>';
+  $('stockrows').querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>deleteStock(b.dataset.ds,b.dataset.dn));
 }
-
 async function deleteStock(id,name){
-if(!confirm(`Hapus produk stok "${name}"?`))return;$('stocklistmsg').classList.add('hidden');
-try{const {data,error}=await db.from('spareparts').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel spareparts belum aktif.');say('stocklistmsg',`Stok "${name}" dihapus.`,true);await loadStock();}catch(e){say('stocklistmsg','Gagal: '+e.message);}
+  if(!confirm(`Hapus produk stok "${name}"?`))return;$('stocklistmsg').classList.add('hidden');
+  try{const {data,error}=await db.from('spareparts').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel spareparts belum aktif.');say('stocklistmsg',`Stok "${name}" dihapus.`,true);await loadStock();}catch(e){say('stocklistmsg','Gagal: '+e.message);}
 }
 $('saves').onclick=async()=>{let n=$('sn').value.trim();if(!n){say('smsg','Nama wajib diisi');return;}let {error}=await db.from('spareparts').insert({name:n,stock:v('ss'),capital_price:v('sc'),selling_price:v('sp')});if(error)say('smsg',error.message);else{say('smsg','Sparepart tersimpan',true);$('sn').value='';loadStock();}};
 
 const updateBuyTotal=()=>{$('buytotal').textContent=money(v('buycost')*Math.max(1,Number($('buyqty').value||1)));};
 $('buycost').addEventListener('input',updateBuyTotal);$('buyqty').addEventListener('input',updateBuyTotal);
-
 async function loadPurchases(){
-let {data,error}=await db.from('purchase_records').select('*').order('purchase_date',{ascending:false}).limit(300);
-if(error){$('buyrows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
-$('buyrows').innerHTML=(data||[]).map(r=>`<tr><td>${esc(r.purchase_date)}</td><td>${r.purchase_type==='stock'?'<span class="badge badge-ok">Stok</span>':'<span class="badge badge-warn">Pekerjaan</span>'}</td><td>${esc(r.item_name)}</td><td>${esc(r.store_name||'-')}</td><td>${r.quantity}</td><td>${money(r.unit_cost)}</td><td>${esc(r.job_reference||'-')}</td><td><button type="button" class="danger btn-sm" data-db="${esc(r.id)}" data-dn="${esc(r.item_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada pembelian.</td></tr>';
-$('buyrows').querySelectorAll('[data-db]').forEach(b=>b.onclick=()=>deletePurchase(b.dataset.db,b.dataset.dn));
+  let {data,error}=await db.from('purchase_records').select('*').order('purchase_date',{ascending:false}).limit(300);
+  if(error){$('buyrows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
+  $('buyrows').innerHTML=(data||[]).map(r=>`<tr><td>${esc(r.purchase_date)}</td><td>${r.purchase_type==='stock'?'<span class="badge badge-ok">Stok</span>':'<span class="badge badge-warn">Pekerjaan</span>'}</td><td>${esc(r.item_name)}</td><td>${esc(r.store_name||'-')}</td><td>${r.quantity}</td><td>${money(r.unit_cost)}</td><td>${esc(r.job_reference||'-')}</td><td><button type="button" class="danger btn-sm" data-db="${esc(r.id)}" data-dn="${esc(r.item_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada pembelian.</td></tr>';
+  $('buyrows').querySelectorAll('[data-db]').forEach(b=>b.onclick=()=>deletePurchase(b.dataset.db,b.dataset.dn));
 }
-
 async function deletePurchase(id,name){
-if(!confirm(`Hapus pembelian "${name}"?`))return;$('buylistmsg').classList.add('hidden');
-try{const {data,error}=await db.from('purchase_records').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel purchase_records belum aktif.');say('buylistmsg',`Pembelian "${name}" dihapus.`,true);await loadPurchases();}catch(e){say('buylistmsg','Gagal: '+e.message);}
+  if(!confirm(`Hapus pembelian "${name}"?`))return;$('buylistmsg').classList.add('hidden');
+  try{const {data,error}=await db.from('purchase_records').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel purchase_records belum aktif.');say('buylistmsg',`Pembelian "${name}" dihapus.`,true);await loadPurchases();}catch(e){say('buylistmsg','Gagal: '+e.message);}
 }
-
 $('savebuy').onclick=async()=>{
-if($('savebuy').dataset.busy==='1')return;let n=$('buyname').value.trim(),q=Math.max(1,Number($('buyqty').value||1)),t=$('buytype').value;if(!n){say('buymsg','Nama wajib diisi.');return;}
-try{$('savebuy').dataset.busy='1';$('savebuy').disabled=true;$('savebuy').textContent='Menyimpan…';let r=await db.rpc('record_sparepart_purchase',{p_purchase_type:t,p_item_name:n,p_store_name:$('store').value.trim()||null,p_job_reference:$('jobref').value.trim()||null,p_quantity:q,p_unit_cost:v('buycost'),p_unit_selling_price:v('buysell'),p_purchase_date:$('buydate').value||todayISO()});if(r.error)throw new Error(r.error.message);say('buymsg',t==='stock'?'Pembelian tersimpan & stok bertambah.':'Pembelian khusus dicatat.',true);$('buyname').value='';$('store').value='';$('jobref').value='';$('buyqty').value='1';$('buycost').value='0';$('buysell').value='0';updateBuyTotal();bindMoneyInputs();loadPurchases();loadStock();}catch(e){say('buymsg','Gagal: '+e.message);}finally{$('savebuy').dataset.busy='0';$('savebuy').disabled=false;$('savebuy').textContent='Simpan Pembelian';}
+  if($('savebuy').dataset.busy==='1')return;let n=$('buyname').value.trim(),q=Math.max(1,Number($('buyqty').value||1)),t=$('buytype').value;if(!n){say('buymsg','Nama wajib diisi.');return;}
+  try{$('savebuy').dataset.busy='1';$('savebuy').disabled=true;$('savebuy').textContent='Menyimpan…';let r=await db.rpc('record_sparepart_purchase',{p_purchase_type:t,p_item_name:n,p_store_name:$('store').value.trim()||null,p_job_reference:$('jobref').value.trim()||null,p_quantity:q,p_unit_cost:v('buycost'),p_unit_selling_price:v('buysell'),p_purchase_date:$('buydate').value||todayISO()});if(r.error)throw new Error(r.error.message);say('buymsg',t==='stock'?'Pembelian tersimpan & stok bertambah.':'Pembelian khusus dicatat.',true);$('buyname').value='';$('store').value='';$('jobref').value='';$('buyqty').value='1';$('buycost').value='0';$('buysell').value='0';updateBuyTotal();bindMoneyInputs();loadPurchases();loadStock();}catch(e){say('buymsg','Gagal: '+e.message);}finally{$('savebuy').dataset.busy='0';$('savebuy').disabled=false;$('savebuy').textContent='Simpan Pembelian';}
 };
 
 async function loadMasters(){
-const [{data:c,error:ce},{data:vh,error:ve}]=await Promise.all([db.from('garage_customers').select('id,name,phone,created_at').order('name').limit(1000),db.from('garage_vehicles').select('id,customer_id,vehicle_name,plate_number,created_at').order('vehicle_name').limit(2000)]);
-if(ce||ve){$('masterrows').innerHTML='<tr><td colspan="6">'+esc((ce||ve).message)+'</td></tr>';return;}
-const byC=new Map((c||[]).map(x=>[x.id,x])),rows=(vh||[]).map(x=>({c:byC.get(x.customer_id),v:x})).filter(x=>x.c),q=$('mastersearch').value.toLowerCase();
-$('masterrows').innerHTML=rows.filter(x=>[x.c.name,x.c.phone,x.v.vehicle_name,x.v.plate_number].join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><b>${esc(x.c.name)}</b></td><td>${esc(x.c.phone||'-')}</td><td>${esc(x.v.vehicle_name)}</td><td>${esc(x.v.plate_number||'-')}</td><td>${esc(String(x.v.created_at||'').slice(0,10))}</td><td><button type="button" class="danger btn-sm" data-dv="${esc(x.v.id)}" data-dc="${esc(x.c.id)}" data-dl="${esc(x.c.name+' - '+x.v.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada data.</td></tr>';
-$('masterrows').querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>deleteMaster(b.dataset.dv,b.dataset.dc,b.dataset.dl));
+  const [{data:c,error:ce},{data:vh,error:ve}]=await Promise.all([db.from('garage_customers').select('id,name,phone,created_at').order('name').limit(1000),db.from('garage_vehicles').select('id,customer_id,vehicle_name,plate_number,created_at').order('vehicle_name').limit(2000)]);
+  if(ce||ve){$('masterrows').innerHTML='<tr><td colspan="6">'+esc((ce||ve).message)+'</td></tr>';return;}
+  const byC=new Map((c||[]).map(x=>[x.id,x])),rows=(vh||[]).map(x=>({c:byC.get(x.customer_id),v:x})).filter(x=>x.c),q=$('mastersearch').value.toLowerCase();
+  $('masterrows').innerHTML=rows.filter(x=>[x.c.name,x.c.phone,x.v.vehicle_name,x.v.plate_number].join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><b>${esc(x.c.name)}</b></td><td>${esc(x.c.phone||'-')}</td><td>${esc(x.v.vehicle_name)}</td><td>${esc(x.v.plate_number||'-')}</td><td>${esc(String(x.v.created_at||'').slice(0,10))}</td><td><button type="button" class="danger btn-sm" data-dv="${esc(x.v.id)}" data-dc="${esc(x.c.id)}" data-dl="${esc(x.c.name+' - '+x.v.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada data.</td></tr>';
+  $('masterrows').querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>deleteMaster(b.dataset.dv,b.dataset.dc,b.dataset.dl));
 }
 $('mastersearch').oninput=loadMasters;
-
 async function deleteMaster(vid,cid,label){
-if(!confirm(`Hapus "${label}"?`))return;$('masterlistmsg').classList.add('hidden');
-try{await db.from('transactions').update({master_vehicle_id:null}).eq('master_vehicle_id',vid);const {data:dv,error:ev}=await db.from('garage_vehicles').delete().eq('id',vid).select();if(ev)throw ev;if(!dv?.length)throw new Error('Izin DELETE (RLS) tabel garage_vehicles belum aktif.');const {data:rv}=await db.from('garage_vehicles').select('id').eq('customer_id',cid).limit(1);if(!rv?.length)await db.from('garage_customers').delete().eq('id',cid);say('masterlistmsg',`Data "${label}" dihapus.`,true);await loadMasters();}catch(e){say('masterlistmsg','Gagal: '+e.message);}
+  if(!confirm(`Hapus "${label}"?`))return;$('masterlistmsg').classList.add('hidden');
+  try{await db.from('transactions').update({master_vehicle_id:null}).eq('master_vehicle_id',vid);const {data:dv,error:ev}=await db.from('garage_vehicles').delete().eq('id',vid).select();if(ev)throw ev;if(!dv?.length)throw new Error('Izin DELETE (RLS) tabel garage_vehicles belum aktif.');const {data:rv}=await db.from('garage_vehicles').select('id').eq('customer_id',cid).limit(1);if(!rv?.length)await db.from('garage_customers').delete().eq('id',cid);say('masterlistmsg',`Data "${label}" dihapus.`,true);await loadMasters();}catch(e){say('masterlistmsg','Gagal: '+e.message);}
 }
-
 $('savemaster').onclick=async()=>{
-if($('savemaster').dataset.busy==='1')return;const n=$('mcname').value.trim(),vh=$('mvname').value.trim();if(!n||!vh){say('mastermsg','Nama dan motor wajib diisi.');return;}
-try{$('savemaster').dataset.busy='1';$('savemaster').disabled=true;$('savemaster').textContent='Menyimpan…';const {data,error}=await db.rpc('register_garage_customer_vehicle',{p_customer_name:n,p_phone:$('mcphone').value.trim()||null,p_vehicle_name:vh,p_plate_number:$('mvplate').value.trim()||null});if(error)throw error;say('mastermsg','Tersimpan. ID: '+(data?.customer_id||'-'),true);$('mcname').value='';$('mcphone').value='';$('mvname').value='';$('mvplate').value='';await loadMasters();}catch(e){say('mastermsg','Gagal: '+e.message);}finally{$('savemaster').dataset.busy='0';$('savemaster').disabled=false;$('savemaster').textContent='Simpan Pelanggan & Motor';}
+  if($('savemaster').dataset.busy==='1')return;const n=$('mcname').value.trim(),vh=$('mvname').value.trim();if(!n||!vh){say('mastermsg','Nama dan motor wajib diisi.');return;}
+  try{$('savemaster').dataset.busy='1';$('savemaster').disabled=true;$('savemaster').textContent='Menyimpan…';const {data,error}=await db.rpc('register_garage_customer_vehicle',{p_customer_name:n,p_phone:$('mcphone').value.trim()||null,p_vehicle_name:vh,p_plate_number:$('mvplate').value.trim()||null});if(error)throw error;say('mastermsg','Tersimpan. ID: '+(data?.customer_id||'-'),true);$('mcname').value='';$('mcphone').value='';$('mvname').value='';$('mvplate').value='';await loadMasters();}catch(e){say('mastermsg','Gagal: '+e.message);}finally{$('savemaster').dataset.busy='0';$('savemaster').disabled=false;$('savemaster').textContent='Simpan Pelanggan & Motor';}
 };
 
 let selectedDebt=null,debtTransactions=[];
 async function loadDebts(){
-const {data,error}=await db.from('transactions').select('id,customer_name,vehicle_name,service_date,total_bill,paid,master_vehicle_id').order('service_date',{ascending:false}).limit(1000);
-if(error){$('debrows').innerHTML='<tr><td colspan="6">'+esc(error.message)+'</td></tr>';return;}
-debtTransactions=(data||[]).filter(t=>+t.total_bill>+t.paid);const q=$('debtsearch').value.trim().toLowerCase();
-$('debrows').innerHTML=debtTransactions.filter(t=>[t.customer_name,t.vehicle_name].join(' ').toLowerCase().includes(q)).map(t=>`<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td><span class="badge badge-warn">${money(Math.max(0,+t.total_bill-+t.paid))}</span></td><td><button type="button" class="secondary btn-sm" data-debt="${esc(t.id)}">Pilih</button><button type="button" class="danger btn-sm" data-dd="${esc(t.id)}" data-dl="${esc(t.customer_name+' - '+t.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Tidak ada piutang.</td></tr>';
-$('debrows').querySelectorAll('[data-debt]').forEach(b=>b.onclick=()=>selectDebt(b.dataset.debt));
-$('debrows').querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>deleteDebt(b.dataset.dd,b.dataset.dl));
+  const {data,error}=await db.from('transactions').select('id,customer_name,vehicle_name,service_date,total_bill,paid,master_vehicle_id').order('service_date',{ascending:false}).limit(1000);
+  if(error){$('debrows').innerHTML='<tr><td colspan="6">'+esc(error.message)+'</td></tr>';return;}
+  debtTransactions=(data||[]).filter(t=>+t.total_bill>+t.paid);const q=$('debtsearch').value.trim().toLowerCase();
+  $('debrows').innerHTML=debtTransactions.filter(t=>[t.customer_name,t.vehicle_name].join(' ').toLowerCase().includes(q)).map(t=>`<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b><br><span class="muted small">${esc(t.vehicle_name)}</span></td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td><span class="badge badge-warn">${money(Math.max(0,+t.total_bill-+t.paid))}</span></td><td><button type="button" class="secondary btn-sm" data-debt="${esc(t.id)}">Pilih</button><button type="button" class="danger btn-sm" data-dd="${esc(t.id)}" data-dl="${esc(t.customer_name+' - '+t.vehicle_name)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Tidak ada piutang.</td></tr>';
+  $('debrows').querySelectorAll('[data-debt]').forEach(b=>b.onclick=()=>selectDebt(b.dataset.debt));
+  $('debrows').querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>deleteDebt(b.dataset.dd,b.dataset.dl));
 }
-
 async function deleteDebt(id,label){
-if(!confirm(`Hapus piutang "${label}"?`))return;$('debmsg').classList.add('hidden');
-try{await db.from('payment_records').delete().eq('transaction_id',id);await db.from('transaction_items').delete().eq('transaction_id',id);const {data,error}=await db.from('transactions').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel transactions belum aktif.');if(selectedDebt?.id===id){selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('savepayment').disabled=true;$('payfull').disabled=true;$('payamount').value='0';formatRupiahInput($('payamount'));}say('debmsg',`Piutang "${label}" dihapus.`,true);await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),loadHist(),refresh()]);}catch(e){say('debmsg','Gagal: '+e.message);}
+  if(!confirm(`Hapus piutang "${label}"?`))return;$('debmsg').classList.add('hidden');
+  try{await db.from('payment_records').delete().eq('transaction_id',id);await db.from('transaction_items').delete().eq('transaction_id',id);const {data,error}=await db.from('transactions').delete().eq('id',id).select();if(error)throw error;if(!data?.length)throw new Error('Izin DELETE (RLS) tabel transactions belum aktif.');if(selectedDebt?.id===id){selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('savepayment').disabled=true;$('payfull').disabled=true;$('payamount').value='0';formatRupiahInput($('payamount'));}say('debmsg',`Piutang "${label}" dihapus.`,true);await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),loadHist(),refresh()]);}catch(e){say('debmsg','Gagal: '+e.message);}
 }
-
 function selectDebt(id){selectedDebt=debtTransactions.find(t=>t.id===id)||null;if(!selectedDebt)return;const d=Math.max(0,+selectedDebt.total_bill-+selectedDebt.paid);$('selecteddebt').textContent=selectedDebt.customer_name+' — '+selectedDebt.vehicle_name+' | Sisa: '+money(d);$('savepayment').disabled=false;$('payfull').disabled=false;$('payamount').value='0';formatRupiahInput($('payamount'));$('paymsg').classList.add('hidden');}
 $('debtsearch').oninput=loadDebts;
 $('payfull').onclick=()=>{if(!selectedDebt)return;$('payamount').value=String(Math.max(0,+selectedDebt.total_bill-+selectedDebt.paid));formatRupiahInput($('payamount'));};
-
 $('savepayment').onclick=async()=>{
-if(!selectedDebt||$('savepayment').dataset.busy==='1')return;
-const amt=v('payamount'),due=Math.max(0,+selectedDebt.total_bill-+selectedDebt.paid);if(amt<=0){say('paymsg','Nominal harus > 0.');return;}if(amt>due){say('paymsg','Melebihi sisa '+money(due));return;}
-try{$('savepayment').dataset.busy='1';$('savepayment').disabled=true;$('savepayment').textContent='Menyimpan…';const {data,error}=await db.rpc('record_transaction_payment_v11',{p_transaction_id:selectedDebt.id,p_amount:amt,p_payment_date:$('paydate').value||todayISO(),p_method:$('paymethod').value.trim()||null});if(error)throw error;say('paymsg','Pembayaran dicatat. Sisa: '+money(data?.remaining_due??(due-amt)),true);$('payamount').value='0';$('paymethod').value='';selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('payfull').disabled=true;await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),refresh()]);}catch(e){say('paymsg','Gagal: '+e.message);}finally{$('savepayment').dataset.busy='0';$('savepayment').disabled=!selectedDebt;$('payfull').disabled=!selectedDebt;$('savepayment').textContent='Simpan Pembayaran';formatRupiahInput($('payamount'));}
+  if(!selectedDebt||$('savepayment').dataset.busy==='1')return;
+  const amt=v('payamount'),due=Math.max(0,+selectedDebt.total_bill-+selectedDebt.paid);if(amt<=0){say('paymsg','Nominal harus > 0.');return;}if(amt>due){say('paymsg','Melebihi sisa '+money(due));return;}
+  try{$('savepayment').dataset.busy='1';$('savepayment').disabled=true;$('savepayment').textContent='Menyimpan…';const {data,error}=await db.rpc('record_transaction_payment_v11',{p_transaction_id:selectedDebt.id,p_amount:amt,p_payment_date:$('paydate').value||todayISO(),p_method:$('paymethod').value.trim()||null});if(error)throw error;say('paymsg','Pembayaran dicatat. Sisa: '+money(data?.remaining_due??(due-amt)),true);$('payamount').value='0';$('paymethod').value='';selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('payfull').disabled=true;await Promise.all([loadDebts(),loadPayments(),loadServiceHistory(),refresh()]);}catch(e){say('paymsg','Gagal: '+e.message);}finally{$('savepayment').dataset.busy='0';$('savepayment').disabled=!selectedDebt;$('payfull').disabled=!selectedDebt;$('savepayment').textContent='Simpan Pembayaran';formatRupiahInput($('payamount'));}
 };
 
 async function loadPayments(){
-const {data,error}=await db.from('payment_records').select('id,transaction_id,customer_name,vehicle_name,amount,payment_date,method').order('payment_date',{ascending:false}).limit(500);
-if(error){$('payrows').innerHTML='<tr><td colspan="5">'+esc(error.message)+'</td></tr>';return;}
-$('payrows').innerHTML=(data||[]).map(p=>`<tr><td>${esc(p.payment_date||'-')}</td><td><b>${esc(p.customer_name)}</b><br><span class="muted small">${esc(p.vehicle_name)}</span></td><td><span class="badge badge-ok">${money(p.amount)}</span></td><td>${esc(p.method||'-')}</td><td><code>${esc(String(p.transaction_id||'').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="5">Belum ada pembayaran.</td></tr>';
+  const {data,error}=await db.from('payment_records').select('id,transaction_id,customer_name,vehicle_name,amount,payment_date,method').order('payment_date',{ascending:false}).limit(500);
+  if(error){$('payrows').innerHTML='<tr><td colspan="5">'+esc(error.message)+'</td></tr>';return;}
+  $('payrows').innerHTML=(data||[]).map(p=>`<tr><td>${esc(p.payment_date||'-')}</td><td><b>${esc(p.customer_name)}</b><br><span class="muted small">${esc(p.vehicle_name)}</span></td><td><span class="badge badge-ok">${money(p.amount)}</span></td><td>${esc(p.method||'-')}</td><td><code>${esc(String(p.transaction_id||'').slice(0,8))}</code></td></tr>`).join('')||'<tr><td colspan="5">Belum ada pembayaran.</td></tr>';
 }
-
 async function loadServiceHistory(){
-const {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(1000);
-if(error){$('servicehistoryrows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
-serviceHistData=data||[];renderServiceHistory();
+  const {data,error}=await db.from('transactions').select('*,transaction_items(*)').order('service_date',{ascending:false}).limit(1000);
+  if(error){$('servicehistoryrows').innerHTML='<tr><td colspan="8">'+esc(error.message)+'</td></tr>';return;}
+  serviceHistData=data||[];renderServiceHistory();
 }
-
 function renderServiceHistory(){
-const q=$('servicehistorysearch').value.trim().toLowerCase();
-$('servicehistoryrows').innerHTML=serviceHistData.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
-const s=Math.max(0,+t.total_bill-+t.paid);
-return `<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b></td><td>${esc(t.vehicle_name)}</td><td>${esc(t.service_description||'-')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${s===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s)+'</span>'}</td><td><button type="button" class="secondary btn-sm" data-rpsh="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-edsh="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
-}).join('')||'<tr><td colspan="8">Tidak ada riwayat cocok.</td></tr>';
-$('servicehistoryrows').querySelectorAll('[data-rpsh]').forEach(b=>b.onclick=()=>reprintById(b.dataset.rpsh));
-$('servicehistoryrows').querySelectorAll('[data-edsh]').forEach(b=>b.onclick=()=>startEditById(b.dataset.edsh));
+  const q=$('servicehistorysearch').value.trim().toLowerCase();
+  $('servicehistoryrows').innerHTML=serviceHistData.filter(t=>[t.customer_name,t.vehicle_name,t.service_description].join(' ').toLowerCase().includes(q)).map(t=>{
+    const s=Math.max(0,+t.total_bill-+t.paid);
+    return `<tr><td>${esc(t.service_date||'-')}</td><td><b>${esc(t.customer_name)}</b></td><td>${esc(t.vehicle_name)}</td><td>${esc(t.service_description||'-')}</td><td>${money(t.total_bill)}</td><td>${money(t.paid)}</td><td>${s===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s)+'</span>'}</td><td><button type="button" class="secondary btn-sm" data-rpsh="${esc(t.id)}">🖨️ Nota</button><button type="button" class="btn-sm" data-edsh="${esc(t.id)}">✏️ Ubah</button></td></tr>`;
+  }).join('')||'<tr><td colspan="8">Tidak ada riwayat cocok.</td></tr>';
+  $('servicehistoryrows').querySelectorAll('[data-rpsh]').forEach(b=>b.onclick=()=>reprintById(b.dataset.rpsh));
+  $('servicehistoryrows').querySelectorAll('[data-edsh]').forEach(b=>b.onclick=()=>startEditById(b.dataset.edsh));
 }
 $('servicehistorysearch').oninput=renderServiceHistory;
 
@@ -932,43 +820,43 @@ function getWeekBounds(ds){const d=new Date(ds+'T00:00:00');if(isNaN(d))return n
 const fmtShort=ds=>new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short'}).format(new Date(ds+'T00:00:00'));
 const fmtMonth=ym=>{const [y,m]=ym.split('-');return new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date(+y,+m-1,1));};
 const sumRows=arr=>arr.reduce((a,r)=>{const b=+r.total_bill||0,p=+r.paid||0;a.bill+=b;a.paid+=p;a.due+=Math.max(0,b-p);a.profit+=b-(+r.parts_cost||0)-(+r.other_cost||0);a.count++;return a;},{bill:0,paid:0,due:0,profit:0,count:0});
-
 function renderReport(){
-const mf=$('reportMonth').value,fl=mf?dashTx.filter(t=>String(t.service_date||'').startsWith(mf)):dashTx,g=new Map();
-fl.forEach(t=>{const ds=String(t.service_date||'').slice(0,10);if(ds.length<10)return;let k,l;if(reportMode==='weekly'){const wb=getWeekBounds(ds);if(!wb)return;k=wb.start;l=`${fmtShort(wb.start)} – ${fmtShort(wb.end)} ${wb.end.slice(0,4)}`;}else{k=ds.slice(0,7);l=fmtMonth(k);}if(!g.has(k))g.set(k,{k,l,rows:[]});g.get(k).rows.push(t);});
-$('reportRows').innerHTML=[...g.values()].sort((a,b)=>b.k.localeCompare(a.k)).map(x=>{const s=sumRows(x.rows);return `<tr><td><b>${esc(x.l)}</b></td><td>${s.count}</td><td>${money(s.bill)}</td><td>${money(s.paid)}</td><td>${s.due===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s.due)+'</span>'}</td><td><b>${money(s.profit)}</b></td></tr>`;}).join('')||'<tr><td colspan="6">Belum ada data pada periode ini.</td></tr>';
+  const mf=$('reportMonth').value,fl=mf?dashTx.filter(t=>String(t.service_date||'').startsWith(mf)):dashTx,g=new Map();
+  fl.forEach(t=>{const ds=String(t.service_date||'').slice(0,10);if(ds.length<10)return;let k,l;if(reportMode==='weekly'){const wb=getWeekBounds(ds);if(!wb)return;k=wb.start;l=`${fmtShort(wb.start)} – ${fmtShort(wb.end)} ${wb.end.slice(0,4)}`;}else{k=ds.slice(0,7);l=fmtMonth(k);}if(!g.has(k))g.set(k,{k,l,rows:[]});g.get(k).rows.push(t);});
+  $('reportRows').innerHTML=[...g.values()].sort((a,b)=>b.k.localeCompare(a.k)).map(x=>{const s=sumRows(x.rows);return`<tr><td><b>${esc(x.l)}</b></td><td>${s.count}</td><td>${money(s.bill)}</td><td>${money(s.paid)}</td><td>${s.due===0?'<span class="badge badge-ok">Lunas</span>':'<span class="badge badge-warn">'+money(s.due)+'</span>'}</td><td><b>${money(s.profit)}</b></td></tr>`;}).join('')||'<tr><td colspan="6">Belum ada data pada periode ini.</td></tr>';
 }
 $('btnWeekly').onclick=()=>{reportMode='weekly';$('btnWeekly').classList.add('active');$('btnMonthly').classList.remove('active');renderReport();};
 $('btnMonthly').onclick=()=>{reportMode='monthly';$('btnMonthly').classList.add('active');$('btnWeekly').classList.remove('active');renderReport();};
 $('reportMonth').oninput=renderReport;$('clearReportMonth').onclick=()=>{$('reportMonth').value='';renderReport();};
 
 async function runReset(incM){
-const lb=incM?'SEMUA DATA':'TRANSAKSI, PIUTANG & PEMBELIAN';
-if(prompt(`PERINGATAN: Hapus permanen ${lb}.\nKetik RESET untuk lanjut:`)!=='RESET'){say('resetmsg','Reset dibatalkan.');return;}
-$('resetmsg').classList.add('hidden');
-try{
-const wipe=async t=>{const {error}=await db.from(t).delete().not('id','is',null);if(error)throw new Error(t+': '+error.message);};
-await wipe('payment_records');await wipe('transaction_items');await wipe('transactions');await wipe('purchase_records');
-if(incM){await wipe('spareparts');await wipe('garage_vehicles');await wipe('garage_customers');}
-selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('savepayment').disabled=true;$('payfull').disabled=true;
-say('resetmsg',`Berhasil reset ${lb}!`,true);
-await Promise.all([refresh(),loadHist(),loadStock(),loadPurchases(),loadMasters(),loadDebts(),loadPayments(),loadServiceHistory()]);
-}catch(e){say('resetmsg','Reset gagal: '+e.message);}
+  const lb=incM?'SEMUA DATA':'TRANSAKSI, PIUTANG & PEMBELIAN';
+  if(prompt(`PERINGATAN: Hapus permanen ${lb}.\nKetik RESET untuk lanjut:`)!=='RESET'){say('resetmsg','Reset dibatalkan.');return;}
+  $('resetmsg').classList.add('hidden');
+  try{
+    const wipe=async t=>{const {error}=await db.from(t).delete().not('id','is',null);if(error)throw new Error(t+': '+error.message);};
+    await wipe('payment_records');await wipe('transaction_items');await wipe('transactions');await wipe('purchase_records');
+    if(incM){await wipe('spareparts');await wipe('garage_vehicles');await wipe('garage_customers');}
+    selectedDebt=null;$('selecteddebt').textContent='Pilih transaksi di atas.';$('savepayment').disabled=true;$('payfull').disabled=true;
+    say('resetmsg',`Berhasil reset ${lb}!`,true);
+    await Promise.all([refresh(),loadHist(),loadStock(),loadPurchases(),loadMasters(),loadDebts(),loadPayments(),loadServiceHistory()]);
+  }catch(e){say('resetmsg','Reset gagal: '+e.message);}
 }
 $('resetTxBtn').onclick=()=>runReset(false);$('resetAllBtn').onclick=()=>runReset(true);
 
 async function refresh(){
-let {data,error}=await db.from('transactions').select('id,service_date,total_bill,paid,parts_cost,other_cost');
-if(error)return;dashTx=data||[];const all=sumRows(dashTx);
-$('billSum').textContent=money(all.bill);$('paidSum').textContent=money(all.paid);$('dueSum').textContent=money(all.due);$('profitSum').textContent=money(all.profit);$('countSum').textContent=all.count;
-const td=todayISO(),wb=getWeekBounds(td),cm=td.slice(0,7);
-const w=sumRows(dashTx.filter(t=>t.service_date>=wb.start&&t.service_date<=wb.end)),m=sumRows(dashTx.filter(t=>String(t.service_date||'').startsWith(cm)));
-$('weekCount').textContent=w.count+' servis';$('weekPaid').textContent=money(w.paid);$('weekBill').textContent=money(w.bill);$('weekProfit').textContent=money(w.profit);
-$('monthCount').textContent=m.count+' servis';$('monthPaid').textContent=money(m.paid);$('monthBill').textContent=money(m.bill);$('monthProfit').textContent=money(m.profit);
-renderReport();
+  let {data,error}=await db.from('transactions').select('id,service_date,total_bill,paid,parts_cost,other_cost');
+  if(error)return;dashTx=data||[];const all=sumRows(dashTx);
+  $('billSum').textContent=money(all.bill);$('paidSum').textContent=money(all.paid);$('dueSum').textContent=money(all.due);$('profitSum').textContent=money(all.profit);$('countSum').textContent=all.count;
+  const td=todayISO(),wb=getWeekBounds(td),cm=td.slice(0,7);
+  const w=sumRows(dashTx.filter(t=>t.service_date>=wb.start&&t.service_date<=wb.end)),m=sumRows(dashTx.filter(t=>String(t.service_date||'').startsWith(cm)));
+  $('weekCount').textContent=w.count+' servis';$('weekPaid').textContent=money(w.paid);$('weekBill').textContent=money(w.bill);$('weekProfit').textContent=money(w.profit);
+  $('monthCount').textContent=m.count+' servis';$('monthPaid').textContent=money(m.paid);$('monthBill').textContent=money(m.bill);$('monthProfit').textContent=money(m.profit);
+  renderReport();
 }
 
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});  
-</script>  
-</body>  
+(async()=>{let {data}=await db.auth.getSession();if(data.session)signed(data.session.user);else loggedout();})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
 </html>

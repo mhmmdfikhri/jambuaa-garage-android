@@ -52,6 +52,12 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Generate JAMBUAA Android and PWA icons
+        run: |
+          npx capacitor-assets generate --android --pwa
+          test -d android/app/src/main/res
+          echo "Ikon Android dan PWA berhasil dibuat."
+
       - name: Sync Capacitor
         run: |
           npx cap sync android

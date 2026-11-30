@@ -14,12 +14,12 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,20 +28,48 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Add Android platform
+      - name: Check project files
         run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
+          test -f package.json
+          test -f native-bridge.js
+          test -f www/index.html
+          echo "File proyek ditemukan."
+
+      - name: Bundle native Android bridge
+        run: |
+          npx esbuild native-bridge.js \
+            --bundle \
+            --format=iife \
+            --platform=browser \
+            --outfile=www/native-bridge.js
+
+          test -s www/native-bridge.js
+          grep -q 'native-bridge.js' www/index.html
+
+          echo "Bridge berhasil dibuat."
+          ls -lh www/native-bridge.js
+
+      - name: Add Android platform
+        run: npx cap add android
 
       - name: Sync Capacitor
-        run: npx cap sync android
+        run: |
+          npx cap sync android
+
+          test -s android/app/src/main/assets/public/native-bridge.js
+
+          echo "Bridge berhasil masuk ke Android APK."
 
       - name: Build APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+
+      - name: Verify APK
+        run: |
+          test -s android/app/build/outputs/apk/debug/app-debug.apk
+          echo "APK berhasil dibuat."
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

@@ -498,7 +498,7 @@ function makePng(d){
   return new Promise((res,rej)=>{
     try{
       const sz=$('printSize').value,W=sz==='58mm'?384:(sz==='80mm'?576:760),pad=sz==='58mm'?18:(sz==='80mm'?26:40),fs=sz==='58mm'?17:22,lh=Math.round(fs*1.45);
-      const c=document.createElement('canvas');c.width=W;c.height=3000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,3000);
+      const c=document.createElement('canvas');c.width=W;c.height=12000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,12000);
       const F=(s,b=false)=>`${b?'bold ':''}${s}px "Segoe UI",Roboto,Arial,sans-serif`;let y=pad+10;
       const ctr=(t,s,col,b=false)=>{x.font=F(s,b);x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,y);y+=Math.round(s*1.35);};
       const hr=()=>{y+=6;x.strokeStyle='#ccc';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();y+=16;};
@@ -522,7 +522,7 @@ function makePng(d){
       y+=4;const bh=lh+16;x.fillStyle='#f4e4b8';x.fillRect(pad,y-fs,W-pad*2,bh);x.font=F(fs+1,true);x.fillStyle='#111';
       x.textAlign='left';x.fillText(due===0?'Status Pembayaran':'Sisa pembayaran',pad+12,y+6);x.textAlign='right';x.fillText(due===0?'LUNAS':money(due),W-pad-12,y+6);
       y+=bh+14;ctr('Terima kasih telah mempercayakan',Math.max(13,fs-2),'#333');ctr('servis motor Anda.',Math.max(13,fs-2),'#333');ctr('JAMBUAA GARAGE',fs,'#111',true);
-      const fh=Math.min(3000,y+pad),o=document.createElement('canvas');o.width=W;o.height=fh;o.getContext('2d').drawImage(c,0,0,W,fh,0,0,W,fh);
+      const fh=Math.max(1,Math.min(12000,Math.ceil(y+pad))),o=document.createElement('canvas');o.width=W;o.height=fh;o.getContext('2d').drawImage(c,0,0,W,fh,0,0,W,fh);
       o.toBlob(b=>b?res(b):rej(new Error('Gagal membuat PNG.')),'image/png');
     }catch(e){rej(e);}
   });
@@ -545,14 +545,48 @@ $('modalSharePngBtn').onclick=async()=>{
     else{$('modalPngBtn').click();}
   }catch(e){if(e.name!=='AbortError')say('receiptMsg','Gagal: '+e.message);}finally{$('modalSharePngBtn').disabled=false;}
 };
-$('modalPrintBtn').onclick=()=>{applyPaperClass();window.print();};
-$('modalPopupPrintBtn').onclick=()=>{
-  const s=$('printSize').value,mw=s==='58mm'?'52mm':(s==='80mm'?'74mm':'580px');
-  const w=window.open('','_blank','width=720,height=840');
-  if(!w){say('receiptMsg','Pop-up diblokir. Gunakan "Cetak Langsung" atau "Simpan PNG".');return;}
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Nota JAMBUAA GARAGE</title><style>@page{margin:6mm}body{font-family:Arial,sans-serif;color:#111;margin:0;padding:12px}.r{max-width:${mw};margin:0 auto}.brand{color:${s==='a4'?'#9a7020':'#111'};font-size:${s==='58mm'?'17px':'22px'};font-weight:bold;text-align:center}.amount{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:${s==='58mm'?'12px':'14px'}}.balance{background:#f4e4b8;padding:9px 11px;font-weight:bold;border-radius:8px;margin-top:8px}h3{border-bottom:1px solid #ccc;padding-bottom:6px}hr{border:0;border-top:1px solid #ccc}</style></head><body><div class="r">${$('receipt').innerHTML}</div><script>onload=()=>setTimeout(()=>print(),180)<\/script></body></html>`);
-  w.document.close();
-};
+function printReceiptInFrame(){
+  if(!lastReceiptData){say('receiptMsg','Data nota tidak ditemukan.');return;}
+  const s=$('printSize').value;
+  const width=s==='58mm'?'52mm':(s==='80mm'?'74mm':'100%');
+  const page=s==='58mm'?'58mm auto':(s==='80mm'?'80mm auto':'A4');
+  const frame=document.createElement('iframe');
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(frame);
+  const doc=frame.contentWindow.document;
+  doc.open();
+  doc.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nota JAMBUAA GARAGE</title><style>
+  @page{size:${page};margin:${s==='a4'?'8mm':'2mm'}}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,Roboto,sans-serif}
+  body{padding:${s==='a4'?'0':'1mm'}}
+  .r{width:${width};max-width:${width};margin:0 auto;padding:${s==='58mm'?'1mm':(s==='80mm'?'1.5mm':'5mm')};overflow-wrap:anywhere;word-break:normal}
+  .brand{font-size:${s==='58mm'?'15px':(s==='80mm'?'18px':'22px')};font-weight:700;letter-spacing:1px;text-align:center;color:${s==='a4'?'#9a7020':'#111'}}
+  .amount{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:${s==='58mm'?'3px 0':'4px 0'};font-size:${s==='58mm'?'10px':(s==='80mm'?'11px':'13px')};line-height:1.35;break-inside:avoid}
+  .amount span{flex:1;min-width:0;overflow-wrap:anywhere}.amount b{max-width:55%;text-align:right;overflow-wrap:anywhere}
+  h3{font-size:${s==='58mm'?'11px':'13px'};border-bottom:1px solid #ccc;padding-bottom:5px;margin:10px 0 6px}
+  hr{border:0;border-top:1px solid #ccc}.balance{background:#f4e4b8;padding:7px;font-weight:bold;border-radius:4px;margin-top:7px}
+  p{font-size:inherit} @media print{body{margin:0}.r{break-inside:auto}}
+  </style></head><body><main class="r">${$('receipt').innerHTML}</main></body></html>`);
+  doc.close();
+  let didPrint=false;
+  const doPrint=()=>{
+    if(didPrint||!document.body.contains(frame))return;didPrint=true;
+    try{
+      frame.contentWindow.focus();
+      if(typeof frame.contentWindow.print!=='function')throw new Error('Fitur cetak tidak didukung oleh aplikasi ini.');
+      frame.contentWindow.print();
+      setTimeout(()=>frame.remove(),1500);
+    }catch(e){frame.remove();say('receiptMsg','Cetak langsung tidak didukung di aplikasi ini. Gunakan Simpan PNG, lalu cetak dari Galeri.');}
+  };
+  frame.onload=()=>setTimeout(doPrint,350);
+  // Beberapa WebView tidak memicu onload untuk dokumen iframe hasil document.write.
+  setTimeout(()=>{if(document.body.contains(frame))doPrint();},900);
+}
+$('modalPrintBtn').onclick=printReceiptInFrame;
+$('modalPopupPrintBtn').onclick=printReceiptInFrame;
 $('modalCloseBtn').onclick=closeReceiptModal;
 $('receiptModal').onclick=e=>{if(e.target===$('receiptModal'))closeReceiptModal();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('receiptModal').classList.contains('hidden'))closeReceiptModal();});

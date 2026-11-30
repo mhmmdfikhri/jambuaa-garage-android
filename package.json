@@ -2,7 +2,7 @@
   "name": "jambuaa-garage-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Android wrapper for JAMBUAA GARAGE V11",
+  "description": "JAMBUAA GARAGE V12 - Android wrapper with updated app icon",
   "scripts": {
     "android:add": "npx cap add android",
     "android:sync": "npx cap sync android"
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "@capacitor/assets": "^3.0.5"
   }
 }

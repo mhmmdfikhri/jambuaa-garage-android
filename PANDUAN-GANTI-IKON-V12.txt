@@ -1,0 +1,20 @@
+JAMBUAA GARAGE V12 - IKON BARU
+
+Perubahan:
+- logi.png diganti dengan logo JAMBUAA GARAGE baru.
+- resources/icon.png menjadi sumber ikon launcher Android.
+- GitHub Actions menjalankan capacitor-assets untuk membuat ikon Android dan PWA.
+- Manifest PWA memakai ikon 192x192 dan 512x512.
+- Cache service worker dinaikkan ke v14.
+
+Cara:
+1. Ekstrak ZIP ini.
+2. Unggah seluruh isi folder jambuaa-garage-android-main ke repository GitHub, timpa file lama.
+3. Pastikan folder resources ikut terunggah.
+4. Commit ke branch main.
+5. Buka Actions dan tunggu workflow selesai.
+6. Unduh artifact JAMBUAA-GARAGE-APK dari build terbaru.
+7. Hapus/uninstall aplikasi lama, lalu instal APK baru. Ini membantu Android memuat ikon launcher yang baru.
+
+Catatan:
+Fitur aplikasi dan bridge cetak tidak sengaja diubah. Ikon launcher baru dibuat saat proses build Android.

@@ -503,33 +503,144 @@ function closeReceiptModal(){$('receiptModal').classList.add('hidden');}
 function makePng(d){
   return new Promise((res,rej)=>{
     try{
-      const sz=$('printSize').value,W=sz==='58mm'?384:(sz==='80mm'?576:760),pad=sz==='58mm'?18:(sz==='80mm'?26:40),fs=sz==='58mm'?17:22,lh=Math.round(fs*1.45);
-      const c=document.createElement('canvas');c.width=W;c.height=3000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,3000);
-      const F=(s,b=false)=>`${b?'bold ':''}${s}px "Segoe UI",Roboto,Arial,sans-serif`;let y=pad+10;
-      const ctr=(t,s,col,b=false)=>{x.font=F(s,b);x.fillStyle=col;x.textAlign='center';x.fillText(t,W/2,y);y+=Math.round(s*1.35);};
-      const hr=()=>{y+=6;x.strokeStyle='#ccc';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();y+=16;};
-      const kv=(l,r,b=true)=>{
-        x.font=F(fs,b);const rw=x.measureText(r).width,mw=Math.max(90,W-pad*2-rw-14);x.font=F(fs);
-        const ws=String(l||'-').split(/\s+/),lns=[];let cur=ws[0]||'';
-        for(let i=1;i<ws.length;i++){const t=cur+' '+ws[i];if(x.measureText(t).width<=mw)cur=t;else{lns.push(cur);cur=ws[i];}}lns.push(cur);
-        lns.forEach((ln,i)=>{x.fillStyle='#222';x.textAlign='left';x.font=F(fs);x.fillText(ln,pad,y);if(i===0){x.font=F(fs,b);x.fillStyle='#111';x.textAlign='right';x.fillText(r,W-pad,y);}y+=lh;});
+      const sz=$('printSize').value;
+      const cfg=sz==='58mm'
+        ? {W:440,pad:22,fs:16,line:25,gap:10}
+        : sz==='80mm'
+          ? {W:640,pad:30,fs:19,line:29,gap:12}
+          : {W:1000,pad:56,fs:25,line:37,gap:16};
+      const {W,pad,fs,line,gap}=cfg;
+      const c=document.createElement('canvas');
+      c.width=W;c.height=12000;
+      const x=c.getContext('2d');
+      if(!x)throw new Error('Canvas tidak tersedia.');
+      x.fillStyle='#fff';x.fillRect(0,0,W,c.height);
+      x.textBaseline='top';
+      let y=pad;
+      const font=(size,bold=false)=>`${bold?'700':'400'} ${size}px "Segoe UI",Roboto,Arial,sans-serif`;
+      const wrap=(value,maxW,size,bold=false)=>{
+        x.font=font(size,bold);
+        const words=String(value??'-').trim().split(/\s+/).filter(Boolean);
+        const lines=[];let current='';
+        for(const word of words){
+          const candidate=current?current+' '+word:word;
+          if(x.measureText(candidate).width<=maxW){current=candidate;continue;}
+          if(current)lines.push(current);
+          if(x.measureText(word).width<=maxW){current=word;continue;}
+          let piece='';
+          for(const ch of word){
+            if(piece && x.measureText(piece+ch).width>maxW){lines.push(piece);piece=ch;}
+            else piece+=ch;
+          }
+          current=piece;
+        }
+        if(current)lines.push(current);
+        return lines.length?lines:['-'];
       };
-      ctr('JAMBUAA GARAGE',Math.round(fs*1.45),sz==='a4'?'#9a7020':'#111',true);ctr('NOTA SERVIS',fs,'#111',true);hr();
-      if(d.id)kv('No. Nota',String(d.id).slice(0,8).toUpperCase());kv('Pelanggan',d.customer_name||'-');
-      if(String(d.phone||'').trim())kv('Nomor HP',String(d.phone).trim());
-      kv('Motor',[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-');kv('Tanggal',d.service_date||'-');
-      if(String(d.service_description||'').trim())kv('Pekerjaan',String(d.service_description).trim());
-      if(String(d.notes||'').trim())kv('Catatan',String(d.notes).trim());
-      y+=6;x.font=F(fs+2,true);x.fillStyle='#111';x.textAlign='left';x.fillText('Rincian Sparepart & Biaya',pad,y);y+=8;hr();
-      const parts=(d.parts||[]).filter(p=>p.name),sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0)),hasP=parts.some(p=>p.selling>0);
-      if(parts.length){parts.forEach((p,i)=>kv(`${i+1}. ${p.name} (${p.qty} pcs)`,hasP?money(p.qty*p.selling):'-'));if(!hasP&&sub>0)kv('Total sparepart',money(sub));}else kv('Sparepart','-');
-      if(Number(d.labor_cost||0)>0)kv('Biaya jasa servis',money(d.labor_cost));if(Number(d.other_cost||0)>0)kv('Biaya lain-lain',money(d.other_cost));hr();
-      const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);kv('Total tagihan',money(bill));kv('DP / Dibayar',money(dp));
-      y+=4;const bh=lh+16;x.fillStyle='#f4e4b8';x.fillRect(pad,y-fs,W-pad*2,bh);x.font=F(fs+1,true);x.fillStyle='#111';
-      x.textAlign='left';x.fillText(due===0?'Status Pembayaran':'Sisa pembayaran',pad+12,y+6);x.textAlign='right';x.fillText(due===0?'LUNAS':money(due),W-pad-12,y+6);
-      y+=bh+14;ctr('Terima kasih telah mempercayakan',Math.max(13,fs-2),'#333');ctr('servis motor Anda.',Math.max(13,fs-2),'#333');ctr('JAMBUAA GARAGE',fs,'#111',true);
-      const fh=Math.min(3000,y+pad),o=document.createElement('canvas');o.width=W;o.height=fh;o.getContext('2d').drawImage(c,0,0,W,fh,0,0,W,fh);
-      o.toBlob(b=>b?res(b):rej(new Error('Gagal membuat PNG.')),'image/png');
+      const rule=(space=gap)=>{
+        y+=Math.round(space*.35);
+        x.strokeStyle='#d7d7d7';x.lineWidth=1.5;
+        x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();
+        y+=space;
+      };
+      const center=(text,size,bold=false,color='#171717')=>{
+        x.font=font(size,bold);x.fillStyle=color;x.textAlign='center';
+        const lines=wrap(text,W-pad*2,size,bold);
+        lines.forEach(t=>{x.fillText(t,W/2,y);y+=Math.round(size*1.35);});
+      };
+      const meta=(label,value)=>{
+        const val=String(value??'-').trim()||'-';
+        const valueSize=fs;
+        x.font=font(valueSize,true);
+        const valueW=Math.min(W*.58,x.measureText(val).width);
+        const leftW=Math.max(W*.30,W-pad*2-valueW-28);
+        const left=wrap(label,leftW,fs,false);
+        const right=wrap(val,W-pad*2-leftW-28,fs,true);
+        const rows=Math.max(left.length,right.length);
+        for(let i=0;i<rows;i++){
+          x.font=font(fs,false);x.fillStyle='#333';x.textAlign='left';
+          if(left[i])x.fillText(left[i],pad,y);
+          x.font=font(fs,true);x.fillStyle='#111';x.textAlign='right';
+          if(right[i])x.fillText(right[i],W-pad,y);
+          y+=line;
+        }
+      };
+      const paragraph=(label,value)=>{
+        const val=String(value??'').trim();if(!val)return;
+        x.font=font(fs,true);x.fillStyle='#222';x.textAlign='left';
+        x.fillText(label,pad,y);y+=line;
+        const lines=wrap(val,W-pad*2,fs,false);
+        x.font=font(fs,false);x.fillStyle='#222';
+        lines.forEach(t=>{x.fillText(t,pad,y);y+=line;});
+        y+=Math.round(gap*.45);
+      };
+      const item=(index,name,amount)=>{
+        const amountText=String(amount??'-');
+        x.font=font(fs,true);
+        const amountW=Math.min(W*.42,x.measureText(amountText).width);
+        const nameW=Math.max(W*.48,W-pad*2-amountW-24);
+        const lines=wrap(`${index}. ${name}`,nameW,fs,false);
+        lines.forEach((t,i)=>{
+          x.font=font(fs,false);x.fillStyle='#222';x.textAlign='left';x.fillText(t,pad,y);
+          if(i===0){
+            x.font=font(fs,true);x.fillStyle='#111';x.textAlign='right';
+            x.fillText(amountText,W-pad,y);
+          }
+          y+=line;
+        });
+        y+=Math.round(gap*.18);
+      };
+
+      center('JAMBUAA GARAGE',Math.round(fs*1.55),true,sz==='a4'?'#9a7020':'#171717');
+      center('NOTA SERVIS',fs,true);
+      y+=Math.round(gap*.35);rule(gap);
+
+      if(d.id)meta('No. Nota',String(d.id).slice(0,8).toUpperCase());
+      meta('Pelanggan',d.customer_name||'-');
+      if(String(d.phone||'').trim())meta('Nomor HP',String(d.phone).trim());
+      meta('Motor',[d.vehicle_name,d.plate_number].filter(Boolean).join(' • ')||'-');
+      meta('Tanggal',d.service_date||'-');
+      if(String(d.service_description||'').trim())paragraph('Pekerjaan',d.service_description);
+      if(String(d.notes||'').trim())paragraph('Catatan',d.notes);
+
+      y+=Math.round(gap*.25);
+      x.font=font(fs+2,true);x.fillStyle='#111';x.textAlign='left';
+      x.fillText('Rincian Sparepart & Biaya',pad,y);y+=Math.round(line*1.1);
+      rule(gap*.8);
+
+      const parts=(d.parts||[]).filter(p=>p.name);
+      const sub=Math.max(0,Number(d.total_bill||0)-Number(d.labor_cost||0)-Number(d.other_cost||0));
+      const hasP=parts.some(p=>Number(p.selling)>0);
+      if(parts.length){
+        parts.forEach((p,i)=>item(i+1,`${p.name} (${p.qty} pcs)`,hasP?money(Number(p.qty)*Number(p.selling)):'-'));
+        if(!hasP&&sub>0)meta('Total sparepart',money(sub));
+      }else meta('Sparepart','-');
+      if(Number(d.labor_cost||0)>0)meta('Biaya jasa servis',money(d.labor_cost));
+      if(Number(d.other_cost||0)>0)meta('Biaya lain-lain',money(d.other_cost));
+
+      y+=Math.round(gap*.25);rule(gap*.8);
+      const bill=Number(d.total_bill||0),dp=Number(d.paid||0),due=Math.max(0,bill-dp);
+      meta('Total tagihan',money(bill));
+      meta('DP / Dibayar',money(dp));
+
+      y+=Math.round(gap*.3);
+      const statusLabel=due===0?'Status Pembayaran':'Sisa pembayaran';
+      const statusValue=due===0?'LUNAS':money(due);
+      const boxH=line+gap;
+      x.fillStyle='#f4e4b8';x.fillRect(pad,y,W-pad*2,boxH);
+      x.font=font(fs,true);x.fillStyle='#171717';x.textAlign='left';x.fillText(statusLabel,pad+12,y+Math.round(gap*.45));
+      x.textAlign='right';x.fillText(statusValue,W-pad-12,y+Math.round(gap*.45));
+      y+=boxH+gap;
+
+      center('Terima kasih telah mempercayakan',Math.max(13,fs-3),false,'#444');
+      center('servis motor Anda.',Math.max(13,fs-3),false,'#444');
+      center('JAMBUAA GARAGE',fs,true,'#171717');
+
+      const height=Math.max(1,Math.ceil(y+pad));
+      const output=document.createElement('canvas');
+      output.width=W;output.height=height;
+      output.getContext('2d').drawImage(c,0,0,W,height,0,0,W,height);
+      output.toBlob(blob=>blob?res(blob):rej(new Error('Gagal membuat PNG.')),'image/png');
     }catch(e){rej(e);}
   });
 }

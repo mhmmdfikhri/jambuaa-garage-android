@@ -1,0 +1,15 @@
+JAMBUAA GARAGE - Perapian hasil nota PNG
+
+Perbaikan:
+- Catatan dan pekerjaan kini dibuat sebagai paragraf terpisah dan otomatis membungkus baris.
+- Nama sparepart panjang membungkus baris, sementara nominal tetap rata kanan.
+- Ukuran PNG A4 diperbesar agar teks lebih mudah dibaca.
+- Margin, jarak antarbagian, garis pemisah, dan blok status pembayaran dirapikan.
+- Cache service worker dinaikkan agar aplikasi memuat kode terbaru.
+
+Pemasangan:
+1. Ekstrak ZIP.
+2. Unggah seluruh isi folder jambuaa-garage-android-main ke repository GitHub, timpa file lama.
+3. Commit ke branch main.
+4. Tunggu GitHub Actions selesai dan unduh artifact APK terbaru.
+5. Instal APK baru; bila perlu hapus cache aplikasi atau uninstall versi lama terlebih dahulu.

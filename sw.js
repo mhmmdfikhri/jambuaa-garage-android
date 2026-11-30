@@ -1,5 +1,5 @@
 const CACHE_NAME='jambuaa-garage-v11';
-const APP_FILES=['./','./index.html','./manifest.json'];
+const APP_FILES=['./','./index.html','./manifest.json','./native-bridge.js'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)));
  self.skipWaiting();

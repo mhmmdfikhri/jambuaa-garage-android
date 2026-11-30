@@ -43,3 +43,15 @@ PENTING:
 Jika build gagal:
 - Buka run Actions yang merah, lihat bagian log yang gagal.
 - Jangan bagikan token atau rahasia GitHub saat meminta bantuan.
+
+
+PEMBARUAN CETAK & NOTA ANDROID
+------------------------------
+Build ini menambahkan plugin Capacitor untuk:
+- Membuka dialog cetak Android (PrintManager).
+- Menyimpan PNG nota ke Dokumen/JAMBUAA GARAGE di ruang penyimpanan aplikasi.
+- Membagikan file PNG melalui menu berbagi Android (termasuk WhatsApp).
+
+Setelah perubahan diunggah ke repository, jalankan workflow GitHub Actions
+kembali dan pasang APK hasil build terbaru. Fitur printer tetap bergantung
+pada layanan cetak Android/printer yang terpasang di perangkat.

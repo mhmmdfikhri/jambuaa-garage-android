@@ -1,4 +1,5 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
+const JGGallery = registerPlugin('JGGallery');
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Printer } from '@capgo/capacitor-printer';
@@ -12,6 +13,7 @@ window.JGNative = {
   Filesystem: null,
   Directory: null,
   Printer: null,
+  Gallery: JGGallery,
   bridgeError: null
 };
 

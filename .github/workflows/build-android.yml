@@ -52,6 +52,9 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Install direct-to-gallery Android plugin
+        run: python3 scripts/patch-android.py
+
       - name: Generate JAMBUAA Android and PWA icons
         run: |
           npx capacitor-assets generate --android --pwa

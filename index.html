@@ -655,13 +655,29 @@ function blobToBase64(blob){
   });
 }
 async function saveReceiptPng(blob){
-  if(window.JGNative?.isNative && window.JGNative.Filesystem){
+  // Android scoped storage tidak mengizinkan penulisan langsung ke
+  // /storage/emulated/0/Documents. Simpan sementara di Cache aplikasi,
+  // lalu buka pemilih berbagi Android agar pengguna dapat memilih Files,
+  // Drive, WhatsApp, atau tujuan penyimpanan lain.
+  if(window.JGNative?.isNative){
     const fs=window.JGNative.Filesystem,dir=window.JGNative.Directory;
-    const folder='JAMBUAA GARAGE';
-    try{await fs.mkdir({path:folder,directory:dir.Documents,recursive:true});}catch(e){}
-    const path=`${folder}/${pngName(lastReceiptData)}`;
-    const saved=await fs.writeFile({path,data:await blobToBase64(blob),directory:dir.Documents,recursive:true});
-    return {native:true,path,uri:saved.uri|| (await fs.getUri({path,directory:dir.Documents})).uri};
+    const share=window.JGNative.Share;
+    if(!fs || !dir || !share) throw new Error('Fitur penyimpanan Android belum termuat. Build ulang APK terbaru.');
+    const name=pngName(lastReceiptData);
+    const saved=await fs.writeFile({
+      path:name,
+      data:await blobToBase64(blob),
+      directory:dir.Cache,
+      recursive:true
+    });
+    const uri=saved.uri || (await fs.getUri({path:name,directory:dir.Cache})).uri;
+    await share.share({
+      title:'Simpan nota JAMBUAA GARAGE',
+      text:'Pilih Files atau aplikasi tujuan untuk menyimpan nota PNG.',
+      files:[uri],
+      dialogTitle:'Simpan nota PNG'
+    });
+    return {native:true,shared:true};
   }
   const u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u;a.download=pngName(lastReceiptData);a.style.display='none';
@@ -675,7 +691,7 @@ $('modalPngBtn').onclick=async()=>{
   try{
     const blob=await makePng(lastReceiptData);
     const result=await saveReceiptPng(blob);
-    say('receiptMsg',result.native?'Nota PNG tersimpan di Dokumen/JAMBUAA GARAGE.': 'Perintah unduh PNG sudah dikirim ke Android. Jika tidak muncul, gunakan Bagikan PNG untuk menyimpan melalui aplikasi lain.',true);
+    say('receiptMsg',result.native?'Pilih Files pada menu Android, lalu simpan nota PNG ke folder yang diinginkan.':'Perintah unduh PNG sudah dikirim ke Android. Jika tidak muncul, gunakan Bagikan PNG untuk menyimpan melalui aplikasi lain.',true);
   }catch(e){say('receiptMsg','Gagal menyimpan PNG: '+(e.message||e));}
   finally{btn.disabled=false;}
 };

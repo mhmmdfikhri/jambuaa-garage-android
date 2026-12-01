@@ -383,7 +383,7 @@ button:disabled{opacity:.52;cursor:not-allowed}
     <p style="text-align:center;margin-top:20px;font-size:13px">Terima kasih telah mempercayakan servis motor Anda.<br><b>JAMBUAA GARAGE</b></p>
   </div>
 </div>
-<script src="./native-bridge.js?v=20261130-2"></script>
+<script src="./native-bridge.js?v=20261201-gallery1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=supabase.createClient("https://eznxaqdvdgtibhsgphkf.supabase.co","sb_publishable_bHdN9V8FtIyIp2Z_hKJnMA_rTYyQN14");
@@ -511,7 +511,7 @@ function makePng(d){
           : {W:1000,pad:56,fs:25,line:37,gap:16};
       const {W,pad,fs,line,gap}=cfg;
       const c=document.createElement('canvas');
-      c.width=W;c.height=12000;
+      c.width=W;c.height=7000;
       const x=c.getContext('2d');
       if(!x)throw new Error('Canvas tidak tersedia.');
       x.fillStyle='#fff';x.fillRect(0,0,W,c.height);
@@ -655,29 +655,13 @@ function blobToBase64(blob){
   });
 }
 async function saveReceiptPng(blob){
-  // Android scoped storage tidak mengizinkan penulisan langsung ke
-  // /storage/emulated/0/Documents. Simpan sementara di Cache aplikasi,
-  // lalu buka pemilih berbagi Android agar pengguna dapat memilih Files,
-  // Drive, WhatsApp, atau tujuan penyimpanan lain.
+  // APK Android: simpan langsung melalui MediaStore ke Galeri/Pictures/JAMBUAA GARAGE.
   if(window.JGNative?.isNative){
-    const fs=window.JGNative.Filesystem,dir=window.JGNative.Directory;
-    const share=window.JGNative.Share;
-    if(!fs || !dir || !share) throw new Error('Fitur penyimpanan Android belum termuat. Build ulang APK terbaru.');
-    const name=pngName(lastReceiptData);
-    const saved=await fs.writeFile({
-      path:name,
-      data:await blobToBase64(blob),
-      directory:dir.Cache,
-      recursive:true
-    });
-    const uri=saved.uri || (await fs.getUri({path:name,directory:dir.Cache})).uri;
-    await share.share({
-      title:'Simpan nota JAMBUAA GARAGE',
-      text:'Pilih Files atau aplikasi tujuan untuk menyimpan nota PNG.',
-      files:[uri],
-      dialogTitle:'Simpan nota PNG'
-    });
-    return {native:true,shared:true};
+    const gallery=window.JGNative.Gallery;
+    if(!gallery?.saveImage) throw new Error('Fitur Galeri belum termuat. Build ulang APK dengan kode terbaru.');
+    const data=await blobToBase64(blob);
+    await gallery.saveImage({data,fileName:pngName(lastReceiptData)});
+    return {native:true,gallery:true};
   }
   const u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u;a.download=pngName(lastReceiptData);a.style.display='none';
@@ -687,13 +671,17 @@ async function saveReceiptPng(blob){
 }
 $('modalPngBtn').onclick=async()=>{
   if(!lastReceiptData)return;
-  const btn=$('modalPngBtn');btn.disabled=true;
+  const btn=$('modalPngBtn');if(btn.dataset.busy==='1')return;btn.dataset.busy='1';btn.disabled=true;
+  const oldText=btn.textContent;btn.textContent='⏳ Membuat PNG…';
   try{
+    say('receiptMsg','Sedang membuat gambar nota…',true);
+    await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));
     const blob=await makePng(lastReceiptData);
+    btn.textContent='💾 Menyimpan ke Galeri…';
     const result=await saveReceiptPng(blob);
-    say('receiptMsg',result.native?'Pilih Files pada menu Android, lalu simpan nota PNG ke folder yang diinginkan.':'Perintah unduh PNG sudah dikirim ke Android. Jika tidak muncul, gunakan Bagikan PNG untuk menyimpan melalui aplikasi lain.',true);
+    say('receiptMsg',result.gallery?'Nota berhasil disimpan ke Galeri → Pictures/JAMBUAA GARAGE.':'Perintah unduh PNG sudah dikirim.',true);
   }catch(e){say('receiptMsg','Gagal menyimpan PNG: '+(e.message||e));}
-  finally{btn.disabled=false;}
+  finally{btn.disabled=false;btn.dataset.busy='0';btn.textContent=oldText;}
 };
 $('modalSharePngBtn').onclick=async()=>{
   if(!lastReceiptData)return;
